@@ -692,8 +692,8 @@ Input setup:
   - `software-engineering/skills/coding-plan/references/eval-fixtures.md`
   - `software-engineering/skills/coding-plan/references/plan-surfaces.md`
   - `software-engineering/skills/coding-plan/references/execplans.md`
-  - `skills/skill-creator/references/eval-and-review-standard.md`
-  - `skills/skill-creator/scripts/run_eval.py`
+  - `docs/skill-authoring.md`
+  - The host's official skill evaluation tools
   - `software-engineering/docs/skill-authoring.md`
 
 Expected routing:

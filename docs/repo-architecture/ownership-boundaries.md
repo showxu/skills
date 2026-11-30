@@ -28,10 +28,8 @@
   domain knowledge that only one skill needs.
 
 At this repository-architecture layer, these bullets define placement only.
-They do not define the internal quality structure of one skill.
-`skill-creator` owns single-skill anatomy, progressive disclosure,
-Human-in-the-Loop design, eval fixtures, eval flow, host
-compatibility, packaging, and one-skill readiness review.
+See [Skill Authoring](../skill-authoring.md) for skill structure, official host
+authoring tools, and the repository package validator.
 
 ## Boundary Ownership Model
 
@@ -76,15 +74,10 @@ the shared manifests and repository infrastructure they read.
 
 ## Single-Skill Authoring Boundary
 
-Use the single-skill authoring owner for production instruction quality,
-trigger contracts, internal references, progressive disclosure,
-Human-in-the-Loop design, eval fixtures, eval flow, host compatibility,
-packaging, and `SKILL.md` anatomy. In this repo that owner is
-`skill-creator`, which should consult the host official `skill-creator` as
-its baseline.
+Follow [Skill Authoring](../skill-authoring.md) for trigger contracts and
+instruction quality. Use the host's official tools for scaffolding,
+evaluation, and packaging, and run `scripts/validate_skill_package.py` for
+each local package.
 
-Use this skill for repository placement, collection shape, manifests,
-templates, migration, and validation. When this skill creates only a repo-local
-skill wrapper or path scaffold, explicitly hand off content authoring by
-responsibility; name the concrete skill only when the current repo taxonomy
-requires it.
+Use these architecture docs for repository placement, collection shape,
+manifests, templates, migration, and collection validation.

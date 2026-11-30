@@ -147,10 +147,10 @@ prototype_artifact_brief:
     audience: product_review
     platform_shell: browser_projection_of_ipados_native_app
     downstream_skills:
-      visual_surface: frontend-design
-      artifact_builder: web-artifacts-builder
+      visual_surface: Anthropic frontend-design
+      artifact_builder: Anthropic web-artifacts-builder
       figma: null
-      verification: webapp-testing_optional
+      verification: Anthropic webapp-testing (optional)
   include_model_ids:
     flows: [F-save-filter, F-apply-filter, F-rename-filter, F-delete-filter]
     screens: [S-report-filters, S-saved-filter-panel, S-save-modal, S-rename-confirmation, S-delete-confirmation]
@@ -183,7 +183,7 @@ details stay in `Interaction-Design.md`; the brief is not a second product spec.
 
 | Target | Owner | Artifact reference | Coverage result | Gaps / unsupported items | Blockers |
 | --- | --- | --- | --- | --- | --- |
-| HTML product prototype | `frontend-design` -> `web-artifacts-builder` | Not produced | Blocked | Apply behavior placeholder allowed only for review mode | `D-1` |
+| HTML product prototype | Anthropic's official `frontend-design` → `web-artifacts-builder` | Not produced | Blocked | Apply behavior placeholder allowed only for review mode | `D-1` |
 
 ### Prototype Source Retention
 

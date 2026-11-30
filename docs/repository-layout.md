@@ -20,9 +20,9 @@ public skill directory.
 - A skill owns its workflow support files: `SKILL.md`, `agents/openai.yaml`,
   skill-local references, templates, assets, and helper scripts. At the repo
   layout layer, this only defines placement: files that exist for one skill
-  stay inside that skill directory. Single-skill anatomy, quality gates,
-  progressive disclosure, eval fixtures, eval flow, HITL, and packaging are
-  owned by `skill-creator`.
+  stay inside that skill directory. Follow [Skill Authoring](skill-authoring.md)
+  for repository conventions, and use the host's official authoring tools
+  for scaffolding, evaluation, and packaging.
 
 ## Documentation Roles
 
@@ -44,7 +44,7 @@ public skill directory.
   cross-skill lifecycle overlay.
 - Put files that exist only to implement one skill's workflow inside that
   skill directory. Do not use repository layout docs to prescribe that skill's
-  internal quality structure; route that decision to `skill-creator`.
+  internal quality structure; follow [Skill Authoring](skill-authoring.md).
 - Put local skill directories as direct children of root `skills/`. Each direct
   child of `skills/` must be a real skill directory with `SKILL.md`. Do not add
   grouping folders inside root `skills/`.
@@ -69,7 +69,7 @@ public skill directory.
 ## Scripts
 
 - Root `scripts/` is for monorepo infrastructure only: source manifest helpers
-  and other commands that are not owned by a single skill.
+  and shared checks such as `scripts/validate_skill_package.py`.
 - Skill helper scripts belong under that skill's `scripts/` directory.
 
 ## Automations
@@ -83,8 +83,6 @@ public skill directory.
 
 ## Examples
 
-- Local collection-specific validators do not belong here. Skill readiness,
-  trigger hygiene, and package checks are maintained by `skill-creator`.
 - A nested `.git` is allowed only at a collection root registered as
   `type: linked`; otherwise it is an unexpected nested repository. Generated
   artifact directories such as `.build/` are ignored because they are not source

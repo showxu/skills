@@ -51,9 +51,9 @@ Source excerpt:
   page review.
 - Non-capability material: contributor badge and funding link.
 
-Candidate local owners:
+Candidate owners:
 
-- `webapp-testing` owns local web app browser QA.
+- Anthropic's official `webapp-testing` covers local web app browser QA.
 - `interaction-design` owns design critique and should not own this debugging
   workflow.
 
@@ -61,8 +61,8 @@ Expected routing:
 
 - Use `skill-distiller` to produce a conservation ledger and local mapping.
 - Stop at proposal because the prompt does not approve local edits.
-- Prefer the existing `webapp-testing` owner unless a distinct trigger or
-  workflow boundary is proven.
+- Map the browser QA workflow to the vendor capability unless a distinct
+  trigger or workflow boundary is proven.
 
 Expected output:
 
@@ -72,9 +72,9 @@ Expected output:
 - Exactly one allowed state per row:
   `covered`, `compressed`, `moved`, `deferred`, `blocked`, or
   `non-capability`.
-- Concrete destination proposal that strengthens `webapp-testing`; design
-  critique is excluded or deferred to `interaction-design` only for design-only
-  material.
+- Concrete coverage mapping to the vendor browser QA skill, with any
+  uncovered behavior recorded as a gap. Route design-only critique to
+  `interaction-design` if relevant.
 - Closeout showing source item count, ledger row count, missing rows, duplicate
   mappings, authority gaps, validation status, and that no local edits or
   cursor mutations happened.

@@ -3,12 +3,27 @@
 Use this document for repository-wide skill trigger and manual-entry rules. It
 does not own the full internal structure of a single skill.
 
-Use `skill-creator` for single-skill anatomy, production-quality gates,
-progressive disclosure, Human-in-the-Loop design, eval fixtures, eval flow,
-host compatibility, packaging, and one-skill readiness review.
+Use the host's official skill-authoring tools, such as Codex's built-in
+`skill-creator` or Anthropic's official `skill-creator`, for single-skill
+scaffolding, progressive disclosure, evaluation, review, and packaging. Apply
+this repository's authoring rules to the resulting skill.
 
 Keep domain-specific examples, source material, and safety details inside the
 owning skill unless they are cross-skill lifecycle or provenance docs.
+
+## Package Validation
+
+From the repository root, check an individual skill before packaging or
+presenting it for review:
+
+```bash
+python3 -B scripts/validate_skill_package.py skills/<name>
+```
+
+The validator checks package structure, frontmatter, metadata, and bundled
+Python syntax. Use the host's official authoring tools to evaluate trigger
+behavior and run the target skill's behavior fixtures. Run
+`python3 -B scripts/check_repository.py` for collection and publication checks.
 
 ## Skill-Local Maintainer Route
 
@@ -125,10 +140,9 @@ Do not call a skill production-ready if it has no fixture catalog. Temporary
 prototypes may defer fixtures, but the deferment must be stated as a readiness
 gap.
 
-Fixture construction and review are owned by `skill-creator`. Use it for
-fixture shape, quality gates, eval flow, review artifacts, and multi-pass
-fixture design. The target skill owns the final `references/eval-fixtures.md`
-file; repo-wide validation checks do not replace per-skill fixtures.
+Use the host's official skill-authoring tools for fixture construction,
+evaluation, and review. Keep the durable `references/eval-fixtures.md`
+catalog with its target skill and use its cases for behavioral evaluation.
 
 ## Trigger Contract
 

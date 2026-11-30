@@ -10,6 +10,7 @@ route work across capability areas.
 | --- | --- | --- |
 | Root `skills/*` | All local product, design, Web, go-to-market, software-engineering, and skill-toolkit skills. | Add new local skills here. |
 | External Swift checkout | Swift, SwiftUI, UIKit/AppKit, Xcode, Simulator, Instruments, Apple frameworks, and SwiftPM skills. | Source-owned in its own checkout; do not flatten into root. |
+| Official vendor skills and host tools | Single-skill authoring, frontend design, single-file HTML bundling, and browser QA. | Use the host or vendor capability for the task. See [Skill Authoring](skill-authoring.md) and [Generic Web Skills](generic-web-skills.md). |
 
 ## Plugin Distribution
 
@@ -48,7 +49,8 @@ When adding or absorbing a local skill:
 4. Include `SKILL.md` in the skill directory so both collection plugins can
    discover it.
 5. Update root docs only when the lifecycle or capability map changes.
-6. Run the relevant `skill-creator` validation and `git diff --check`.
+6. Follow [Skill Authoring](skill-authoring.md) for package validation and
+   behavioral evaluation, then run `git diff --check`.
 
 ## Historical Collections
 

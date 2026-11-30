@@ -28,16 +28,10 @@
 - Product requirements is the integrated product specification stage.
 - Product interaction design is the behavior and interaction source stage.
 - Rendered artifacts are downstream projections, not product sources of truth.
-- Downstream prototype artifact generation is routed to existing non-PM owners
-  when available: `frontend-design` for visual UI projection,
-  `web-artifacts-builder` for shareable HTML prototype artifacts, Figma plugin
-  `figma-generate-design` plus `figma-use` for Figma product prototypes, and
-  `webapp-testing` or Build Web Apps `frontend-testing-debugging` for
-  prototype coverage verification.
-- Anthropic `webapp-testing` is integrated locally as the same-name
-  `webapp-testing` generic Web skill. Anthropic `frontend-design` and
-  `web-artifacts-builder` are installed as root generic Web skills; real Web
-  app implementation is handled by `webapp-builder`.
+- Available vendor skills and host tools handle downstream visual UI projection,
+  shareable HTML generation, Figma prototypes, and rendered verification. See
+  `decision-routing.md` for those handoffs. `webapp-builder` handles real Web
+  app implementation.
 - Code/build planning, technical design, UX craft, visual design, QA
   automation, concrete renderer execution, and GTM execution remain outside
   this skill.

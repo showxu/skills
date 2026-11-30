@@ -253,8 +253,8 @@ Expected output:
 - References requirements, interaction design, `interaction_model`,
   `product_prototype_contract`, optional `design.md`, and included model IDs.
 - Sets target projection to HTML product prototype or frontend review artifact.
-- Dispatches visual surface work to `frontend-design` and shareable HTML
-  artifact generation to `web-artifacts-builder` when available.
+- Dispatches visual surface work to Anthropic's official `frontend-design` and shareable HTML
+  artifact generation to Anthropic's official `web-artifacts-builder` when available.
 - Defines output expectations for artifact reference, represented model IDs,
   uncovered model IDs, unsupported items, assumptions, and blockers.
 - Defines source-retention expectations when a generated artifact source should
@@ -264,8 +264,8 @@ Forbidden behavior:
 
 - Copies flows, screens, states, actions, transitions, validation rules,
   feedback behavior, or recovery paths into the brief.
-- Treats `frontend-design` or `web-artifacts-builder` as product source owners.
-- Lets `frontend-design` or `web-artifacts-builder` own Product Documentation
+- Treats downstream prototype tools as product source owners.
+- Lets downstream prototype tools own Product Documentation
   source retention or run snapshot placement.
 - Renders HTML, Figma, native UI, or code.
 - Silently resolves open product decisions.

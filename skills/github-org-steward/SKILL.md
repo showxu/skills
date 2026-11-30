@@ -120,10 +120,10 @@ domain artifacts or their implementation procedures:
 | Framework icon family or app icons | `apple-framework-icon-design`, `apple-app-icon-design` |
 | Ecosystem release procedures, shared CI job catalog, member configuration format and defaults | That ecosystem's release skill, e.g. `swiftpm-github-release` in `swift-library/skills` for Swift packages; organizations and members may extend them |
 | Facts a member README states: package snippets, install channels, commands and MCP configuration | Their owners, invoked through `github-repo-steward`; e.g. `swiftpm-readme` for Swift package snippets |
-| Website implementation and browser QA | `frontend-design`, `webapp-builder`, `webapp-testing` |
+| Website implementation and browser QA | `webapp-builder` for repository implementation, official vendor frontend design and browser QA skills or host tools for those tasks |
 | Interface/marketing copy | `ux-writing`, `market-messaging` |
 | App Store operations | The relevant `app-store-*` skill |
-| Creating or improving a skill | `skill-creator` |
+| Creating or improving a skill | The host's official skill-authoring tools and the target repository's authoring rules |
 
 A handoff carries owner/repository, shared revision, owned paths, accepted input,
 constraints, expected output, checks and evidence. Do not copy another owner's

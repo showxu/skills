@@ -53,9 +53,8 @@ Record the package graph with:
   Documentation.
 - Downstream artifact refs and returned coverage/gap reports when they exist.
 
-Do not ask `product-discovery`, `product-requirements`, `interaction-design`,
-`frontend-design`, or `web-artifacts-builder` to decide where Product
-Documentation files should live.
+`product-documentation` decides where Product Documentation files belong
+when dispatching work to stage skills and downstream prototype tools.
 
 When a downstream HTML/Figma/review artifact workflow creates intermediate
 source files, keep placement decisions here:
@@ -99,16 +98,16 @@ Route non-feature-package work outside this stage flow:
   design-system owners by scope.
 - HTML/frontend product prototype artifact generation -> first package a thin
   `prototype_artifact_brief` from ready product sources, then dispatch to
-  `frontend-design` for visual UI projection and `web-artifacts-builder` for
-  shareable HTML artifact generation when available.
+  available vendor or host tools for visual UI projection and shareable HTML
+  generation.
 - Figma product prototype artifact generation -> first package a thin
   `prototype_artifact_brief` from ready product sources, then dispatch to
   Figma plugin skills such as `figma-generate-design` plus `figma-use` when
   available, with Figma treated as a projection.
-- Prototype artifact verification -> `webapp-testing`, Build Web Apps
-  `frontend-testing-debugging`, Browser, or Playwright when available, with
-  coverage checked against the `prototype_artifact_brief` and its referenced
-  source artifacts.
+- Prototype artifact verification -> Anthropic's official `webapp-testing`,
+  Build Web Apps `frontend-testing-debugging`, host Browser, or Playwright
+  when available, with coverage checked against the
+  `prototype_artifact_brief` and its referenced source artifacts.
 - Technical design, real Web app implementation, code/build tasks, QA
   automation, test code, CI, and app architecture -> software-engineering
   owners such as `webapp-builder` by scope.

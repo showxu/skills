@@ -1,6 +1,6 @@
 # Behavior Fixtures
 
-Use skill-creator's eval and review flow. Turn these cases into run inputs
+Use the host's official skill evaluation and review tools. Turn these cases into run inputs
 with concrete fixture files; keep assertions outside executor inputs. Store
 transcripts, generated icons, contact sheets, and grading in the caller's
 local run directory.

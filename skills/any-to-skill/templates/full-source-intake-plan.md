@@ -72,7 +72,7 @@ ownership.
 ## Target-Skill Update Packets
 
 When distiller receipts converge on one existing local skill, prepare a packet
-for `skill-creator`. For multiple independent existing skills, prepare one
+for the host's official skill-authoring tools. For multiple independent existing skills, prepare one
 packet per target skill. Do not write final local wording or patches in this
 plan.
 

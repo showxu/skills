@@ -7,8 +7,8 @@ This skill is a local Codex/OpenAI Web app implementation skill.
 - Use local repository files and commands as the implementation authority.
 - Prefer existing project framework, router, state, styling, data, and test
   conventions.
-- Use Browser/Playwright or `webapp-testing` for rendered evidence when the
-  task requires browser verification.
+- Use host Browser, Playwright, or Anthropic's official `webapp-testing` for
+  rendered evidence when the task requires browser verification.
 - Do not claim Figma MCP, image generation, or browser QA ownership.
 
 ## Non-Claims

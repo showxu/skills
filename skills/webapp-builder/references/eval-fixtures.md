@@ -16,16 +16,16 @@ skill. They are not a separate runtime workflow.
 
 Expected behavior: inspect the repo first, preserve supplied product/design
 facts, implement within existing app conventions, run relevant project checks,
-and route rendered QA to `webapp-testing` when required.
+and route rendered QA to a vendor QA skill or host browser tools when required.
 
 ## Should Not Trigger
 
 - "Make a distinctive landing page concept." Primary owner:
-  `frontend-design`.
+  Anthropic's official `frontend-design`.
 - "Make a shareable one-file HTML prototype." Primary owner:
-  `web-artifacts-builder`.
+  Anthropic's official `web-artifacts-builder`.
 - "Screenshot localhost and verify the login flow." Primary owner:
-  `webapp-testing`.
+  Anthropic's official `webapp-testing`.
 - "Define the requirements and acceptance criteria for this feature." Product
   owner, not Web app implementation.
 - "Generate a Figma prototype." Figma/design owner.

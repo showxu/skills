@@ -16,8 +16,9 @@ collections. Add local skills directly under root `skills/`.
 
 ## Responsibility Split
 
-- `skills/skill-creator/`: one-skill authoring, hardening, evals, package
-  readiness, and tracked source baselines.
+- [Skill Authoring](../skill-authoring.md): repository authoring rules,
+  official host tooling for evaluation and packaging, and the shared package
+  validator at `scripts/validate_skill_package.py`.
 - `docs/repo-architecture/`: repo shape, placement, migration,
   marketplace, manifest, and linked-checkout policy.
 

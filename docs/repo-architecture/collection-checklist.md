@@ -5,8 +5,8 @@ repository-architecture review.
 
 For collection architecture, placement, taxonomy, marketplace, manifest, linked
 checkout, or migration judgment, use this directory as the repository
-architecture reference surface. For single-skill production readiness, do not
-duplicate the creator rubric here; delegate to `skill-creator`.
+architecture reference surface. For single-skill production readiness, follow
+[Skill Authoring](../skill-authoring.md).
 
 ## Review Entry
 
@@ -15,14 +15,13 @@ duplicate the creator rubric here; delegate to `skill-creator`.
 2. Read root `docs/skill-authoring.md` for repository-wide trigger rules.
 3. Read the collection `AGENTS.md`, `README.md`, and any authoring or review
    docs before judging collection-local skills.
-4. Use `skill-creator` for single-skill or selected multi-skill production
-   review.
+4. Use the host's official authoring tools for production review and
+   `scripts/validate_skill_package.py` for each skill's package check.
 5. Keep domain-specific source examples and safety rules in the collection.
 6. Prefer repairing the nearest existing skill or reference before proposing a
    new skill.
 7. For scheduled or broad reviews, define explicit target scope and route
-   production-quality findings through `skill-creator`. Cadence and automation
-   mechanics are outside this checklist.
+   production-quality findings to each skill's maintainer.
 
 ## Review Checks
 
@@ -41,8 +40,8 @@ duplicate the creator rubric here; delegate to `skill-creator`.
   compatibility notes?
 - If the finding is collection architecture, does the repository architecture
   reference surface produce a verdict or next action?
-- If the finding is one-skill quality, did `skill-creator` produce a pass,
-  warning, fail, or deferred status?
+- If the finding is about one skill, does its review record a pass, warning,
+  failure, or deferred status?
 
 ## Output
 

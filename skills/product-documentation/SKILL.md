@@ -109,8 +109,8 @@ artifact references, and summary content only.
   packaging, downstream dispatch, and cross-artifact verification.
 - Own document placement centrally. `product-discovery`,
   `product-requirements`, and `interaction-design` own artifact content only;
-  downstream `frontend-design` and `web-artifacts-builder` return artifact
-  references plus coverage/gap information only.
+  downstream prototype tools return artifact references plus coverage and gap
+  information only.
 - Own prototype artifact source retention centrally. When downstream artifact
   generation creates editable source files, this skill decides whether to keep
   the current source under `Prototype/source/` and whether to snapshot run
@@ -146,11 +146,12 @@ artifact references, and summary content only.
   placeholders, blockers, downstream owner choices, and expected artifact
   outputs. It must not copy flows, screens, states, actions, transitions,
   validation rules, feedback behavior, or other model facts.
-- Dispatch HTML targets to `frontend-design` for visual UI projection and
-  `web-artifacts-builder` for shareable HTML artifact generation when
-  available. Dispatch Figma targets to Figma plugin skills when available.
-  Dispatch review-only targets as a coverage/review packet. Use
-  `webapp-testing` only when artifact verification is requested or needed.
+- Dispatch HTML targets to available vendor or host capabilities for visual UI
+  projection and shareable HTML generation, such as Anthropic's official
+  `frontend-design` and `web-artifacts-builder`. Dispatch Figma targets to
+  Figma plugin skills when available. Dispatch review-only targets as a
+  coverage/review packet. When artifact verification is requested or needed,
+  use a vendor browser QA skill or the host's browser tools.
 - Treat product boundary work as current-target definition, not automatic
   reduction.
 - Normalize accepted feedback into the current product contract. When an

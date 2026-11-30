@@ -20,8 +20,7 @@ identity terms, syntax choices, diagnostic lengths and n-gram sizes are inputs
 or documented defaults. It does not decide legal rights or audit acceptance.
 Source tracking/cursors and domain implementation remain with their owners.
 
-Validation: skill-creator package validation, root collection/publication and
+Validation: package validation with `scripts/validate_skill_package.py`, root collection/publication and
 whitespace checks; set `OVERLAP_TEST_OUTPUT` to the collection's ignored
 `.build/fork-dog-tests` and run `python3 -B -m unittest discover -s
-skills/fork-dog/tests -v`. Fixtures are qualitative review unless run with the
-skill-creator isolated paired evaluation flow; do not invent benchmark evidence.
+skills/fork-dog/tests -v`. Fixtures are qualitative review unless run with isolated paired evaluation with the host's official skill evaluation tools; do not invent benchmark evidence.

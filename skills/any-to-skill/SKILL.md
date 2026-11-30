@@ -35,12 +35,13 @@ For multiple upstream changes or mixed input artifacts, this skill may
 coordinate the orchestration side of the batch: slice independent sources or
 segments, select the right distiller owner, prepare handoff packets, classify
 receipt bundles, and consolidate distiller receipts by target skill.
-`skill-distiller` is the required evidence layer before any `skill-creator` update
-packet for skill-source, prompt, workflow, tool, resource, MCP, CLI, app
+`skill-distiller` is the required evidence layer before any skill authoring
+update packet for skill-source, prompt, workflow, tool, resource, MCP, CLI, app
 connector, official-doc, or agent-workflow material. Domain-specific artifact
 distillers may provide the evidence layer for their own non-skill-source input
-type. The final local skill update belongs to `skill-creator` for one
-existing target skill. If receipts point to
+type. For one existing target skill, use the host's official skill-authoring tools
+and follow the target repository's authoring rules. In this repository, see
+`docs/skill-authoring.md`. If receipts point to
 multiple existing skills without a boundary change, split them into one packet
 per target skill. If receipts imply a new skill, split, rename, move, or
 collection-boundary change, prepare a repository architecture packet.
@@ -100,7 +101,7 @@ reviewer to own the single-skill editing workflow.
    distillation receipt.
 9. Classify the distillation receipt bundle:
    - `single-existing-skill`: produce one target-skill update packet for
-     `skill-creator`.
+     skill authoring.
    - `multi-existing-skills`: split into one target-skill update packet per
      existing skill; use repository architecture review only when ownership or
      routing is ambiguous.
@@ -128,8 +129,8 @@ pending decisions when approval is missing:
 - run `skill-distiller` for selected sources or segments?
 - classify the receipt bundle as single-skill, per-skill fan-out, collection
   routing, or blocked ownership?
-- send accepted distiller receipts to `skill-creator` for one existing
-  target skill?
+- send accepted distiller receipts to the authoring workflow for one target
+  skill?
 - prepare a repository architecture packet because receipts require new skill,
   split, rename, move, marketplace, or collection-boundary decisions?
 - run a post-authoring conservation review against the final local result?
@@ -137,8 +138,8 @@ pending decisions when approval is missing:
   receipt?
 - move `last_seen` or `review_coverage.reviewed_commit` to a specific commit?
 
-`skill-creator` must consume distillation receipts, not raw upstream diffs.
-Use raw diffs only to form source/input digests and distiller handoffs.
+Use distillation receipts as input to skill authoring. Use raw diffs to form
+source digests and distiller handoffs.
 
 ## Source Handling
 
@@ -239,7 +240,7 @@ An orchestrator pass must not do without explicit user confirmation:
 
 - run `skill-distiller` for capability extraction
 - run post-authoring conservation review
-- run `skill-creator` for local skill edits
+- invoke official skill-authoring tools for local edits
 - edit local skill files
 - perform final single-skill updates, trigger hardening, evals, or packaging
 - add, remove, split, or rename skills
@@ -308,7 +309,7 @@ Return a compact digest with:
 - recommended action: `ignore`, `watch`, `inspect-original`, `compare`,
   `handover`, `distill`, `proposal`, or `blocked`
 - whether `skill-distiller` is needed
-- receipt bundle kind and whether `skill-creator`, repository architecture
+- receipt bundle kind and whether single-skill authoring, repository architecture
   review, or per-skill fan-out owns the final update path
 - whether post-authoring conservation review is needed before closeout
 - cursor or coverage fields that must stay unchanged

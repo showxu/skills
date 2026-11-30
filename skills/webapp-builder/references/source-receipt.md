@@ -17,7 +17,7 @@ The upstream checkout did not contain the Build Web Apps curated skills at the
 same path. The local curated plugin cache is the inspected source for those
 skills.
 
-## Capability Disposition
+## Original Capability Disposition
 
 | Source capability | Disposition | Local owner |
 | --- | --- | --- |
@@ -34,7 +34,8 @@ skills.
 ## Maintenance Rule
 
 When refreshing this skill from OpenAI sources, route source changes through
-`any-to-skill -> skill-distiller -> skill-creator`. Keep source-specific
+`any-to-skill` and `skill-distiller`, then use the host's official skill-authoring
+tools and follow the repository's `docs/skill-authoring.md`. Keep source-specific
 ideas only when they strengthen repo-local Web app implementation without
 turning this skill into visual design, artifact bundling, QA, product
 management, or backend ownership.

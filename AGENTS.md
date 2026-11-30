@@ -13,9 +13,9 @@ Read root `README.md` first for repository purpose and entry points, then
   routing authority.
 - Use `docs/collection-taxonomy.md` before adding, moving, grouping, or
   registering skills.
-- Use `docs/skill-authoring.md` for repository-wide trigger and manual-entry
-  rules. Use `skills/skill-creator/` for single-skill anatomy, production
-  quality gates, fixtures, HITL, eval flow, packaging, and one-skill readiness.
+- Use `docs/skill-authoring.md` for repository authoring rules and
+  `scripts/validate_skill_package.py` for package checks. Use the host's official
+  skill-authoring tools for scaffolding, evaluation, and packaging.
 - When changing a specific `skills/<name>/`, first read that skill's
   `SKILL.md`, then `skills/<name>/references/architecture.md` if it exists,
   plus directly relevant skill-local references linked from the entrypoint or

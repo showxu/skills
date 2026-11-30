@@ -37,7 +37,8 @@ orchestration-side batch:
   local result needs receipt-backed closeout
 
 This coordination is not permission to make local skill edits. Use
-`skill-creator` for the final update to one existing target skill. Split
+the host's official authoring tools for the final update to one existing
+target skill and follow the target repository's authoring rules. Split
 multi-existing-skill bundles into per-skill packets when no collection decision
 is needed. Use repository architecture review as the reference surface when
 receipts imply a new skill, a skill split, rename, move, marketplace changes,
@@ -48,7 +49,7 @@ the workflow. Common decision packets are:
 
 - whether to run `skill-distiller` for selected sources or segments
 - how to classify the receipt bundle after distillation
-- whether to send accepted distiller receipts to `skill-creator`
+- whether to send accepted distiller receipts to the authoring workflow
 - whether a receipt bundle needs repository architecture review
 - whether to run post-authoring conservation review
 - whether to accept the final authoring result and conservation review as a
@@ -85,7 +86,7 @@ Classify accepted distiller receipts before final authoring:
 
 | Bundle kind | Route |
 | --- | --- |
-| `single-existing-skill` | One target-skill update packet to `skill-creator`. |
+| `single-existing-skill` | One target-skill update packet to the authoring workflow. |
 | `multi-existing-skills` | One target-skill update packet per existing skill; use repository architecture review only for ownership or route ambiguity. |
 | `new-skill-needed` | Repository architecture packet for path, name, scaffold, and manifest decisions. |
 | `split-existing-skill` | Repository architecture packet for split, migration, route stubs, and per-skill handoffs. |
@@ -124,12 +125,13 @@ already provides the artifact and goal. Use `any-to-skill` around it when the
 task needs upstream tracking state, mixed-source routing, owner decisions, or
 receipt bundle coordination.
 
-## Handoff To Skill Creator
+## Handoff To Skill Authoring
 
-Use `skill-creator` when one target skill needs to absorb one or more
-distiller receipts.
+Use the host's official skill-authoring tools when one target skill needs to
+absorb one or more distiller receipts. Follow the target repository's
+`docs/skill-authoring.md` when it provides one.
 
-Do not route raw upstream diffs directly to `skill-creator` for local skill
+Do not route raw upstream diffs directly to the authoring workflow for local skill
 updates. Capability extraction must pass through `skill-distiller` first unless
 the task is only a freshness digest and no local update is being considered.
 
@@ -144,12 +146,12 @@ The update packet should include:
 - validation and eval expectations
 - cursor and review coverage fields that must not move automatically
 
-The packet should not include final local wording or patches. Skill-creator owns
-the single-skill trigger contract, progressive disclosure, HITL boundaries,
+The authoring workflow produces the final wording or patches, including the
+single-skill trigger contract, progressive disclosure, HITL boundaries,
 fixture updates, eval flow, validation, package readiness, and final edit
 quality.
 
-After skill-creator returns a result for upstream-derived material,
+After the authoring workflow returns a result for upstream-derived material,
 `any-to-skill` should prepare a `skill-distiller` post-authoring
 conservation-review packet when the receipts carried guardrails, recipes,
 validation checks, authority gaps, deferred rows, or blocked rows that could be
@@ -176,7 +178,7 @@ The repository architecture packet should include:
 
 The packet should not include final local skill wording or patches.
 Repository architecture review owns placement, naming, migration, and repo
-shape. Any resulting single-skill content still routes to `skill-creator`.
+shape. Any resulting single-skill content still routes to the authoring workflow.
 
 ## Full-Source / Mixed-Input Intake Plans
 
@@ -211,7 +213,7 @@ The plan should include:
 The plan should not include capability ledger rows, section / recipe parity
 rows, compression reasoning, tool/resource conservation rows, final local skill
 wording, or file patches. Those are owned by `skill-distiller` and
-`skill-creator` respectively.
+the authoring workflow respectively.
 
 When the pass closes, move durable receipts into `upstreams.yaml` and remove
 the completed plan unless the user asks otherwise.

@@ -118,9 +118,9 @@ collection. Stage skills own artifact content only.
 - Figma product prototype: Available / Unavailable / Not needed
   - Downstream owner when available: Figma plugin `figma-generate-design` plus `figma-use`
 - HTML product prototype / review artifact: Available / Unavailable / Not needed
-  - Downstream owner when available: `frontend-design` for visual UI projection; `web-artifacts-builder` for shareable HTML artifact generation
+  - Downstream owner when available: Anthropic's official `frontend-design` for visual UI projection; Anthropic's official `web-artifacts-builder` for shareable HTML artifact generation
 - Prototype coverage verification: Available / Unavailable / Not needed
-  - Downstream owner when available: `webapp-testing`, Build Web Apps `frontend-testing-debugging`, Browser, or Playwright
+  - Downstream owner when available: Anthropic's official `webapp-testing`, Build Web Apps `frontend-testing-debugging`, Browser, or Playwright
 - Prototype review only: Available / Unavailable / Not needed
 
 ### Prototype Coverage Verification

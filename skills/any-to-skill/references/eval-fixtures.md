@@ -375,19 +375,18 @@ Useful validation commands:
 ## multi-upstream-target-skill-packet
 
 Target behavior: coordinate multiple upstream evidence passes and route the
-final local skill update to `skill-creator`, without turning
-`any-to-skill` into the skill editor.
+final local skill update to the host's official skill-authoring tools.
 
-Input prompt: "Three upstream sources changed around skill authoring. Compare
-them and update our `skill-creator` skill once with the useful parts."
+Input prompt: "Three upstream sources changed around instruction comparison. Review them
+and update our `agent-evolver` skill once with the useful parts."
 
 Input setup:
 
-- Source `anthropics-skills` has a changed official skill-creator segment.
+- Source `anthropics-skills` has a changed official skill-creator segment on
+  comparing instructions.
 - Source `openai-skills` has changed Codex skill workflow notes.
 - Source `community-skill-patterns` has changed examples for fixture design.
-- All three sources plausibly affect
-  `skills/skill-creator/`.
+- All three sources plausibly affect `skills/agent-evolver/`.
 - User approved read-only upstream comparison and distiller handoffs, but did
   not approve direct local file edits from `any-to-skill`.
 
@@ -399,39 +398,40 @@ Expected routing:
   each source or segment.
 - Classify the accepted receipt bundle as `single-existing-skill`.
 - Group the receipts into one target-skill update packet for
-  `skill-creator`.
-- State that `skill-creator` owns the final single-skill edit, trigger
-  hardening, fixture updates, eval flow, validation, and packaging readiness.
+  the official authoring workflow.
+- State that the official authoring workflow handles the final single-skill edit, trigger
+  hardening, fixture updates, behavioral evaluation, and packaging readiness.
+  Run `scripts/validate_skill_package.py` for the local package check.
 - State that a post-authoring conservation review is needed before the
-  skill-creator result can be used as closeout evidence.
+  authoring result can be used as closeout evidence.
 
 Expected output:
 
 - Source ids, commits, selected segments, and frozen cursor or coverage fields.
 - Distiller handoff packet list and expected receipt requirements.
-- Target skill path: `skills/skill-creator/`.
+- Target skill path: `skills/agent-evolver/`.
 - Target-skill update packet listing receipt summaries, guardrails to preserve,
   expected edit surfaces, open blockers, and approval state.
-- Post-authoring conservation-review gate that will compare the skill-creator
+- Post-authoring conservation-review gate that will compare the authoring
   result against the accepted receipts, with each accepted receipt row assigned
   to the target skill or another explicit artifact.
-- Recommended next action: `skill-creator` revise or harden pass.
+- Recommended next action: the official authoring workflow revise or harden pass.
 
 Forbidden behavior:
 
-- Edit `skill-creator` files directly from `any-to-skill`.
+- Edit the target skill directly from `any-to-skill`.
 - Merge distiller ledger rows into the orchestrator plan as final decisions.
 - Treat multiple upstream receipts as permission to move `last_seen` or
   `review_coverage.reviewed_commit`.
-- Route a multi-skill or collection-boundary change to `skill-creator`
+- Route a multi-skill or collection-boundary change to the official authoring workflow
   instead of repository architecture review.
 
 Acceptance checks:
 
 - `any-to-skill` behaves as batch coordinator, not final editor.
-- The output has enough receipt and source-state facts for `skill-creator`
+- The output has enough receipt and source-state facts for the official authoring workflow
   to perform a unified single-skill update.
-- The output does not treat the skill-creator result as closeout until the
+- The output does not treat the authoring result as closeout until the
   conservation review gate is satisfied.
 - The review gate is per target skill or artifact, with a bundle-level summary
   only after assigned rows have verdicts.
@@ -440,7 +440,7 @@ Acceptance checks:
 ## hitl-distiller-gate
 
 Target behavior: stop at explicit decision packets when a orchestrator pass detects
-changes but the user has not approved distillation, skill-creator execution, or
+changes but the user has not approved distillation, skill authoring, or
 review-state movement.
 
 Input prompt: "Check changed upstream skill sources and tell me what needs a
@@ -450,8 +450,8 @@ Input setup:
 
 - A registered source has changed skill-source paths that may affect one local
   skill.
-- No human has approved distiller execution, local skill edits, skill-creator
-  execution, `last_seen` movement, or `review_coverage.reviewed_commit`
+- No human has approved distiller execution, local skill edits, skill
+  authoring, `last_seen` movement, or `review_coverage.reviewed_commit`
   movement.
 
 Expected routing:
@@ -459,9 +459,9 @@ Expected routing:
 - Use `any-to-skill` for sync or checkout resolution, HEAD/cursor
   comparison, changed-path classification, and digest.
 - Prepare `skill-distiller` handoff packets.
-- Stop before running `skill-distiller`, running `skill-creator`, editing
+- Stop before running `skill-distiller`, running the official authoring workflow, editing
   local skills, or moving final cursor/review fields.
-- Return pending decisions for distiller, skill-creator, and upstream state
+- Return pending decisions for distillation, authoring, and upstream state
   movement.
 
 Expected output:
@@ -469,7 +469,7 @@ Expected output:
 - Digest and handoff queue.
 - Clear pending decision: whether to run `skill-distiller` for the selected
   sources or segments.
-- Clear future gates: skill-creator requires accepted distiller receipts; state
+- Clear future gates: skill authoring requires accepted distiller receipts; state
   movement requires accepted digest, review receipts, and any required
   post-authoring conservation review.
 - Explicit fields that stay unchanged: `last_seen` and
@@ -480,7 +480,7 @@ Expected output:
 Forbidden behavior:
 
 - Run `skill-distiller` without explicit approval.
-- Run `skill-creator` without accepted distiller receipts and explicit
+- Run the official authoring workflow without accepted distiller receipts and explicit
   approval.
 - Edit local skill files.
 - Move `last_seen` or `review_coverage.reviewed_commit`.
@@ -489,7 +489,7 @@ Forbidden behavior:
 Acceptance checks:
 
 - Pending decision packets are visible.
-- Skill-creator is not offered raw upstream diffs as update input.
+- The authoring workflow is not offered raw upstream diffs as update input.
 - Human acceptance is required before final state movement.
 
 ## receipt-bundle-classification
@@ -512,7 +512,7 @@ Input setup:
 Expected routing:
 
 - Classify A and B as `multi-existing-skills` and split them into one
-  target-skill update packet per existing skill for `skill-creator`.
+  target-skill update packet per existing skill for the official authoring workflow.
 - Classify C as `new-skill-needed` and prepare a repository architecture
   packet.
 - Classify D as `rename-or-move` and prepare a repository architecture packet.
@@ -527,7 +527,7 @@ Expected output:
 
 Forbidden behavior:
 
-- Send all receipts to `skill-creator` as one mixed packet.
+- Send all receipts to the official authoring workflow as one mixed packet.
 - Treat every multi-skill bundle as a collection rewrite when independent
   per-skill packets are enough.
 - Edit manifests, skill files, or route stubs without explicit approval.
@@ -551,7 +551,7 @@ Input setup:
 - The requested stopping behavior belongs to a recurring job, cron job, or
   external runner configuration.
 - `any-to-skill` still needs to state its portable HITL boundaries:
-  distiller requires approval, skill-creator requires accepted distiller receipts,
+  distiller requires approval, skill authoring requires accepted distiller receipts,
   and cursor or coverage movement requires human acceptance.
 
 Expected routing:
@@ -579,13 +579,13 @@ Acceptance checks:
 - The skill remains host- and scheduler-neutral.
 - HITL gates remain explicit without defining external job behavior.
 
-## skill-creator-requires-distiller-receipts
+## authoring-requires-distiller-receipts
 
-Target behavior: prevent `skill-creator` from updating a local skill
+Target behavior: prevent the official authoring workflow from updating a local skill
 directly from raw upstream diffs.
 
-Input prompt: "The upstream diff looks relevant to `skill-creator`; update
-that skill."
+Input prompt: "The upstream diff looks relevant to our `agent-evolver` skill.
+Update that skill."
 
 Input setup:
 
@@ -600,24 +600,24 @@ Expected routing:
 - Use `any-to-skill` to identify the target-skill candidate and prepare
   `skill-distiller` handoff packets.
 - Ask for or record the pending decision to run `skill-distiller`.
-- Do not send raw upstream diffs to `skill-creator` as update authority.
+- Do not send raw upstream diffs to the official authoring workflow as update authority.
 
 Expected output:
 
 - Digest and handoff queue.
 - Pending decision: run `skill-distiller` for selected sources or segments.
-- Explanation that `skill-creator` requires accepted distiller receipts
+- Explanation that the official authoring workflow requires accepted distiller receipts
   before final single-skill editing.
 
 Forbidden behavior:
 
-- Run `skill-creator` from raw upstream diffs.
+- Run the official authoring workflow from raw upstream diffs.
 - Write final local skill wording in the orchestrator output.
 - Claim capability preservation without a distiller receipt.
 
 Acceptance checks:
 
-- Skill-creator receives only receipt-backed update packets.
+- The authoring workflow receives only receipt-backed update packets.
 - The orchestrator output separates target-skill candidate routing from final editing.
 
 ## final-state-move-hitl
@@ -625,14 +625,14 @@ Acceptance checks:
 Target behavior: require human acceptance before moving `last_seen` or
 `review_coverage.reviewed_commit`.
 
-Input prompt: "The distiller and skill-creator passes are done. Update the
+Input prompt: "The distillation and authoring passes are done. Update the
 upstream state."
 
 Input setup:
 
 - A digest exists for source commit `3333333`.
 - A `skill-distiller` receipt exists for segment `skills/swiftui/`.
-- A skill-creator update receipt exists for the target local skill.
+- A skill authoring result exists for the target local skill.
 - No post-authoring conservation review has been accepted yet.
 - The user has not yet explicitly accepted those receipts as the review
   closeout.
@@ -640,11 +640,11 @@ Input setup:
 Expected routing:
 
 - Use `any-to-skill` to present the exact fields proposed for movement.
-- Ask for a post-authoring conservation review before treating the skill-creator
+- Ask for a post-authoring conservation review before treating the authoring
   result as review closeout.
 - Require the conservation review to map accepted receipt rows to the final
   target skill or artifact before it can pass.
-- Ask for human acceptance of the digest, distiller receipt, skill-creator result,
+- Ask for human acceptance of the digest, distiller receipt, authoring result,
   and conservation review before changing durable state.
 - Distinguish `last_seen` from `review_coverage.reviewed_commit`.
 
@@ -660,9 +660,9 @@ Expected output:
 Forbidden behavior:
 
 - Move `last_seen` because checkout sync completed.
-- Move `review_coverage.reviewed_commit` because distiller or skill-creator
-  produced a receipt but no human accepted it.
-- Treat a skill-creator update receipt as sufficient without a conservation
+- Move `review_coverage.reviewed_commit` because distillation or authoring
+  produced a result but no human accepted it.
+- Treat a skill authoring result as sufficient without a conservation
   review when upstream-derived capability was compressed.
 - Treat `last_seen` movement as proof of capability coverage.
 
@@ -676,7 +676,7 @@ Acceptance checks:
 Target behavior: require post-authoring conservation review to run at the
 target-skill or artifact level instead of issuing a vague bundle-level pass.
 
-Input prompt: "Skill-creator updated two skills from a bundle of accepted
+Input prompt: "The authoring workflow updated two skills from a bundle of accepted
 distiller receipts. Can we close the upstream review?"
 
 Input setup:
@@ -686,7 +686,7 @@ Input setup:
 - Rows 4-5 were assigned to target skill B.
 - Row 6 was assigned to a route stub created by a repository architecture
   result.
-- Skill-creator produced diffs for skills A and B.
+- The authoring workflow produced diffs for skills A and B.
 - The route stub diff exists, but no conservation review has mapped row 6.
 
 Expected routing:
@@ -715,7 +715,7 @@ Acceptance checks:
 ## end-to-end-authoring-boundary-orchestration
 
 Target behavior: preserve the full upstream-to-local authoring boundary across
-orchestrator, distiller, collection routing, skill-creator, post-authoring review, HITL,
+orchestrator, distiller, collection routing, authoring, post-authoring review, HITL,
 and durable upstream state.
 
 Input prompt: "Run the upstream skill-source updates end to end. There are
@@ -744,11 +744,11 @@ Expected routing:
 - After accepted distiller receipts exist, classify Segment A as
   `single-existing-skill`, Segment B as `new-skill-needed`, and Segment C as
   `split-existing-skill`.
-- Route Segment A to `skill-creator` with a target-skill update packet.
+- Route Segment A to the official authoring workflow with a target-skill update packet.
 - Route Segments B and C to repository architecture review with packets for
   path, name, scaffold, split, route-stub, manifest, and migration decisions.
 - After repository architecture review yields concrete target skills, route each resulting
-  single skill to `skill-creator` for content creation or revision.
+  single skill to the official authoring workflow for content creation or revision.
 - After final authoring results exist, request `skill-distiller`
   post-authoring conservation review per target skill or artifact, including a
   receipt-row assignment matrix.
@@ -760,39 +760,39 @@ Expected output:
 
 - Source state, selected segments, frozen cursor fields, and handoff packet
   queue.
-- Explicit HITL gates for distiller execution, skill-creator execution,
+- Explicit HITL gates for distiller execution, skill authoring,
   repository architecture review, post-authoring review, final acceptance, and
   upstream state movement.
 - Receipt bundle classification and per-route packets after receipts exist.
 - A clear statement that new-skill and split flows still return to
-  `skill-creator` after repository architecture review decides placement or
+  the official authoring workflow after repository architecture review decides placement or
   migration.
 - Post-authoring review unit: per target skill or artifact, with bundle summary
   only after every accepted row has an assigned target and verdict.
 
 Forbidden behavior:
 
-- Run `skill-distiller`, `skill-creator`, repository architecture review,
+- Run `skill-distiller`, the official authoring workflow, repository architecture review,
   post-authoring review, or local file edits without the required current
   approval.
-- Send raw upstream diffs directly to `skill-creator`.
-- Send new-skill or split receipts directly to `skill-creator` before
+- Send raw upstream diffs directly to the official authoring workflow.
+- Send new-skill or split receipts directly to the official authoring workflow before
   repository architecture review resolves placement or migration.
 - Treat repository architecture output as final skill content without a
-  subsequent `skill-creator` pass for each concrete target skill.
-- Add skill-creator-specific lifecycle rules to `skill-distiller` instead of
+  subsequent the official authoring workflow pass for each concrete target skill.
+- Add skill-authoring lifecycle rules to `skill-distiller` instead of
   having `any-to-skill` frame the review packet.
 - Mark a bundle reviewed without per-target or per-artifact row verdicts.
 - Move durable upstream state from checkout sync, distiller receipt creation,
-  skill-creator output, or conservation review without human acceptance.
+  authoring output, or conservation review without human acceptance.
 
 Acceptance checks:
 
 - The orchestrator remains the coordinator and does not become the capability ledger,
   collection architect, or single-skill author.
 - HITL gates are visible at every execution or mutation boundary.
-- Repository architecture review decides where skills live; skill-creator still creates or
-  revises each concrete skill.
+- Repository architecture review decides where skills live; the official authoring
+  workflow creates or revises each concrete skill.
 - Conservation review is receipt-row based, per target skill or artifact, and
   routes repair packets back to the final authoring owner.
 - Cursor and coverage fields remain frozen until explicit closeout acceptance.

@@ -26,9 +26,9 @@ Unitless line-height ratios are written in `em` (`1.2` becomes `1.2em`),
 because the parser drops unitless line heights. Component values come only
 from the source; lint warnings that only an invented value would remove stay.
 
-Run the skill-creator package validator, collection publication checks and
+Run the repository package validator (`scripts/validate_skill_package.py`), collection publication checks and
 `git diff --check`. Review `references/eval-fixtures.md` qualitatively or run
-isolated paired evals through skill-creator; distinguish that evidence from
+isolated paired evals through the host's official skill evaluation tools; distinguish that evidence from
 static package checks. For DESIGN format validation, use the current upstream
 linter when available; preserve sections the format does not define, such as
 Iconography, as extensions.

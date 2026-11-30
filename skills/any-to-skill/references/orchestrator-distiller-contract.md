@@ -55,8 +55,8 @@ needed.
 The orchestrator layer never marks a source capability as preserved by itself.
 The distiller layer never advances source cursor or review-coverage fields by
 itself.
-Skill-creator updates must be based on distillation receipts, not raw upstream
-diffs, whenever upstream material may change local skill behavior.
+Use distillation receipts as authoring input whenever upstream material may
+change local skill behavior.
 When a final local authoring result needs conservation review, the orchestrator
 frames the review packet for `skill-distiller`. The reviewer compares the
 result against accepted receipts and does not become the authoring owner.
@@ -193,7 +193,7 @@ Before routing receipts to a final authoring owner, classify the bundle:
   or missing.
 
 For `single-existing-skill`, produce a target-skill update packet for
-`skill-creator`. For `multi-existing-skills`, split the bundle into one
+the host's official skill-authoring tools. For `multi-existing-skills`, split the bundle into one
 target-skill update packet per existing skill; use repository architecture review
 only for an ownership or route decision. For `new-skill-needed`,
 `split-existing-skill`, `rename-or-move`, `collection-boundary`, or
@@ -203,7 +203,7 @@ only for an ownership or route decision. For `new-skill-needed`,
 
 When multiple distillation receipts point at the same local skill,
 `any-to-skill` may consolidate them into a target-skill update packet for
-`skill-creator`.
+the host's official skill-authoring tools.
 
 Include:
 
@@ -211,14 +211,14 @@ Include:
 - upstream sources, commits, segments, and checkout paths
 - distillation receipt paths or summaries
 - receipt counts and open blockers
-- source-specific guardrails that `skill-creator` must preserve
+- source-specific guardrails to preserve in the skill update
 - frozen cursor and coverage fields
 - user approvals already granted and approvals still needed
 - whether post-authoring conservation review is required before closeout
-- recommended skill-creator entry mode: revise, harden, eval, or package
+- recommended authoring operation: revise, harden, eval, or package
 
 Do not include final local wording, file patches, capability ledger rows, or
-coverage-state mutations in the update packet. `skill-creator` owns the
+coverage-state mutations in the update packet. The authoring workflow produces the
 single-skill edit, trigger boundary, progressive disclosure, fixture updates,
 eval flow, package preflight, and readiness decision. If receipts imply a new
 skill, a split, a rename, a move, or collection-boundary changes, prepare a
@@ -226,9 +226,8 @@ repository architecture packet instead. If receipts point to multiple existing
 skills without a boundary change, split them into separate target-skill update
 packets.
 
-The packet is not authorization to run skill-creator. It is the evidence bundle a
-human or explicitly approved workflow can hand to skill-creator for the final
-single-skill update.
+The packet is the evidence bundle for the final single-skill update. A human
+or explicitly approved workflow authorizes use of the official authoring tools.
 
 ## Repository Architecture Packet
 
@@ -250,8 +249,8 @@ Include:
 
 Do not include final skill wording, single-skill patches, or capability ledger
 rows. Repository architecture review decides placement, naming, migration, and
-repo shape; each resulting single skill still needs `skill-creator` for final
-skill content and readiness.
+repo shape. Use the host's official skill-authoring tools for each resulting
+skill's final content and readiness.
 
 ## Post-Authoring Conservation Review Packet
 
@@ -276,7 +275,7 @@ Include:
 Run the review per target skill or artifact, then summarize the bundle. A
 single-skill update has one review. Multi-skill fan-out has one review per
 target skill. New-skill and split flows review each resulting target skill
-after `skill-creator` writes it, while collection-level artifacts such as
+after authoring, while collection-level artifacts such as
 route stubs, manifests, docs paths, or migration notes get their own artifact
 row in the assignment map.
 

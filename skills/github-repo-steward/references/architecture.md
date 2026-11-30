@@ -26,7 +26,7 @@ paths, check names or membership lists are bundled. README layout and image
 rendering belong to `github-readme-design`; the icon and ecosystem release
 owners retain their implementations.
 
-Validate with the skill-creator package validator, `sh -n` for shell helpers,
+Validate with the repository package validator (`scripts/validate_skill_package.py`), `sh -n` for shell helpers,
 and `python3 -B -m unittest discover -s skills/github-repo-steward/tests -v` from
 the collection root. Tests use `REPO_STEWARD_TEST_OUTPUT` under the collection's
 ignored `.build/`. Use an ignored virtual environment with

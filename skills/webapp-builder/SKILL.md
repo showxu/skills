@@ -35,9 +35,7 @@ instead of inventing product decisions.
 This is a local integrated skill. It is not a byte-for-byte mirror of an
 upstream skill. It distills the engineering implementation portions of OpenAI
 `frontend-app-builder`, `react-best-practices`, and `shadcn-best-practices`
-into a Web app builder role. Visual concepting stays with `frontend-design`;
-single-file HTML artifact bundling stays with `web-artifacts-builder`; browser
-QA stays with `webapp-testing`.
+into a Web app builder role.
 
 See `references/source-receipt.md` for source provenance and capability
 disposition.
@@ -76,11 +74,14 @@ user explicitly requests a product change.
 ## When Not To Use
 
 - The task is primarily visual direction, concept design, restyling, UI polish,
-  or high-fidelity frontend aesthetics. Use `frontend-design`.
+  or high-fidelity frontend aesthetics. Use Anthropic's official
+  `frontend-design` or an equivalent host capability.
 - The task is to create a temporary shareable single-file HTML prototype or
-  review artifact. Use `web-artifacts-builder`.
+  review artifact. Use Anthropic's official `web-artifacts-builder` or an
+  equivalent host capability.
 - The task is browser QA, screenshots, console/network evidence, or coverage
-  verification. Use `webapp-testing`.
+  verification. Use Anthropic's official `webapp-testing`, host Browser,
+  or Playwright.
 - The task is Figma creation or Figma MCP operation.
 - The task requires defining product requirements, interaction behavior, or
   acceptance criteria that are not yet accepted.
@@ -128,8 +129,8 @@ user explicitly requests a product change.
 7. Verify with project commands.
    - Run the narrowest useful build, typecheck, lint, unit, or component tests
      supported by the repo.
-   - For rendered browser evidence, hand off to `webapp-testing` or use the
-     available Browser/Playwright backend when the current task includes QA.
+   - When the task includes rendered verification, use the available vendor QA
+     skill or host browser tools.
 8. Report product gaps and implementation evidence.
    - Name any missing product behavior, API contract, design detail, or test
      coverage that could not be resolved from local context.

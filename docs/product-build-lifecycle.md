@@ -25,8 +25,8 @@ The product-side prototype workflow is:
 2. `product-discovery`
 3. `product-requirements`
 4. `interaction-design`
-5. `frontend-design`
-6. `web-artifacts-builder`
+5. Vendor frontend design for Web UI projection
+6. Vendor HTML artifact tooling for single-file delivery
 
 Responsibilities:
 
@@ -36,8 +36,8 @@ Responsibilities:
 | Discovery | `product-discovery` | Direction, user/scenario framing, opportunity framing, assumptions, risks, and PRD-ready decisions. |
 | Requirements | `product-requirements` | PRD/product spec, scope, non-goals, stories, acceptance criteria, metrics, rules, risks, and traceability. |
 | Interaction design | `interaction-design` | Interaction model, platform context, flows, screens, states, actions, transitions, validation, feedback, recovery, edge cases, and prototype contract. |
-| Web UI projection | `frontend-design` | Visual UI projection, design-system extraction, interface expression, and UI surface quality. |
-| HTML artifact projection | `web-artifacts-builder` | Shareable single-file HTML prototype/review artifact. |
+| Web UI projection | Anthropic's official `frontend-design` or equivalent host capability | Visual UI projection, design-system extraction, interface expression, and UI surface quality. |
+| HTML artifact projection | Anthropic's official `web-artifacts-builder` or equivalent host capability | Shareable single-file HTML prototype/review artifact. |
 
 Rendered prototype artifacts are projections, not product source-of-truth
 artifacts. They must preserve upstream product behavior and report gaps instead
@@ -55,7 +55,7 @@ they are not mandatory product prototype stages.
 
 | Need | Owner | Notes |
 | --- | --- | --- |
-| Browser verification, screenshots, coverage, console evidence | `webapp-testing` | Optional verification/QA skill. It should not be treated as a default product package stage. |
+| Browser verification, screenshots, coverage, console evidence | Anthropic's official `webapp-testing`, host Browser, or Playwright | Optional verification when the prototype needs rendered evidence. |
 | Real Web app implementation | `webapp-builder` | Separate downstream implementation workflow, not part of the product prototype endpoint. |
 | Figma prototype or design artifact | Figma plugin skills / future design owner | Figma output is a projection, not product truth. |
 | Native app implementation | Swift/iOS/macOS engineering skills | Source-level implementation and platform API work remain engineering-owned. |
@@ -76,10 +76,9 @@ checkout keeps its own repository and marketplace.
 Closed or mostly closed:
 
 - Product source artifacts: discovery, requirements, interaction model.
-- Web UI projection: `frontend-design`.
-- HTML artifact projection: `web-artifacts-builder`.
+- Web UI and HTML artifact projection: official vendor skills or host tooling.
 - Real Web app implementation: `webapp-builder`.
-- Web/browser verification: `webapp-testing`.
+- Web/browser verification: official vendor skills or host browser tools.
 
 Open or intentionally delegated:
 

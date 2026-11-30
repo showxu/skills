@@ -20,7 +20,7 @@ repositories or guarantee issue resolution. Review compatibility through primary
 sources; do not infer new schemas from field names. Unknown formats stay with
 their runtime/storage owner.
 
-Run bundled tests and the skill-creator package validator for mechanical
+Run bundled tests and the repository package validator (`scripts/validate_skill_package.py`) for mechanical
 changes. Behavioral fixtures require isolated executor runs for benchmark
 claims. Synthetic tests do not prove automatic triggering, UI unloading,
 real model continuation or restoration of an actual user's thread.

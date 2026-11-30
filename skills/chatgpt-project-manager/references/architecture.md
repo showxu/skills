@@ -42,7 +42,7 @@ From the repository root:
 
 ```bash
 python3 -m unittest discover -s skills/chatgpt-project-manager/scripts/tests -v
-python3 skills/skill-creator/scripts/validate_skill_package.py skills/chatgpt-project-manager
+python3 -B scripts/validate_skill_package.py skills/chatgpt-project-manager
 git diff --check
 ```
 

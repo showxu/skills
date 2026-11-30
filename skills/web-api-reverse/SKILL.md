@@ -881,7 +881,7 @@ From this skill directory:
 ```bash
 swift test --enable-swift-testing
 swift run web-api-reverse doctor --json
-python3 ../skill-creator/scripts/validate_skill_package.py .
+python3 -B ../../scripts/validate_skill_package.py .
 ```
 
 Before publishing a provider:

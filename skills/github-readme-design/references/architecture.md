@@ -42,7 +42,7 @@ installation disables lifecycle scripts.
 The icon namespace, CSS URL/function and raster checks protect offline,
 self-contained rendering without active content or system font lookup.
 
-Validate with the skill-creator package validator and `npm ci --ignore-scripts && npm test` in
+Validate with the repository package validator (`scripts/validate_skill_package.py`) and `npm ci --ignore-scripts && npm test` in
 `skills/github-readme-design/scripts`. Tests use the collection's ignored
 `.build/`; the CI matrix compares terminal SVGs and social-preview PNG bytes on
 macOS and Linux. `npm run golden` deliberately updates those image goldens.

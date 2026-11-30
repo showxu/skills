@@ -10,5 +10,5 @@ skills/interaction-design/references/research/artifacts/
 skills/sketch-design/references/fixtures/apple-tvos-ui.sketch
 /.agent/*
 !/.agent/instructions/
-!/.agent/agents.json
+!/.agent/agents.yaml
 !/.agent/agents.resolved

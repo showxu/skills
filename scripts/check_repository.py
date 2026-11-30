@@ -12,7 +12,7 @@ import sys
 
 PRIVATE_PARTS = {".agent", ".codex", ".workspace", ".build", "__pycache__"}
 # Instruction units and their declaration and lock are the only tracked .agent files.
-AGENT_STATE_FILES = {".agent/agents.json", ".agent/agents.resolved"}
+AGENT_STATE_FILES = {".agent/agents.json", ".agent/agents.yaml", ".agent/agents.resolved"}
 AGENT_INSTRUCTIONS = ".agent/instructions/"
 PRIVATE_PATH = re.compile(rb"/(?:Users|home)/[A-Za-z0-9][A-Za-z0-9_.@-]*/")
 TOKEN = re.compile(rb"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})")
@@ -119,7 +119,7 @@ def plugin_manifest_findings(plugin):
 
 def collection_findings(root):
     spec = importlib.util.spec_from_file_location(
-        "skill_package_validator", root / "skills/skill-creator/scripts/validate_skill_package.py")
+        "skill_package_validator", root / "scripts/validate_skill_package.py")
     validator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(validator)
     skills = {path.name: path for path in (root / "skills").iterdir() if path.is_dir()}

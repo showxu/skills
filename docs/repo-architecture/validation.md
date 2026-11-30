@@ -1,7 +1,8 @@
 # Validation
 
-Use the target repository's declared checks first. For skill readiness,
-trigger hardening, and multi-skill review, use `skills/skill-creator/`.
+Use the target repository's declared checks first. Follow
+[Skill Authoring](../skill-authoring.md) for trigger and readiness review with
+the host's official authoring tools.
 
 ## Minimum Checks
 
@@ -17,6 +18,7 @@ trigger hardening, and multi-skill review, use `skills/skill-creator/`.
 ## Suggested Commands For This Monorepo
 
 ```bash
+python3 -B scripts/validate_skill_package.py skills/<name>
 python3 -B scripts/check_repository.py
 git diff --check
 ```

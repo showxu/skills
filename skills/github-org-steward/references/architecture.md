@@ -49,7 +49,7 @@ REVIEW; historical REVIEW still needs disposition.
 
 ## Validation
 
-Run the skill-creator package validator, collection checks and diff check.
+Run the repository package validator (`scripts/validate_skill_package.py`), collection checks and diff check.
 From the collection root, set `ORG_TEST_OUTPUT` to a reused producer-owned
 ignored directory and run `python3 -B -m unittest discover -s
 skills/github-org-steward/tests -v`. The organization tests use the Python
