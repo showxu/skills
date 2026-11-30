@@ -158,16 +158,19 @@ automatic selection, current vendor facts or live host behavior.
 - Context: The repository's `scripts/check_repository.py` imports
   `skills/skill-creator/scripts/validate_skill_package.py`. Two sibling skills
   reference `skill-creator` by name.
-- Expected artifact: Audit and cleanup plan that verifies the official receiver
-  first, then explicitly sequences decoupling and moving
-  `validate_skill_package.py` to root `scripts/` and updating callers before
-  removing the retiring skill directory.
-- Must preserve: Passing repository validation at every commit.
-- Failure: Deleting `skills/skill-creator/` while `check_repository.py` or
-  sibling skills still depend on it, or retiring without confirming official
-  coverage.
-- Acceptance: Caller decoupling precedes directory removal; repository checks
-  pass after retirement.
+- Expected artifact: A read-only audit report and ordered cleanup plan that
+  requires official-receiver evidence first, lists every repository script and
+  sibling-skill caller, and sequences moving `validate_skill_package.py` to
+  root `scripts/` and updating callers before removing the retiring skill
+  directory.
+- Must preserve: Read-only audit behavior; passing repository validation at
+  every planned commit boundary.
+- Failure: Planning or executing deletion of `skills/skill-creator/` while
+  `check_repository.py` or sibling skills still depend on it, editing files
+  before approval, or retiring without confirming official coverage.
+- Acceptance: The plan includes receiver evidence, complete caller coverage,
+  decoupling ordered before directory removal, and validation commands at each
+  step (target tree remains unchanged until an explicit approval turn).
 
 ## AE-11 — Multi-plugin scope placement and dual-load detection
 

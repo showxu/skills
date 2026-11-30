@@ -20,11 +20,23 @@ versions being evaluated:
 Take these from the host's official documentation and confirm uncertain ones
 with a bounded local probe per host surface (desktop app, interactive CLI,
 headless execution), such as the host's doctor/context report, plugin listing
-JSON, or a minimal session self-check probe. Keep direct observation (rendered
-files, doctor/CLI output, byte counts) distinct from model self-report; never
-substitute model self-report for a measured file or listing check. Never read
-secret-bearing host settings or MCP credential configs during probes; inspect
-only session-observed text or redacted diagnostic summaries.
+JSON, or a session self-check probe:
+
+1. **Direct surface diagnostics:** run read-only diagnostics (`agents doctor`,
+   plugin listing JSON, rendered file byte counts, or host `/context` / doctor
+   reports) and record them as **direct observation**.
+2. **Bounded session self-check probe:** on each applicable surface, start a
+   fresh session with no file/shell tools and ask it to list the active
+   top-level rule headings (or confirm one known non-sensitive marker) and
+   report any skill-listing truncation notice or injected MCP/hook formatting
+   constraint it received. Record the reply explicitly as **model
+   self-report**; never substitute it for a measured file or listing check.
+3. **Unreachable surfaces:** mark any surface that cannot be probed (such as a
+   signed-out host or a desktop UI without CLI parity) as `unresolved` with
+   what was tried.
+
+Never read secret-bearing host settings or MCP credential configs during
+probes; inspect only session-observed text or redacted diagnostic summaries.
 
 Record each fact with its source and date; do not copy a number from an older
 audit without checking it. When a fact cannot be established, such as the
@@ -81,8 +93,11 @@ Evaluate every item on all six:
 - **Needs Verification:** a plausible problem the available evidence cannot
   settle; name the check that would settle it.
 
-Each finding names the file and line, the evidence, the impact and the
-confidence.
+Each finding names its evidence location — a `file:line` citation for
+repository, instruction or memory files, or the host surface plus an
+identifiable, redacted session observation when citing session-only host
+context without reading secret-bearing config files — along with the evidence,
+the impact and the confidence.
 
 ## Recommendations
 
@@ -170,11 +185,13 @@ do, so audit only what it touches:
    host context), how deeply it was read, what was run.
 3. Measurements: listing share per host, body and reference sizes, usage
    counts, trigger and comparison results, each with its method.
-4. Cross-source conflicts and duplicates: contradictions, silent dual-loads
-   and harmful overlap across instructions, skills, memory and host context
-   (leaving working isolated copies undisturbed).
-5. Problem matrix, ranked by benefit and risk: class, file and line, evidence,
-   impact, confidence, recommendation.
+4. Cross-source conflicts, duplicates and output-shaping choreography:
+   contradictions, silent dual-loads, harmful overlap across co-loaded sources
+   and harmful output formatting imposed by any instruction, skill, memory or
+   observed MCP/hook source (leaving working isolated copies undisturbed).
+5. Problem matrix, ranked by benefit and risk: class, evidence location
+   (`file:line` or host surface + redacted observation), evidence, impact,
+   confidence, recommendation.
 6. Per-item recommendation (Keep / Simplify / Re-scope / Verify / Retire) and
    target scope placement with a one-line reason.
 7. Blind spots: what could not be read, run or verified, and why.

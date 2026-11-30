@@ -53,14 +53,9 @@ excerpt, publisher, date, the concrete recommendation, its model, host or
 platform conditions, and the local artifact it could improve. Mark an excerpt
 as an excerpt until the full current page is checked.
 
-Primary vendor guidance references to check by condition (keep links and
-conditions, never copy vendor prose into local skills):
-
-| Vendor | Official source | Applicability conditions |
-| --- | --- | --- |
-| Anthropic | [Prompt audit guide (`anthropics/skills`)](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md) and [Claude Code memory docs](https://code.claude.com/docs/en/memory) | Claude models, `CLAUDE.md`, memory files and Claude Code plugin surfaces |
-| OpenAI | [Codex documentation](https://developers.openai.com/codex/) and [OpenAI prompting guides](https://platform.openai.com/docs/guides/prompt-engineering) | GPT/Codex models, `AGENTS.md`, Codex skills and native plugins |
-| Google | [Antigravity documentation](https://antigravity.google/docs/) and [Gemini prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) | Gemini models, Antigravity rules, skills and `agy plugin` surfaces |
+Primary vendor guidance references with their applicability conditions and
+verification methods live in [Vendor sources](vendor-sources.md) (keep links
+and conditions there; never copy vendor prose into local skills).
 
 When vendors recommend different techniques, check whether their hosts,
 models, task sizes or tools differ, and keep each recommendation with its

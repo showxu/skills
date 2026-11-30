@@ -22,9 +22,10 @@ lower token count is not a goal by itself.
 
 - **Scope:** one skill collection or multi-plugin marketplace root, named
   skills within one, one instruction source (its units, declaration and
-  generated targets), or an agent memory and session-observed host-context set
-  (memory files, MCP server instructions, hooks, output styles). Audit one
-  scope at a time; several scopes get separate reports.
+  generated targets), or one named host/project environment with an explicit
+  set of co-loaded sources (such as its global instructions, active skills,
+  memory files and session-observed host context: MCP instructions, hooks,
+  output styles). Keep separate reports for independent environments.
 - **Versions:** the model, host (Claude Code, Codex, Antigravity or another
   declared host) and agent-tool versions the scope is being evaluated for. Read
   them from the hosts; do not assume them.

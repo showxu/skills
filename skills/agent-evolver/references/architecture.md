@@ -16,8 +16,9 @@ approves.
 - `references/instructions.md` owns how instruction files, memory and observed
   host context are produced, evaluated, changed and verified.
 - `references/evidence.md` owns source classes, the deterministic-vs-semantic
-  boundary, vendor guidance references, secret-safe observation, version
-  evidence and usage evidence.
+  boundary, vendor guidance rules, secret-safe observation, version evidence
+  and usage evidence; `references/vendor-sources.md` is the machine-discoverable
+  source map for primary vendor guidance links.
 - `references/eval-fixtures.md` owns behavior cases.
 - `scripts/collect_sources.py` lists declared sources for exact skills.
 - `scripts/usage_counts.py` counts skill use in local session logs, with
