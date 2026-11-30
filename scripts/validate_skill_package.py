@@ -15,7 +15,9 @@ MAX_NAME_LENGTH = 64
 MAX_COMPATIBILITY_LENGTH = 500
 ALLOWED_FRONTMATTER_PROPERTIES = {"name", "description", "license", "allowed-tools", "metadata", "compatibility"}
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---(?:\n|$)", re.S)
-BLOCK_SCALARS = {">", ">-", ">+", "|", "|-", "|+"}
+BLOCK_SCALAR_RE = re.compile(
+    r"^(?P<style>[|>])(?:(?P<chomp>[+-])(?P<indent1>[1-9])?|(?P<indent2>[1-9])(?P<chomp2>[+-])?)?$"
+)
 RESOURCE_DIRS = ("references", "scripts", "assets", "agents")
 PACKAGE_WARNING_NAMES = {"__pycache__", ".DS_Store", "node_modules"}
 
@@ -27,16 +29,83 @@ def normalize_scalar(raw: str) -> str:
     return value
 
 
-def collect_block(lines: list[str], start: int) -> tuple[str, int]:
+def decode_block_scalar(
+    raw_lines: list[str],
+    style: str,
+    chomp: str,
+    explicit_indent: int | None,
+) -> str:
+    if explicit_indent is not None:
+        indent = explicit_indent
+    else:
+        first_content = next((line for line in raw_lines if line.strip(" ") != ""), None)
+        if first_content is None:
+            return "\n" * len(raw_lines) if chomp == "+" else ""
+        indent = len(first_content) - len(first_content.lstrip(" "))
+
+    stripped: list[str] = []
+    for line in raw_lines:
+        if line.strip(" ") == "" and len(line) <= indent:
+            stripped.append("")
+        elif line.startswith(" " * indent):
+            stripped.append(line[indent:])
+        else:
+            stripped.append(line.lstrip(" "))
+
+    end = len(stripped)
+    while end > 0 and stripped[end - 1] == "":
+        end -= 1
+    content = stripped[:end]
+    trailing_empty = len(stripped) - end
+    if not content:
+        return "\n" * len(stripped) if chomp == "+" else ""
+
+    if style == "|":
+        body = "\n".join(content)
+    else:
+        parts: list[str] = []
+        empty_run = 0
+        prev_more_indented = False
+        for line in content:
+            if line == "":
+                empty_run += 1
+                continue
+            more_indented = line[0] in {" ", "\t"}
+            if not parts:
+                parts.append("\n" * empty_run + line)
+                empty_run = 0
+            elif empty_run > 0:
+                newlines = empty_run + 1 if (prev_more_indented or more_indented) else empty_run
+                parts.append("\n" * newlines + line)
+                empty_run = 0
+            else:
+                parts.append(("\n" if (prev_more_indented or more_indented) else " ") + line)
+            prev_more_indented = more_indented
+        body = "".join(parts)
+
+    if chomp == "-":
+        return body
+    if chomp == "+":
+        return body + "\n" * (1 + trailing_empty)
+    return body + "\n"
+
+
+def collect_block(
+    lines: list[str],
+    start: int,
+    style: str = ">",
+    chomp: str = "-",
+    explicit_indent: int | None = None,
+) -> tuple[str, int]:
     collected: list[str] = []
     index = start
     while index < len(lines):
         line = lines[index]
         if line and not line.startswith(" "):
             break
-        collected.append(line.strip())
+        collected.append(line)
         index += 1
-    return " ".join(part for part in collected if part).strip(), index
+    return decode_block_scalar(collected, style=style, chomp=chomp, explicit_indent=explicit_indent), index
 
 
 def parse_frontmatter(skill_md: Path) -> tuple[dict[str, str], list[str], list[str]]:
@@ -48,7 +117,7 @@ def parse_frontmatter(skill_md: Path) -> tuple[dict[str, str], list[str], list[s
     values: dict[str, str] = {}
     keys: list[str] = []
     errors: list[str] = []
-    lines = match.group(1).splitlines()
+    lines = match.group(1).replace("\r\n", "\n").split("\n")
     index = 0
 
     while index < len(lines):
@@ -70,12 +139,19 @@ def parse_frontmatter(skill_md: Path) -> tuple[dict[str, str], list[str], list[s
         value = value.strip()
         keys.append(key)
 
-        if value in BLOCK_SCALARS:
-            parsed, index = collect_block(lines, index + 1)
+        block_match = BLOCK_SCALAR_RE.match(value)
+        if block_match:
+            style = block_match.group("style")
+            chomp = block_match.group("chomp") or block_match.group("chomp2") or ""
+            indent_raw = block_match.group("indent1") or block_match.group("indent2")
+            explicit_indent = int(indent_raw) if indent_raw else None
+            parsed, index = collect_block(
+                lines, index + 1, style=style, chomp=chomp, explicit_indent=explicit_indent
+            )
             values[key] = parsed
             continue
         if value == "" and index + 1 < len(lines) and lines[index + 1].startswith(" "):
-            parsed, index = collect_block(lines, index + 1)
+            parsed, index = collect_block(lines, index + 1, style=">", chomp="-")
             values[key] = parsed
             continue
 
@@ -168,8 +244,8 @@ def validate_skill(skill_dir: Path, package_mode: bool) -> dict[str, object]:
     else:
         checks.append("frontmatter name matches directory")
 
-    description = frontmatter.get("description", "").strip()
-    if not description:
+    description = frontmatter.get("description", "")
+    if not description.strip():
         errors.append("frontmatter missing description")
     elif "<" in description or ">" in description:
         errors.append("frontmatter description cannot contain angle brackets")

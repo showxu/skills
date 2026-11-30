@@ -253,7 +253,7 @@ def collection_findings(root):
             if result["errors"]:
                 continue
             frontmatter, _, _ = validator.parse_frontmatter(path / "SKILL.md")
-            description = frontmatter["description"].strip()
+            description = frontmatter["description"]
             descriptions[name][path.name] = description
             if len(description) > MAX_SKILL_DESCRIPTION_CHARS:
                 findings.append(

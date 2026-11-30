@@ -231,6 +231,36 @@ class CollectionTests(unittest.TestCase):
             self.check(),
         )
 
+    def test_block_scalar_description_counts_decoded_length(self):
+        skill_md = self.root / "plugins/core/skills/example/SKILL.md"
+        run = "A" * 139
+        # YAML decodes `|-` with two blank lines between 139-char lines to 139 + 3 + 139 = 281 chars.
+        skill_md.write_text(
+            f"---\nname: example\ndescription: |-\n  {run}\n\n\n  {run}\n---\n\n# Example\n",
+            encoding="utf-8",
+        )
+        self.assertIn(
+            f"plugins/core/skills/example: description length 281 exceeds "
+            f"{repository.MAX_SKILL_DESCRIPTION_CHARS} characters",
+            self.check(),
+        )
+
+    def test_installed_upstream_status_honors_root_outside_checkout(self):
+        source_helper = ROOT / "plugins/skill-maint/skills/any-to-skill/scripts/upstream-status"
+        with tempfile.TemporaryDirectory() as installed_dir:
+            copied_helper = Path(installed_dir) / "upstream-status"
+            copied_helper.write_bytes(source_helper.read_bytes())
+            result = subprocess.run(
+                [sys.executable, "-B", str(copied_helper), "--root", str(ROOT)],
+                cwd=installed_dir,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("scope", result.stdout)
+        self.assertIn("reviewed", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

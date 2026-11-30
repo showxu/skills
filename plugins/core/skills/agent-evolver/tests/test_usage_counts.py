@@ -370,6 +370,28 @@ class UsageCountsTests(HelperTestCase):
                 self.run_helper("usage_counts.py", "--skills-root", self.skills, "--since", "2026-10-01",
                                 "--until", until, expected=1)
 
+    def test_discovers_multi_plugin_collection_including_zero_use_skills(self):
+        plugins_root = self.repository / "plugins"
+        for plugin, skill in (("core", "alpha"), ("app-gtm", "beta"), ("skill-maint", "unused")):
+            path = plugins_root / plugin / "skills" / skill / "SKILL.md"
+            path.parent.mkdir(parents=True)
+            path.write_text(f"---\nname: {skill}\ndescription: fixture\n---\n", encoding="utf-8")
+        self.jsonl(self.codex_home / "sessions" / "session.jsonl", [
+            codex_meta(self.root / "outside"), codex_call("alpha"),
+        ])
+        self.jsonl(self.claude_projects / "project" / "session.jsonl", [
+            claude_call("app-gtm:beta", cwd=self.root / "outside"),
+        ])
+        report = json.loads(self.run_helper(
+            "usage_counts.py", "--skills-root", plugins_root,
+            "--since", "2026-10-01", "--until", "2026-10-03", "--json",
+        ).stdout)
+        self.assertEqual(report["counts"], {
+            "alpha": {"codex": {"uses": 1, "maintenance": 0}, "claude-code": {"uses": 0, "maintenance": 0}},
+            "beta": {"codex": {"uses": 0, "maintenance": 0}, "claude-code": {"uses": 1, "maintenance": 0}},
+            "unused": {"codex": {"uses": 0, "maintenance": 0}, "claude-code": {"uses": 0, "maintenance": 0}},
+        })
+
 
 if __name__ == "__main__":
     unittest.main()

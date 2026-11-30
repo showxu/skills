@@ -1,6 +1,6 @@
 ---
 name: github-readme-design
-description: "Lay out and render GitHub repository READMEs and org profiles from a supplied info set and DESIGN: first-screen layout, badges, Quick Look, social previews and light/dark terminal demo recordings. Not for deciding README facts, repo settings or icon design."
+description: "Lay out and render GitHub repository READMEs and org profiles from a supplied info set and DESIGN: first-screen layout, badges, Quick Look, social previews and light/dark terminal demo recordings. Not for README facts, settings, icon design or personal profile READMEs."
 ---
 
 # GitHub README Design

@@ -10,8 +10,10 @@
   `plugin.json`, and `.claude-plugin/plugin.json`. To upgrade, remove the
   previous single `showxu-skills` plugin, refresh the `showxu-skills`
   marketplace, and install `core@showxu-skills` globally plus any domain
-  plugins needed per project (or update direct links to
-  `plugins/<plugin>/skills/<skill>/`).
+  plugins needed per project; update direct links to
+  `plugins/<plugin>/skills/<skill>/` and any composite GitHub Action `uses:`
+  reference from `showxu/skills/skills/github-readme-design/scripts` to
+  `showxu/skills/plugins/core/skills/github-readme-design/scripts`.
 - Retired four skills covered by vendor-official suites (`skill-creator`,
   `frontend-design`, `web-artifacts-builder`, and `webapp-testing`), moving the
   shared package validator to `scripts/validate_skill_package.py`.

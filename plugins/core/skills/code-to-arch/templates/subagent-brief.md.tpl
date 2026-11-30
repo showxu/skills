@@ -14,8 +14,9 @@
 
 ## Recommended Runtime
 
-Use `gpt-5.3-codex` with `xhigh` reasoning effort when the host supports
-explicit subagent model selection. If unavailable, use the host default.
+Select the model and reasoning effort from the active model-routing policy when
+the host supports explicit subagent model selection. If unavailable, use the
+host default.
 
 ## Parallelization
 

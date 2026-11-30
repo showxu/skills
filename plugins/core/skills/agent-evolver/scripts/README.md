@@ -18,10 +18,14 @@ output lists source locations; checking them is the audit's work.
 Counts, per skill in a collection, how often each host used it over a window:
 
 ```bash
-python3 scripts/usage_counts.py --skills-root <repository>/skills --since <YYYY-MM-DD> --json
+python3 scripts/usage_counts.py --skills-root <repository>/plugins --since <YYYY-MM-DD> --json
 ```
 
-- Skill names come from each `<skills-root>/*/SKILL.md` frontmatter `name`.
+- Pass `<repository>/plugins` for a multi-plugin collection (matching
+  `<skills-root>/*/skills/*/SKILL.md`), or pass `<repository>/skills` /
+  `<plugin>/skills` for a flat skills directory (matching
+  `<skills-root>/*/SKILL.md`).
+- Skill names come from each matched `SKILL.md` frontmatter `name`.
 - Codex: a session counts once for a skill when a tool call's arguments
   mention a path ending in `/<name>/SKILL.md`; user-input and plan tools are
   ignored, and a mention without a read can still count. Rollouts are read

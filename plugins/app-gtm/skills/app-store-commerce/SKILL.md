@@ -1,6 +1,6 @@
 ---
 name: app-store-commerce
-description: "Audit and plan Apple App Store pricing, territory availability, IAPs, auto-renewable subscriptions, commerce localizations and RevenueCat catalog drift with confirmation-gated plans. Not for StoreKit code, live mutations, ASO or release submission."
+description: "Audit, plan and apply confirmation-gated Apple App Store pricing, territory availability, IAPs, auto-renewable subscriptions, commerce localizations and RevenueCat catalog reconciliation. Not for StoreKit code, unconfirmed live mutations, ASO or release submission."
 ---
 
 # App Store Commerce

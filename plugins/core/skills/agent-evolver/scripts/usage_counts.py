@@ -28,7 +28,8 @@ def skill_names(root: Path) -> list[str]:
     if not root.is_dir():
         raise ValueError("--skills-root must be an existing directory")
     names = set()
-    for path in sorted(root.glob("*/SKILL.md")):
+    candidates = sorted({*root.glob("*/SKILL.md"), *root.glob("*/skills/*/SKILL.md")})
+    for path in candidates:
         text = path.read_text(encoding="utf-8")
         frontmatter = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)", text, re.S)
         name = re.search(r"^name:\s*(.+?)\s*$", frontmatter[1], re.M) if frontmatter else None

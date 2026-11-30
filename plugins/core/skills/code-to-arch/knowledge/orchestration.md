@@ -23,9 +23,9 @@ Do not add a separate HITL gate only to dispatch bounded collection subagents
 when the source scope and non-goals are already clear. Use HITL for material
 scope, boundary, reconstruction, and architecture-truth decisions.
 
-Recommended subagent runtime: `gpt-5.3-codex` with `xhigh` reasoning effort,
-when the host supports explicit model and effort selection. If unavailable, use
-the host default rather than blocking the workflow.
+Recommended subagent runtime: select the model and reasoning effort from the
+active model-routing policy when the host supports explicit selection. If
+unavailable, use the host default rather than blocking the workflow.
 
 Parallelize subagents by independent source, donor category, or review role
 when their scopes do not overlap. Do not parallelize dependent synthesis,

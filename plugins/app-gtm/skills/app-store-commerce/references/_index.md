@@ -13,3 +13,4 @@ Load only the file needed for the current operation:
 - `live-operation-safety.md`: confirmation gates for pricing/catalog writes.
 - `commerce-manifest.md`: local JSON manifest shapes accepted by
   `scripts/catalog_drift.py`.
+- `eval-fixtures.md`: routing and confirmation-gate behavior fixtures.

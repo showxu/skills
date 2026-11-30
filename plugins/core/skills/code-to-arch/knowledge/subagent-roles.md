@@ -5,9 +5,9 @@ scoped, independent evidence gathering across multiple donors, source types, or
 review angles. If the host or current user/system policy does not allow
 subagents, use the same roles as serial sections in the main context.
 
-Default subagent runtime: use `gpt-5.3-codex` with `xhigh` reasoning effort for
-these roles when the host supports explicit model selection. If unavailable, use
-the current host default and keep the same role boundaries.
+Default subagent runtime: select the model and reasoning effort from the active
+model-routing policy when the host supports explicit selection. If unavailable,
+use the current host default and keep the same role boundaries.
 
 Run independent roles in parallel when possible. Keep overlapping scopes,
 dependent follow-up questions, synthesis, and HITL decisions in the main
