@@ -173,9 +173,10 @@ do, so audit only what it touches:
 3. Evaluate those items on the dimensions the recommendation affects, using
    the same evidence and eval rules as a full audit.
 4. Report one row per recommendation: the recommendation and its conditions,
-   the affected items with file and line, the proposed change or "no change",
-   and the evidence. Changes to the user's principles, permissions or
-   validation standards are listed as decisions for the user.
+   the affected items with their evidence location (`file:line` or host surface
+   + redacted session observation), the proposed change or "no change", and the
+   evidence. Changes to the user's principles, permissions or validation
+   standards are listed as decisions for the user.
 
 ## Report
 
