@@ -249,6 +249,13 @@ The root `.agents/plugins/marketplace.json` (Codex) and
 with sources relative to the repository root. See
 [Versioning](../VERSIONING.md#version-source) for the source and mirrors.
 
+Helper scripts shipped under `plugins/<group>/skills/<name>/scripts/` must be
+self-contained: depend only on the standard library and files bundled inside
+the same skill directory, never importing from the repository root `scripts/`
+or sibling plugins. Read-only inspection scripts that accept a `--root` or
+target repository path must treat that path as untrusted data and must never
+import or execute code from the target checkout.
+
 Run package validation for each skill. Run `claude plugin validate .` for the
 Claude marketplace and `claude plugin validate plugins/<group>` for an
 individual plugin.

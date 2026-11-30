@@ -42,8 +42,11 @@ enabled. Required policy and validation checks still gate every merge.
 ## Publication
 
 See [VERSIONING.md](VERSIONING.md) for versions and tags. Each host publishes
-one `showxu-skills` plugin. The Claude marketplace entry uses `source: "./"`;
-the Codex marketplace points to the repository's `master` branch.
+the `showxu-skills` marketplace containing six plugins under `plugins/<group>/`
+(`core`, `product-design`, `app-gtm`, `engineering-specialists`, `codex-ops`,
+and `skill-maint`). Both `.claude-plugin/marketplace.json` and
+`.agents/plugins/marketplace.json` register the same plugins with relative
+`./plugins/<group>` sources.
 
 After publication, verify the README's marketplace and plugin installation
 commands against the public revision in isolated host configuration directories.
