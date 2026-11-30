@@ -30,13 +30,37 @@ example `agents watch status` and `agents watch diff`) shows what changed
 since they were last reviewed. Propose a source map
 before a broad fact refresh of a skill without one.
 
+## Deterministic vs. Semantic Checks
+
+Keep deterministic tooling separate from semantic evolution judgment:
+
+- **Deterministic instruments** (`agents doctor`, `agents audit`, repository
+  validators and schema checks) own mechanical verification: Unicode/integrity
+  checks, listing character budgets, per-rule byte ceilings, broken links,
+  duplicate skill names, pin drift and symlink-vs-plugin dual-load detection.
+- **Semantic audit (`agent-evolver`)** consumes those deterministic reports and
+  owns capability gain, trigger quality, cross-source contradiction analysis,
+  vendor-guidance mapping, scope placement and evolution decisions.
+
+Run or read the deterministic checks first so semantic review starts from
+measured state rather than manual re-counting.
+
 ## Vendor Guidance
 
-Treat OpenAI, Anthropic, Apple, Swift and other vendors' guidance as evidence
-to inspect, not as replacement policy. Record the URL or supplied excerpt,
-publisher, date, the concrete recommendation, its model, host or platform
-conditions, and the local artifact it could improve. Mark an excerpt as an
-excerpt until the full current page is checked.
+Treat OpenAI, Anthropic, Google, Apple, Swift and other vendors' guidance as
+evidence to inspect, not as replacement policy. Record the URL or supplied
+excerpt, publisher, date, the concrete recommendation, its model, host or
+platform conditions, and the local artifact it could improve. Mark an excerpt
+as an excerpt until the full current page is checked.
+
+Primary vendor guidance references to check by condition (keep links and
+conditions, never copy vendor prose into local skills):
+
+| Vendor | Official source | Applicability conditions |
+| --- | --- | --- |
+| Anthropic | [Prompt audit guide (`anthropics/skills`)](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md) and [Claude Code memory docs](https://code.claude.com/docs/en/memory) | Claude models, `CLAUDE.md`, memory files and Claude Code plugin surfaces |
+| OpenAI | [Codex documentation](https://developers.openai.com/codex/) and [OpenAI prompting guides](https://platform.openai.com/docs/guides/prompt-engineering) | GPT/Codex models, `AGENTS.md`, Codex skills and native plugins |
+| Google | [Antigravity documentation](https://antigravity.google/docs/) and [Gemini prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) | Gemini models, Antigravity rules, skills and `agy plugin` surfaces |
 
 When vendors recommend different techniques, check whether their hosts,
 models, task sizes or tools differ, and keep each recommendation with its
@@ -44,6 +68,14 @@ conditions. One host's loading behavior does not establish another's; inspect
 the rendered input or probe the host before claiming loss or truncation. A
 newer model's prompting advice does not remove provenance, permission or
 acceptance obligations.
+
+## Secret-Safe Observation
+
+When inspecting host-injected context (MCP server instructions, hooks, output
+styles) or memory files during an audit, read only session-observed text,
+unprivileged skill/instruction/memory files, or redacted diagnostic summaries.
+Never open or echo secret-bearing settings, `.env` files, keychain exports or
+MCP server credential blocks.
 
 ## Platform and Version Evidence
 

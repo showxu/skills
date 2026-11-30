@@ -38,9 +38,19 @@ Keep one change per step so each can be reviewed on its own:
    guards that the item's own contract or practice requires; do not add the
    same generic restrictions to every skill.
 
-Before retiring an item, confirm its receiver covers the retained capability
-under real discovery and use, then update references and installation through
-their owners. Keep correct provenance records.
+Before retiring an item, complete all three gates:
+
+1. **Receiver verification:** confirm the receiving owner — including a
+   vendor-official skill or native plugin — is available on the target hosts
+   and covers the retained capability under real discovery and use.
+2. **Caller and validator decoupling:** search the repository (scripts, CI
+   workflows, tests, docs, sibling skills and manifests) for imports, helper
+   scripts or path references into the retiring skill. Move any shared
+   validator or helper to a repository-owned location (such as root `scripts/`)
+   and update callers before deleting the skill directory.
+3. **Reference and installation handoff:** update internal references and
+   record installation/plugin follow-ups for the installation owner. Keep
+   correct provenance records.
 
 Renaming a skill is breaking: record the rename and the upgrade step in the
 repository's changelog.
