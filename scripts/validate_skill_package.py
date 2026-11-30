@@ -22,10 +22,75 @@ RESOURCE_DIRS = ("references", "scripts", "assets", "agents")
 PACKAGE_WARNING_NAMES = {"__pycache__", ".DS_Store", "node_modules"}
 
 
+_DOUBLE_QUOTE_ESCAPES = {
+    "0": "\0",
+    "a": "\a",
+    "b": "\b",
+    "t": "\t",
+    "\t": "\t",
+    "n": "\n",
+    "v": "\v",
+    "f": "\f",
+    "r": "\r",
+    "e": "\x1b",
+    " ": " ",
+    '"': '"',
+    "/": "/",
+    "\\": "\\",
+    "N": "\u0085",
+    "_": "\u00a0",
+    "L": "\u2028",
+    "P": "\u2029",
+}
+
+
+def _decode_double_quoted(inner: str) -> str:
+    out: list[str] = []
+    index = 0
+    length = len(inner)
+    while index < length:
+        ch = inner[index]
+        if ch != "\\" or index + 1 >= length:
+            out.append(ch)
+            index += 1
+            continue
+        nxt = inner[index + 1]
+        if nxt in _DOUBLE_QUOTE_ESCAPES:
+            out.append(_DOUBLE_QUOTE_ESCAPES[nxt])
+            index += 2
+        elif nxt == "x" and index + 4 <= length:
+            try:
+                out.append(chr(int(inner[index + 2 : index + 4], 16)))
+                index += 4
+            except ValueError:
+                out.append(ch)
+                index += 1
+        elif nxt == "u" and index + 6 <= length:
+            try:
+                out.append(chr(int(inner[index + 2 : index + 6], 16)))
+                index += 6
+            except ValueError:
+                out.append(ch)
+                index += 1
+        elif nxt == "U" and index + 10 <= length:
+            try:
+                out.append(chr(int(inner[index + 2 : index + 10], 16)))
+                index += 10
+            except ValueError:
+                out.append(ch)
+                index += 1
+        else:
+            out.append(ch)
+            index += 1
+    return "".join(out)
+
+
 def normalize_scalar(raw: str) -> str:
     value = raw.strip()
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
-        return value[1:-1]
+    if len(value) >= 2 and value[0] == "'" and value[-1] == "'":
+        return value[1:-1].replace("''", "'")
+    if len(value) >= 2 and value[0] == '"' and value[-1] == '"':
+        return _decode_double_quoted(value[1:-1])
     return value
 
 

@@ -245,21 +245,88 @@ class CollectionTests(unittest.TestCase):
             self.check(),
         )
 
-    def test_installed_upstream_status_honors_root_outside_checkout(self):
-        source_helper = ROOT / "plugins/skill-maint/skills/any-to-skill/scripts/upstream-status"
-        with tempfile.TemporaryDirectory() as installed_dir:
-            copied_helper = Path(installed_dir) / "upstream-status"
-            copied_helper.write_bytes(source_helper.read_bytes())
+    def test_quoted_scalar_description_counts_decoded_length(self):
+        skill_md = self.root / "plugins/core/skills/example/SKILL.md"
+        # Single-quoted YAML decodes '' to '; 275 'a' + "don''t" is 280 decoded chars (in budget).
+        exact_single = "'" + ("a" * 275) + "don''t'"
+        skill_md.write_text(
+            f"---\nname: example\ndescription: {exact_single}\n---\n\n# Example\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(self.check(), "")
+
+        # Adding one character makes it 281 decoded chars (over budget).
+        over_single = "'" + ("a" * 276) + "don''t'"
+        skill_md.write_text(
+            f"---\nname: example\ndescription: {over_single}\n---\n\n# Example\n",
+            encoding="utf-8",
+        )
+        self.assertIn(
+            f"plugins/core/skills/example: description length 281 exceeds "
+            f"{repository.MAX_SKILL_DESCRIPTION_CHARS} characters",
+            self.check(),
+        )
+
+        # Double-quoted YAML decodes \" to "; 278 'a' + '\"' + 'b' is 280 decoded chars (in budget).
+        exact_double = '"' + ("a" * 278) + '\\"b"'
+        skill_md.write_text(
+            f"---\nname: example\ndescription: {exact_double}\n---\n\n# Example\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(self.check(), "")
+
+    def test_installed_upstream_status_honors_manifest_only_root_without_executing_target(self):
+        source_scripts = ROOT / "plugins/skill-maint/skills/any-to-skill/scripts"
+        with tempfile.TemporaryDirectory() as installed_dir, tempfile.TemporaryDirectory() as target_dir:
+            installed_scripts = Path(installed_dir) / "scripts"
+            installed_scripts.mkdir()
+            for filename in ("upstream-status", "upstream_manifest.py"):
+                (installed_scripts / filename).write_bytes((source_scripts / filename).read_bytes())
+
+            target_root = Path(target_dir)
+            (target_root / "upstreams.yaml").write_text(
+                "sources:\n"
+                "  - id: demo-source\n"
+                "    type: git\n"
+                "    last_seen: 2026-11-30\n"
+                "    tracking:\n"
+                "      last_checked_commit: 0123456789abcdef0123456789abcdef01234567\n"
+                "    review_coverage:\n"
+                "      status: complete\n"
+                "      reviewed_commit: 0123456789abcdef0123456789abcdef01234567\n"
+                "      open_items: 0\n"
+                "      outcome: reviewed\n",
+                encoding="utf-8",
+            )
+            # First test a manifest-only directory with no scripts/ directory at all.
+            manifest_only = subprocess.run(
+                [sys.executable, "-B", str(installed_scripts / "upstream-status"), "--root", str(target_root)],
+                cwd=installed_dir,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(manifest_only.returncode, 0, manifest_only.stderr)
+            self.assertIn("demo-source", manifest_only.stdout)
+            self.assertIn("0123456789ab", manifest_only.stdout)
+
+            # Then add a poison module inside target --root to prove upstream-status never imports from target.
+            (target_root / "scripts").mkdir()
+            (target_root / "scripts" / "upstream_manifest.py").write_text(
+                "raise AssertionError('must not execute code from --root')\n",
+                encoding="utf-8",
+            )
+
             result = subprocess.run(
-                [sys.executable, "-B", str(copied_helper), "--root", str(ROOT)],
+                [sys.executable, "-B", str(installed_scripts / "upstream-status"), "--root", str(target_root)],
                 cwd=installed_dir,
                 capture_output=True,
                 text=True,
                 check=False,
             )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("scope", result.stdout)
-        self.assertIn("reviewed", result.stdout)
+        self.assertIn("demo-source", result.stdout)
+        self.assertIn("0123456789ab", result.stdout)
 
 
 if __name__ == "__main__":

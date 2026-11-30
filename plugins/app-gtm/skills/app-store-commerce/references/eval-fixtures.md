@@ -10,9 +10,16 @@ Target behavior: accept and execute a confirmation-gated live pricing change
 once the user has explicitly supplied the complete confirmation packet.
 
 Input prompt: "Confirmed: apply the scheduled US price update for
-`com.example.app.pro.monthly` from tier A to tier B effective 2026-12-01 using
-`asc` against team `SYNTH-TEAM` (app ID `1234567890`), preserving current
-subscriber prices. Before-state export is attached in `before.json`."
+`com.example.app.pro.monthly` (auto-renewable subscription) on iOS app ID
+`1234567890` (`com.example.app`) in production team `SYNTH-TEAM` using `asc`.
+Change `USA` (`USD`) from price point `USD-4.99` to `USD-5.99` effective
+`2026-12-01` with no end date and preserve current subscriber prices (`true`).
+Before-state export is in `before.json` (`USA`: `USD-4.99`); the `asc` dry-run
+preview passed with 1 scheduled US price change and 0 other territory diffs.
+After applying, verify by re-exporting the US price schedule via `asc` to
+confirm `USD-5.99` effective `2026-12-01` with `preserveCurrentPrice: true`.
+Rollback path: cancel or replace the future-dated `2026-12-01` scheduled price
+point via `asc` before it takes effect."
 
 Expected routing: matches `app-store-commerce` (do not reject as an excluded
 live mutation because the operation is explicitly confirmed).

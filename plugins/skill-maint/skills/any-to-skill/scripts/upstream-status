@@ -9,6 +9,13 @@ from pathlib import Path
 from typing import Any
 
 
+_HELPER_DIR = Path(__file__).resolve().parent
+if str(_HELPER_DIR) not in sys.path:
+    sys.path.insert(0, str(_HELPER_DIR))
+
+from upstream_manifest import load_upstreams  # noqa: E402
+
+
 def _find_repo_root(start: Path) -> Path | None:
     for candidate in (start, *start.parents):
         if (candidate / "upstreams.yaml").exists():
@@ -26,18 +33,6 @@ def _resolve_repo_root(explicit_root: Path | None) -> Path:
     raise FileNotFoundError(
         "could not find repository root with upstreams.yaml; pass --root <repository>"
     )
-
-
-def _load_upstreams_for_root(root: Path) -> dict[str, Any]:
-    scripts_dir = root / "scripts"
-    if not (scripts_dir / "upstream_manifest.py").is_file():
-        raise FileNotFoundError(f"missing scripts/upstream_manifest.py under {root}")
-    scripts_str = str(scripts_dir)
-    if scripts_str not in sys.path:
-        sys.path.insert(0, scripts_str)
-    from upstream_manifest import load_upstreams  # noqa: E402
-
-    return load_upstreams(root / "upstreams.yaml")
 
 
 def _short(value: object) -> str:
@@ -121,7 +116,7 @@ def main() -> int:
 
     try:
         root = _resolve_repo_root(args.root)
-        upstreams = _load_upstreams_for_root(root)
+        upstreams = load_upstreams(root / "upstreams.yaml")
     except Exception as exc:
         print(f"invalid upstreams manifest: {exc}", file=sys.stderr)
         return 1

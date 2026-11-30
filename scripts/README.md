@@ -10,4 +10,5 @@ Root scripts provide shared repository checks and helpers. See
   `python3 -B scripts/validate_skill_package.py plugins/<group>/skills/<name>` from the root.
 - `check_policy.py` checks the committed skill-collection publication content.
   Source identity and PR title validation use the pinned shared workflow.
-- `upstream_manifest.py` manages the source-tracking manifest.
+- `upstream_manifest.py` re-exports the source-tracking manifest parser shipped
+  in `plugins/skill-maint/skills/any-to-skill/scripts/upstream_manifest.py`.
