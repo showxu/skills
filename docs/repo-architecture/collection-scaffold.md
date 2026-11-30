@@ -93,5 +93,5 @@ Before creating the first skill, confirm:
 - owned output
 - neighboring skills or collections
 - validation path
-- whether `skill-creator` should produce or harden the single-skill content
-  scaffold after this skill decides placement and repository shape
+- which official host authoring tool will scaffold or harden the skill after
+  placement and repository shape are decided

@@ -4,14 +4,39 @@
     "name": "showxu"
   },
   "metadata": {
-    "description": "Unified local skills marketplace for product management, design and user experience, Web app build, go-to-market, software engineering, and skill toolkit workflows",
-    "version": "0.1.7"
+    "description": "Skills for engineering, product design, app go-to-market, Codex operations, and skill maintenance.",
+    "version": "0.1.8"
   },
   "plugins": [
     {
-      "name": "showxu-skills",
-      "source": "./",
-      "description": "Skills for product, design, Web development, go-to-market, software engineering, and skill authoring."
+      "name": "core",
+      "source": "./plugins/core",
+      "description": "CLI design, repository governance, and engineering workflows."
+    },
+    {
+      "name": "product-design",
+      "source": "./plugins/product-design",
+      "description": "Product discovery, requirements, interface design, and Apple design assets."
+    },
+    {
+      "name": "app-gtm",
+      "source": "./plugins/app-gtm",
+      "description": "App store releases, listings, and market growth."
+    },
+    {
+      "name": "engineering-specialists",
+      "source": "./plugins/engineering-specialists",
+      "description": "Web apps, API and MCP work, Python docs, and GitHub profiles."
+    },
+    {
+      "name": "codex-ops",
+      "source": "./plugins/codex-ops",
+      "description": "Codex thread recovery, project organization, and Xcode chat prompts."
+    },
+    {
+      "name": "skill-maint",
+      "source": "./plugins/skill-maint",
+      "description": "Upstream source intake and skill distillation."
     }
   ]
 }

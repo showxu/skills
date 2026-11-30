@@ -1,8 +1,7 @@
 # Skills Monorepo Docs
 
-This directory holds focused root documentation for the skills workspace. Local
-skills now live under root `skills/*`; child collection docs are historical
-provenance only.
+This directory holds focused root documentation for the skills workspace. Find
+local skills under `plugins/<group>/skills/<name>/`.
 
 ## Index
 

@@ -5,11 +5,70 @@
   },
   "plugins": [
     {
-      "name": "showxu-skills",
+      "name": "core",
       "source": {
-        "source": "url",
-        "url": "https://github.com/showxu/skills.git",
-        "ref": "master"
+        "source": "local",
+        "path": "./plugins/core"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "product-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/product-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Design"
+    },
+    {
+      "name": "app-gtm",
+      "source": {
+        "source": "local",
+        "path": "./plugins/app-gtm"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Marketing"
+    },
+    {
+      "name": "engineering-specialists",
+      "source": {
+        "source": "local",
+        "path": "./plugins/engineering-specialists"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "codex-ops",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-ops"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "skill-maint",
+      "source": {
+        "source": "local",
+        "path": "./plugins/skill-maint"
       },
       "policy": {
         "installation": "AVAILABLE",

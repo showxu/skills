@@ -2,22 +2,20 @@
 
 ## Root Owns
 
-- Compatibility manifest and registered skill-source inventory.
-- Registered skill-source inventory and upstream source manifests.
+- Both marketplace catalogs and the upstream source manifest.
+- The shared release version in `VERSION`.
 - Root documentation that explains the monorepo model.
 - Repository-level operations docs and shared manifest helpers.
 - Shared parsers or helpers that are truly repository infrastructure.
 
-## Collection Owns
+## Plugin Owns
 
-- Domain boundary and collection route.
-- Collection `AGENTS.md`, `README.md`, docs, marketplace metadata, and local
-  examples.
-- The direct `skills/` directory for local skills.
-- Collection-local helper scripts only when they support domain workflows.
-- Collection `docs/` owns focused rules that apply across multiple skills in
-  that collection, such as collection-local skill authoring, review process,
-  evidence policy, source authority, or domain placement.
+- Portable `plugin.json` and the Claude identity mirror at
+  `.claude-plugin/plugin.json`.
+- The direct `skills/` directory for its capability group.
+
+A separately owned collection has its own documentation, discovery metadata,
+and skills in its source checkout.
 
 ## Skill Owns
 
@@ -28,10 +26,8 @@
   domain knowledge that only one skill needs.
 
 At this repository-architecture layer, these bullets define placement only.
-They do not define the internal quality structure of one skill.
-`skill-creator` owns single-skill anatomy, progressive disclosure,
-Human-in-the-Loop design, eval fixtures, eval flow, host
-compatibility, packaging, and one-skill readiness review.
+See [Skill Authoring](../skill-authoring.md) for skill structure, official host
+authoring tools, and the repository package validator.
 
 ## Boundary Ownership Model
 
@@ -71,20 +67,15 @@ collection route unless the collection itself owns that routing surface.
   names after a move.
 
 Agent-facing source orchestration, source intake, information conservation, and
-distillation workflows belong to their owning root skills. The root only owns
+distillation workflows belong to their owning skills. The root owns
 the shared manifests and repository infrastructure they read.
 
 ## Single-Skill Authoring Boundary
 
-Use the single-skill authoring owner for production instruction quality,
-trigger contracts, internal references, progressive disclosure,
-Human-in-the-Loop design, eval fixtures, eval flow, host compatibility,
-packaging, and `SKILL.md` anatomy. In this repo that owner is
-`skill-creator`, which should consult the host official `skill-creator` as
-its baseline.
+Follow [Skill Authoring](../skill-authoring.md) for trigger contracts and
+instruction quality. Use the host's official tools for scaffolding,
+evaluation, and packaging, and run `scripts/validate_skill_package.py` for
+each local package.
 
-Use this skill for repository placement, collection shape, manifests,
-templates, migration, and validation. When this skill creates only a repo-local
-skill wrapper or path scaffold, explicitly hand off content authoring by
-responsibility; name the concrete skill only when the current repo taxonomy
-requires it.
+Use these architecture docs for repository placement, collection shape,
+manifests, templates, migration, and collection validation.

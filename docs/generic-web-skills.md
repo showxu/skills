@@ -1,51 +1,34 @@
 # Generic Web Skills
 
-This document records the durable result of the generic Web skills migration.
-The temporary ExecPlan and `.agent/skill-distillation/` artifacts were process
-state; their durable conclusions are kept here and in each skill's
-`references/` directory. The active skill paths are root `skills/*`.
+| Work | Owner |
+| --- | --- |
+| Web interface design, visual system extraction, and UI polish | Anthropic's official `frontend-design` or an equivalent host capability |
+| Shareable single-file HTML artifacts | Anthropic's official `web-artifacts-builder` or equivalent host tooling |
+| Real Web app implementation in a repository, including routes, state, data flow, API integration, and component architecture | Local `webapp-builder` |
+| Rendered browser QA, screenshots, console evidence, and functional verification | Anthropic's official `webapp-testing`, host Browser, or Playwright |
 
-## Public Skills
+## Maintenance
 
-| Skill | Owns | Does not own |
-| --- | --- | --- |
-| `frontend-design` | High-quality Web interface design, visual system extraction, UI polish, and design-led UI surface implementation. | Product behavior, repo-level Web app architecture, API/data integration, single-file artifact bundling, browser QA ownership, Figma operations, or guaranteed production readiness without project validation. |
-| `web-artifacts-builder` | Temporary React/Tailwind/shadcn artifact scaffolding and single-file HTML bundling. | Production frontend architecture or product source-of-truth decisions. |
-| `webapp-builder` | Real Web app implementation in a repository: app shell, routes, state, data flow, API integration, component architecture, React/Next hygiene, shadcn project workflows, and project validation. | Visual concept ownership, single-file HTML artifact ownership, browser QA ownership, Figma operations, backend/service ownership beyond frontend integration, or product behavior invention. |
-| `webapp-testing` | Local Web app and HTML artifact QA, server lifecycle, Browser/Playwright backend selection, screenshots, console evidence, functional QA, and visual QA. | Ordinary internet browsing, live-account mutation without confirmation, or replacing project-owned tests. |
+Follow [Skill Authoring](skill-authoring.md) when updating `webapp-builder`.
+Its source receipt records the source-distillation route for upstream changes.
+Run these checks from the repository root:
 
-## Integrated Maintenance Model
+```bash
+python3 -B scripts/validate_skill_package.py plugins/engineering-specialists/skills/webapp-builder
+python3 -B scripts/check_repository.py
+```
 
-All four skills follow the `skill-creator` maintenance pattern: the active
-`SKILL.md` is the single integrated workflow, while source files exist only to
-make future refreshes auditable.
+## Handoff Boundaries
 
-1. Active workflow: `SKILL.md` contains the usable local behavior and should be
-   read as the runtime entrypoint.
-2. Baseline/source receipt: Anthropic-derived skills preserve
-   `references/anthropic-baseline.md`; locally integrated skills preserve
-   `references/source-receipt.md` with source disposition.
-3. Patch/source manifest: Anthropic-derived skills use
-   `references/anthropic-patch-manifest.md`; locally integrated skills record
-   source disposition in their receipt.
-4. Host compatibility: `references/host-compatibility.md` records host
-   assumptions and non-claims.
-5. UI metadata: each skill has `agents/openai.yaml`.
+Figma remains a downstream design/prototype artifact target. Generic Web skills
+may be aware of Figma handoff needs, but they do not own Figma MCP operations
+or treat Figma output as a Web source of truth.
 
-When refreshing from Anthropic, restore the baseline first, then reapply only
-manifest-listed patches and keep the active `SKILL.md` as the seamless local
-entrypoint. When refreshing `webapp-builder` from OpenAI/Codex sources, route
-changes through the source-distillation path recorded in its source receipt.
+Rendered Web artifacts are review/test outputs. They are not product sources of
+truth. When a Web skill consumes structured product artifacts, it must preserve
+the supplied behavior and report gaps rather than inventing product decisions.
 
-## Distilled Source Notes
-
-OpenAI material was used as a distillation source for local quality
-improvements, not as a mirrored source or a permanent runtime layer. The
-accepted intake flow for future OpenAI-source changes remains:
-
-`any-to-skill -> skill-distiller -> skill-creator`
-
-Selected sources:
+## Historical Source Dispositions
 
 - Anthropic baseline: [anthropics/skills](https://github.com/anthropics/skills)
   @ `d211d437443a7b2496a3dad9575e7dddd724c585`, especially
@@ -60,7 +43,7 @@ Selected sources:
   absorption. Do not hardcode a machine path in durable docs; use the current
   installed skill roots or source receipts when refreshing.
 
-The useful capabilities were folded into the active `SKILL.md` files:
+The following table records the original source dispositions.
 
 | OpenAI source | Local destination | Disposition |
 | --- | --- | --- |
@@ -78,31 +61,3 @@ The useful capabilities were folded into the active `SKILL.md` files:
 | `supabase-postgres-best-practices` | Database/backend owner | Not folded into generic Web core. It may inform a Web app implementation only at the frontend integration boundary; SQL/schema/RLS ownership stays outside these Web skills. |
 | `figma-use` / `figma-generate-design` / `figma-implement-design` | Downstream Figma/design owner | Deferred handoff; not part of generic Web core. |
 | Build Web Apps and Figma plugin metadata | Marketplace/reference metadata | Non-capability for these skills. |
-
-Anthropic `frontend-design`, `web-artifacts-builder`, and `webapp-testing`
-are covered by the three Anthropic-compatible skills. Anthropic
-`brand-guidelines`, `theme-factory`, and `canvas-design` are design/artifact
-adjacent rather than generic Web implementation skills; route them to
-brand/design/artifact owners instead of folding them into the Web core.
-
-## Handoff Boundaries
-
-Figma remains a downstream design/prototype artifact target. Generic Web skills
-may be aware of Figma handoff needs, but they do not own Figma MCP operations
-or treat Figma output as a Web source of truth.
-
-Rendered Web artifacts are review/test outputs. They are not product sources of
-truth. When a Web skill consumes structured product artifacts, it must preserve
-the supplied behavior and report gaps rather than inventing product decisions.
-
-## Validation
-
-Use these checks after changing the generic Web skills:
-
-```bash
-python3 skills/skill-creator/scripts/validate_skill_package.py skills/frontend-design
-python3 skills/skill-creator/scripts/validate_skill_package.py skills/web-artifacts-builder
-python3 skills/skill-creator/scripts/validate_skill_package.py skills/webapp-builder
-python3 skills/skill-creator/scripts/validate_skill_package.py skills/webapp-testing
-python3 -m json.tool .claude-plugin/marketplace.json
-```

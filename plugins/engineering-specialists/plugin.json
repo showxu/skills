@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "engineering-specialists",
+  "version": "0.1.8",
+  "description": "Web apps, API and MCP work, Python docs, and GitHub profiles.",
+  "author": {
+    "name": "showxu"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Engineering Specialists",
+        "shortDescription": "Web apps, API and MCP work, Python docs, and GitHub profiles",
+        "developerName": "showxu",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

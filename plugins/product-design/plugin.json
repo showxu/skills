@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "product-design",
+  "version": "0.1.8",
+  "description": "Product discovery, requirements, interface design, and Apple design assets.",
+  "author": {
+    "name": "showxu"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Product Design",
+        "shortDescription": "Product discovery, requirements, interface design, and Apple design assets",
+        "developerName": "showxu",
+        "category": "Design"
+      }
+    }
+  }
+}

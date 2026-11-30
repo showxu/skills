@@ -5,19 +5,18 @@ former active collection-architecture skill with a docs surface.
 
 ## Current Model
 
-This repository is de-collectionized for local skills:
+- Local plugins live under `plugins/<group>/`, with skills directly under
+  each plugin's `skills/` directory.
+- The root Codex and Claude Code marketplace catalogs publish the plugins.
+- The Swift skill family is maintained in an external linked source checkout.
 
-- root `skills/*` is the active local skill surface
-- the Swift skill family is an external linked source checkout
-- root `.claude-plugin/marketplace.json` is the active local marketplace
-
-Do not add local product, design, Web, market, or software-engineering child
-collections. Add local skills directly under root `skills/`.
+Use the [routing taxonomy](../collection-taxonomy.md) to place a new skill.
 
 ## Responsibility Split
 
-- `skills/skill-creator/`: one-skill authoring, hardening, evals, package
-  readiness, and tracked source baselines.
+- [Skill Authoring](../skill-authoring.md): repository authoring rules,
+  official host tooling for evaluation and packaging, and the shared package
+  validator at `scripts/validate_skill_package.py`.
 - `docs/repo-architecture/`: repo shape, placement, migration,
   marketplace, manifest, and linked-checkout policy.
 

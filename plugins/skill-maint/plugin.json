@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "skill-maint",
+  "version": "0.1.8",
+  "description": "Upstream source intake and skill distillation.",
+  "author": {
+    "name": "showxu"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Skill Maintenance",
+        "shortDescription": "Upstream source intake and skill distillation",
+        "developerName": "showxu",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

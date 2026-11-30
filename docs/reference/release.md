@@ -11,16 +11,17 @@ restate those rules.
 
 ## Components and Version Sources
 
-The repository ships one `showxu-skills` plugin for Claude Code and Codex.
+The repository ships six plugins through the `showxu-skills` marketplace for
+Claude Code and Codex.
 
 | Shipped component | Version meaning | Version source | Mirrors and derived fields | Update and read-only check |
 | --- | --- | --- | --- | --- |
-| `showxu-skills` plugin | Plugin release version | [VERSIONING](../../VERSIONING.md#version-source) | [VERSIONING](../../VERSIONING.md#version-source) | Manual update; `python3 -B scripts/check_repository.py` and `claude plugin validate .` |
+| Plugins under `plugins/` | Shared plugin release version | [VERSIONING](../../VERSIONING.md#version-source) | [VERSIONING](../../VERSIONING.md#version-source) | Manual update and repository checks |
 
 ## Compatibility Surface
 
-Consumers depend on the plugin and marketplace names `showxu-skills`, the
-skill names under [`skills/`](../../skills/), and the installation routes in
+Consumers depend on the `showxu-skills` marketplace name, the plugin and
+skill names under [`plugins/`](../../plugins/), and the installation routes in
 [`README.md`](../../README.md). VERSIONING classifies changes to this surface.
 
 ## Dependencies and Verified Combinations
@@ -37,10 +38,10 @@ combinations is not established. Host installation checks follow
 ## Derived Metadata and Drift Checks
 
 Version updates are manual; a version-generation command is not established.
-`python3 -B scripts/check_repository.py` reads `VERSION` and checks the three
-mirrors, plugin and marketplace identities, skill packages and committed
-publication content. `claude plugin validate .` validates the Claude marketplace
-manifest. Run changed skills' declared checks as
+`python3 -B scripts/check_repository.py` reads `VERSION` and checks its
+mirrors, plugin and marketplace identities, skill packages, and committed
+publication content. `claude plugin validate .` validates the Claude
+marketplace. Run changed skills' declared checks as
 [CONTRIBUTING](../../CONTRIBUTING.md) requires.
 
 ## Candidate, Acceptance and Publication
