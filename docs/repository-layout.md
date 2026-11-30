@@ -1,19 +1,17 @@
 # Repository Layout
 
 Repository artifacts live with the smallest owner that can explain and maintain
-them. Local skills are de-collectionized: root `skills/*` is the active local
-public skill directory.
+them. Local skills ship under `plugins/<group>/skills/<name>/`.
 
 ## Ownership Layers
 
-- Monorepo root owns infrastructure: root marketplace, upstream manifests,
-  root docs, and repository-level operations skills.
-- Monorepo root owns shared upstream manifests.
+- The monorepo root owns shared infrastructure, both marketplace catalogs,
+  upstream manifests, and repository-wide documentation.
 - Repository-local Codex configuration in `.codex/config.toml` is ignored
   machine state for automations or commands launched from this repository.
-- Root `.claude-plugin/plugin.json` owns the `showxu-skills` Claude plugin
-  identity. `.claude-plugin/marketplace.json` publishes the root plugin, whose
-  skills are discovered from `skills/`.
+- Each plugin owns its portable `plugin.json`, the Claude identity mirror
+  under `.claude-plugin/`, and its bundled `skills/`. The root marketplace
+  catalogs register the same plugin directories for both hosts.
 - For separately owned linked checkouts, source manifests should point at the
   real checkout root. Do not create wrapper marketplace metadata in this
   monorepo for an external repository that already owns its own metadata.
@@ -45,11 +43,10 @@ public skill directory.
 - Put files that exist only to implement one skill's workflow inside that
   skill directory. Do not use repository layout docs to prescribe that skill's
   internal quality structure; follow [Skill Authoring](skill-authoring.md).
-- Put local skill directories as direct children of root `skills/`. Each direct
-  child of `skills/` must be a real skill directory with `SKILL.md`. Do not add
-  grouping folders inside root `skills/`.
-- Do not duplicate skill inventories in prose when root manifests or
-  marketplace metadata already carry them.
+- Put each local skill directly under its owning plugin's `skills/` directory.
+  Each child directory there is a skill with a `SKILL.md`. Skill names are
+  unique across all local plugins.
+- Derive the skill inventory from the registered plugin directories.
 - Put durable operating rules in README or focused docs, then link to them from
   `AGENTS.md`.
 - Put repository-specific Codex sandbox additions in the ignored local
@@ -74,10 +71,9 @@ public skill directory.
 
 ## Automations
 
-- Automations that target this monorepo must treat root `skills/*`, root
-  marketplace metadata, and source manifests as the relevant skill surfaces.
-- Automation prompts should use root manifests instead of hard-coding old
-  collection directories or scanning unregistered paths.
+- Automations that target this monorepo should read the root marketplace
+  catalogs and discover skills under each registered plugin's `skills/`.
+- Use the source manifest for externally owned skill families.
 - For linked external families such as Swift skills, automations should use the
   real source checkout path for metadata or write-capable follow-ups.
 

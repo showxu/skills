@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-ops",
+  "version": "0.1.7",
+  "description": "Codex thread recovery, project organization, and Xcode chat prompts.",
+  "author": {
+    "name": "showxu"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Codex Operations",
+        "shortDescription": "Codex thread recovery, project organization, and Xcode chat prompts",
+        "developerName": "showxu",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

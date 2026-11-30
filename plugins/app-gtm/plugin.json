@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "app-gtm",
+  "version": "0.1.7",
+  "description": "App store releases, listings, and market growth.",
+  "author": {
+    "name": "showxu"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "App Go-to-Market",
+        "shortDescription": "App store releases, listings, and market growth",
+        "developerName": "showxu",
+        "category": "Marketing"
+      }
+    }
+  }
+}

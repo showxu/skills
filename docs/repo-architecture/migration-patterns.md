@@ -11,16 +11,17 @@
 6. Search for stale old names in root and collection docs.
 7. Run repository checks.
 
-## Move A Skill Between Collections
+## Move a Skill Between Local Plugins
 
-1. Read both collection `AGENTS.md` and README files.
-2. Confirm the target collection owns the output.
-3. Move the skill directory.
-4. Update both marketplaces.
+1. Read the [routing taxonomy](../collection-taxonomy.md) and the skill's
+   maintainer guidance.
+2. Confirm the target plugin owns the output.
+3. Move the whole skill directory under the target plugin's `skills/`.
+4. Update both marketplace catalogs if the set of plugin directories changes.
 5. Update README capability matrices and install examples.
 6. Update manual entry metadata if display or prompts mention the old owner.
 7. Search for stale paths and old plugin names.
-8. Run validation.
+8. Run repository and affected skill checks.
 
 ## Consolidate A Subdomain Collection
 

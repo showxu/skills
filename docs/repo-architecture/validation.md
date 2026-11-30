@@ -9,7 +9,9 @@ the host's official authoring tools.
 - each skill directory has `SKILL.md`
 - `SKILL.md` frontmatter has `name` and `description`
 - frontmatter `name` matches directory name
-- the Claude marketplace publishes one root plugin with the same identity as Codex
+- both marketplaces resolve to the exact plugin directory set
+- each plugin's Claude manifest mirrors the portable plugin identity
+- skill names are unique across plugins
 - the version source and its mirrors agree, as
   [VERSIONING](../../VERSIONING.md#version-source) lists them
 - published skills have manual entry metadata when the repo expects it
@@ -18,15 +20,17 @@ the host's official authoring tools.
 ## Suggested Commands For This Monorepo
 
 ```bash
-python3 -B scripts/validate_skill_package.py skills/<name>
+python3 -B scripts/validate_skill_package.py plugins/<group>/skills/<name>
 python3 -B scripts/check_repository.py
 git diff --check
 ```
 
-The repository check validates the committed publication surface, skill
-packages, plugin manifests and shared versions. Run it from a clean candidate
-checkout. `--commit <revision>` checks only the publication surface of a
-specific commit, including files that Git would otherwise ignore.
+The repository check validates the committed publication surface and checks
+skill packages, plugin manifests, both catalogs, and shared versions in the
+working tree. It also reports skill description lengths by plugin. Run it
+from a clean candidate checkout. `--commit <revision>` checks only the
+publication surface of a specific commit, including files that Git would
+otherwise ignore.
 
 Source policy checks signatures, identities and attribution for the event's
 actual commit range. GitHub settings and required check names are declared in

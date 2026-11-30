@@ -6,8 +6,8 @@ __pycache__/
 node_modules/
 .codex/
 /plans/
-skills/interaction-design/references/research/artifacts/
-skills/sketch-design/references/fixtures/apple-tvos-ui.sketch
+plugins/product-design/skills/interaction-design/references/research/artifacts/
+plugins/product-design/skills/sketch-design/references/fixtures/apple-tvos-ui.sketch
 /.agent/*
 !/.agent/instructions/
 !/.agent/agents.yaml

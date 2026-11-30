@@ -26,7 +26,7 @@ boundaries.
   notes.
 - Verify mutable details against the upstream spec before turning them into
   local rules, examples, templates, or validation commands.
-- `skills/design-md-template/` owns source-tracked template inclusion and
+- `plugins/product-design/skills/design-md-template/` owns source-tracked template inclusion and
   project application. A broader future `design-system` skill may still own
   component governance, token evolution, or contribution workflows if those
   become distinct tasks.

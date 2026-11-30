@@ -1,6 +1,6 @@
 # Collection Review Checklist
 
-Use this when the user names a specific collection or linked source for
+Use this when the user names a specific plugin, collection, or linked source for
 repository-architecture review.
 
 For collection architecture, placement, taxonomy, marketplace, manifest, linked
@@ -10,11 +10,12 @@ architecture reference surface. For single-skill production readiness, follow
 
 ## Review Entry
 
-1. Find the collection or linked source through the target repo's declared
-   skill surface, marketplace metadata, or source manifests.
+1. Find a local plugin through either marketplace catalog. Find an external
+   collection through its declared skill surface or source manifest.
 2. Read root `docs/skill-authoring.md` for repository-wide trigger rules.
-3. Read the collection `AGENTS.md`, `README.md`, and any authoring or review
-   docs before judging collection-local skills.
+3. For a local plugin, read both manifests and the root routing taxonomy. For
+   an external collection, read its `AGENTS.md`, `README.md`, and any
+   authoring or review docs.
 4. Use the host's official authoring tools for production review and
    `scripts/validate_skill_package.py` for each skill's package check.
 5. Keep domain-specific source examples and safety rules in the collection.

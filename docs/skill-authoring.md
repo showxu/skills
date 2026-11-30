@@ -17,7 +17,7 @@ From the repository root, check an individual skill before packaging or
 presenting it for review:
 
 ```bash
-python3 -B scripts/validate_skill_package.py skills/<name>
+python3 -B scripts/validate_skill_package.py plugins/<group>/skills/<name>
 ```
 
 The validator checks package structure, frontmatter, metadata, and bundled
@@ -27,11 +27,11 @@ behavior and run the target skill's behavior fixtures. Run
 
 ## Skill-Local Maintainer Route
 
-For maintenance of an existing `skills/<name>/`, read the target skill's
+For maintenance of an existing `plugins/<group>/skills/<name>/`, read the target skill's
 `SKILL.md` first. It is the runtime guide: trigger contract, supported
 operations, and execution workflow.
 
-If `skills/<name>/references/architecture.md` exists, read it next. It is the
+If the skill has a `references/architecture.md`, read it next. It is the
 skill-local maintainer guide: file responsibilities, architecture boundaries,
 source/local overlay priority, validation route, and the owner for design
 decisions inside that skill.
@@ -238,33 +238,25 @@ Use these questions when reviewing a skill:
 
 ## Plugin Distribution
 
-The repository publishes skills through these manifests:
+Each plugin under `plugins/<group>/` has a portable Agent Plugins 1.0.0
+`plugin.json` with the Codex interface under `extensions.com.openai`. Its
+`.claude-plugin/plugin.json` mirrors the portable name, version, description,
+and author. Both hosts discover skill packages from the plugin's `skills/`
+directory.
 
-- `plugin.json`: the root `showxu-skills` plugin in the portable Agent Plugins
-  format, with its Codex interface under `extensions.com.openai`. Codex
-  discovers its skills from `skills/`.
-- `.claude-plugin/plugin.json`: the root `showxu-skills` Claude plugin, with the
-  same identity fields as `plugin.json`. Claude discovers its skills from
-  `skills/`.
-- `.claude-plugin/marketplace.json`: the `showxu-skills` marketplace with one
-  `showxu-skills` entry containing its name, description, and `source: "./"`.
-- `.agents/plugins/marketplace.json`: the `showxu-skills` Codex marketplace.
-  Its single plugin uses the `showxu/skills` Git repository at `master` as its
-  source root.
+The root `.agents/plugins/marketplace.json` (Codex) and
+`.claude-plugin/marketplace.json` (Claude Code) register the same plugins
+with sources relative to the repository root. See
+[Versioning](../VERSIONING.md#version-source) for the source and mirrors.
 
-Version source and mirrors: [VERSIONING](../VERSIONING.md#version-source).
+Run package validation for each skill. Run `claude plugin validate .` for the
+Claude marketplace and `claude plugin validate plugins/<group>` for an
+individual plugin.
 
-The Codex marketplace installs the plugin from a published Git revision. For a
-working-tree installation check, copy the prospective published files into
-`release/` under a temporary marketplace and point its local source at
-`./release`. This fixture checks the plugin content; Git source installation
-and marketplace refresh require a separately published revision.
-
-Run package validation per skill and `claude plugin validate .`. For isolated
-install checks, use temporary `CLAUDE_CONFIG_DIR` and `CODEX_HOME` directories
-under `.build/` and compare the real host configuration before and after.
-Verify the installed version and skill inventory with
-`claude plugin list --json` and `claude plugin details showxu-skills@showxu-skills`.
-For distribution checks that copy files, use a clean release export so ignored
-private assets and build output do not enter caches. Each host's install and
-local manifest-check commands are in root `README.md`.
+For an isolated install check, follow the host commands in the [root
+README](../README.md) with an export of the candidate that contains both
+catalogs and the published plugin files. Use temporary `CLAUDE_CONFIG_DIR`
+and `CODEX_HOME` directories under `.build/` and compare the real host
+configuration before and after. Verify the installed version and skill
+inventory with `claude plugin list --json` and
+`claude plugin details <group>@showxu-skills`.

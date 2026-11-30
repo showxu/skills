@@ -2,22 +2,20 @@
 
 ## Root Owns
 
-- Compatibility manifest and registered skill-source inventory.
-- Registered skill-source inventory and upstream source manifests.
+- Both marketplace catalogs and the upstream source manifest.
+- The shared release version in `VERSION`.
 - Root documentation that explains the monorepo model.
 - Repository-level operations docs and shared manifest helpers.
 - Shared parsers or helpers that are truly repository infrastructure.
 
-## Collection Owns
+## Plugin Owns
 
-- Domain boundary and collection route.
-- Collection `AGENTS.md`, `README.md`, docs, marketplace metadata, and local
-  examples.
-- The direct `skills/` directory for local skills.
-- Collection-local helper scripts only when they support domain workflows.
-- Collection `docs/` owns focused rules that apply across multiple skills in
-  that collection, such as collection-local skill authoring, review process,
-  evidence policy, source authority, or domain placement.
+- Portable `plugin.json` and the Claude identity mirror at
+  `.claude-plugin/plugin.json`.
+- The direct `skills/` directory for its capability group.
+
+A separately owned collection has its own documentation, discovery metadata,
+and skills in its source checkout.
 
 ## Skill Owns
 
@@ -69,7 +67,7 @@ collection route unless the collection itself owns that routing surface.
   names after a move.
 
 Agent-facing source orchestration, source intake, information conservation, and
-distillation workflows belong to their owning root skills. The root only owns
+distillation workflows belong to their owning skills. The root owns
 the shared manifests and repository infrastructure they read.
 
 ## Single-Skill Authoring Boundary

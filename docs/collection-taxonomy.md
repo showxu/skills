@@ -1,25 +1,25 @@
 # Routing Taxonomy
 
-This repository is de-collectionized for local skills: root `skills/*` is the
-active local public skill directory. Use this taxonomy and lifecycle docs to
-route work across capability areas.
+Use this taxonomy and the lifecycle docs to route work by capability. Add each
+local skill to the `skills/` directory of its owning plugin.
 
 ## Active Skill Homes
 
 | Home | Owns | Notes |
 | --- | --- | --- |
-| Root `skills/*` | All local product, design, Web, go-to-market, software-engineering, and skill-toolkit skills. | Add new local skills here. |
-| External Swift checkout | Swift, SwiftUI, UIKit/AppKit, Xcode, Simulator, Instruments, Apple frameworks, and SwiftPM skills. | Source-owned in its own checkout; do not flatten into root. |
+| `plugins/core` | CLI design, development and research planning, agent evolution, GitHub governance, signing, and repository documentation. | |
+| `plugins/product-design` | Product discovery, requirements, product documentation, interaction design, interface copy, design systems, and Apple design resources. | |
+| `plugins/app-gtm` | App store operations and assets, messaging, market analysis, organic search, and paid acquisition. | |
+| `plugins/engineering-specialists` | Web applications, API and MCP work, Python project documentation, Apple Intelligence eligibility research, and personal GitHub profiles. | |
+| `plugins/codex-ops` | Codex thread recovery, ChatGPT project management, and Xcode Intelligence prompt maintenance. | |
+| `plugins/skill-maint` | Upstream source intake, routing, and skill distillation. | |
+| External Swift checkout | Swift, SwiftUI, UIKit/AppKit, Xcode, Simulator, Instruments, Apple frameworks, and SwiftPM skills. | Managed in its source checkout. |
 | Official vendor skills and host tools | Single-skill authoring, frontend design, single-file HTML bundling, and browser QA. | Use the host or vendor capability for the task. See [Skill Authoring](skill-authoring.md) and [Generic Web Skills](generic-web-skills.md). |
 
 ## Plugin Distribution
 
-The `showxu-skills` marketplace publishes one `showxu-skills` Claude plugin
-from the repository root. Claude discovers each skill under `skills/`.
-Codex publishes the same collection as one `showxu-skills` plugin.
-
-Capability areas such as product, design, Web development, go-to-market,
-software engineering, and skill authoring guide task routing. Each skill owns
+The `showxu-skills` catalogs for Codex and Claude Code register the same local
+plugins. Their manifests define installable plugin identities. Each skill owns
 its workflow and resources.
 
 ## Routing Rules
@@ -33,8 +33,6 @@ its workflow and resources.
   belongs to its atomic skill.
 - Use root docs for lifecycle maps. Use `SKILL.md` frontmatter for automatic
   selection.
-- Do not create local child collections for product, design, Web, market, or
-  software-engineering work.
 
 ## New Skill Routing Checklist
 
@@ -45,9 +43,9 @@ When adding or absorbing a local skill:
 2. Identify the skill's primary output and user intent. Use verbs before
    nouns: discover, decide, model, write, review, launch, market, implement,
    validate, debug, operate, audit, or evolve.
-3. Add the skill directly under root `skills/<skill-name>/`.
-4. Include `SKILL.md` in the skill directory so both collection plugins can
-   discover it.
+3. Add the skill directly under `plugins/<group>/skills/<skill-name>/`. Use a
+   name unique across all local plugins.
+4. Include `SKILL.md` so both hosts can discover the skill.
 5. Update root docs only when the lifecycle or capability map changes.
 6. Follow [Skill Authoring](skill-authoring.md) for package validation and
    behavioral evaluation, then run `git diff --check`.

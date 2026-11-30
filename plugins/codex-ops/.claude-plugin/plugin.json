@@ -1,0 +1,8 @@
+{
+  "name": "codex-ops",
+  "version": "0.1.7",
+  "description": "Codex thread recovery, project organization, and Xcode chat prompts.",
+  "author": {
+    "name": "showxu"
+  }
+}

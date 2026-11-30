@@ -50,30 +50,30 @@ jobs:
         run: python3 -B scripts/check_repository.py
       - name: Check framework icon palettes
         run: |
-          python3 -B skills/apple-framework-icon-design/scripts/test_design_icons.py
-          python3 -B skills/apple-framework-icon-design/scripts/design_icons.py skills/apple-framework-icon-design/examples/DESIGN.example.md --lint
-          python3 -B skills/apple-framework-icon-design/scripts/design_icons.py skills/apple-framework-icon-design/examples/DESIGN.tiles.example.md --lint
+          python3 -B plugins/product-design/skills/apple-framework-icon-design/scripts/test_design_icons.py
+          python3 -B plugins/product-design/skills/apple-framework-icon-design/scripts/design_icons.py plugins/product-design/skills/apple-framework-icon-design/examples/DESIGN.example.md --lint
+          python3 -B plugins/product-design/skills/apple-framework-icon-design/scripts/design_icons.py plugins/product-design/skills/apple-framework-icon-design/examples/DESIGN.tiles.example.md --lint
       - name: Check app icon exports
         run: |
           mkdir -p .build/app-icon-tests
-          TMPDIR="$PWD/.build/app-icon-tests" python3 -B skills/apple-app-icon-design/scripts/test_app_icons.py
+          TMPDIR="$PWD/.build/app-icon-tests" python3 -B plugins/product-design/skills/apple-app-icon-design/scripts/test_app_icons.py
       - name: Exercise design resource archive
-        run: python3 -B skills/apple-design-resource/scripts/test_fetch_apple_design_resources.py
+        run: python3 -B plugins/product-design/skills/apple-design-resource/scripts/test_fetch_apple_design_resources.py
       - name: Check documentation adapters
-        run: python3 -B skills/repository-docs/scripts/derive_rules.py skills/pyproject-docs --check
+        run: python3 -B plugins/core/skills/repository-docs/scripts/derive_rules.py plugins/engineering-specialists/skills/pyproject-docs --check
       - name: Exercise repository policy
         run: python3 -B -m unittest discover -s scripts/tests -v
       - name: Exercise clean-room overlap audit
-        run: python3 -B -m unittest discover -s skills/fork-dog/tests -v
+        run: python3 -B -m unittest discover -s plugins/core/skills/fork-dog/tests -v
       - name: Exercise repository stewardship
         run: |
           python3 -m venv .build/repo-audit-venv
-          .build/repo-audit-venv/bin/python -m pip install --disable-pip-version-check -r skills/github-repo-steward/scripts/requirements.txt
-          .build/repo-audit-venv/bin/python -B -m unittest discover -s skills/github-repo-steward/tests -v
+          .build/repo-audit-venv/bin/python -m pip install --disable-pip-version-check -r plugins/core/skills/github-repo-steward/scripts/requirements.txt
+          .build/repo-audit-venv/bin/python -B -m unittest discover -s plugins/core/skills/github-repo-steward/tests -v
       - name: Exercise organization governance
-        run: python3 -B -m unittest discover -s skills/github-org-steward/tests -v
+        run: python3 -B -m unittest discover -s plugins/core/skills/github-org-steward/tests -v
       - name: Exercise agent evolution helpers
-        run: python3 -B -m unittest discover -s skills/agent-evolver/tests -v
+        run: python3 -B -m unittest discover -s plugins/core/skills/agent-evolver/tests -v
 
   presentation-toolchain:
     strategy:
@@ -88,10 +88,10 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: skills/github-readme-design/scripts/.node-version
+          node-version-file: plugins/core/skills/github-readme-design/scripts/.node-version
           package-manager-cache: false
       - name: Check presentation toolchain and goldens
-        working-directory: skills/github-readme-design/scripts
+        working-directory: plugins/core/skills/github-readme-design/scripts
         run: npm ci --ignore-scripts && npm test
 
   result:

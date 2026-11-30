@@ -38,29 +38,30 @@ Use when one domain owns multiple related skills.
 The collection owns its own boundary, docs, marketplace metadata, and skills.
 The direct children of `skills/` should be real skill directories.
 
-## Multi-Collection Monorepo
+## Multi-Plugin Monorepo
 
-Use when one repository maintains multiple collection domains and shared
+Use when one repository maintains multiple installable plugins and shared
 infrastructure.
 
 ```text
 <repo>/
 ├── AGENTS.md
 ├── README.md
+├── .agents/plugins/marketplace.json
+├── .claude-plugin/marketplace.json
 ├── docs/
 ├── scripts/
-├── skills/
-│   └── <root-maintenance-skill>/
-└── <collection>/
-    ├── AGENTS.md
-    ├── README.md
-    ├── .claude-plugin/marketplace.json
-    └── skills/
+└── plugins/
+    └── <group>/
+        ├── plugin.json
+        ├── .claude-plugin/plugin.json
+        └── skills/
+            └── <skill-name>/
+                └── SKILL.md
 ```
 
-The root owns marketplace metadata, upstream source manifests, and
-repository-level operations skills. Agent-facing source orchestration and
-distillation workflows stay in the owning functional collection.
+The root owns the marketplace catalogs, upstream source manifests, and
+shared checks. Each plugin owns its two manifests and bundled skills.
 
 ## Linked Checkout
 

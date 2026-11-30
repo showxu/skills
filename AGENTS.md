@@ -16,12 +16,12 @@ Read root `README.md` first for repository purpose and entry points, then
 - Use `docs/skill-authoring.md` for repository authoring rules and
   `scripts/validate_skill_package.py` for package checks. Use the host's official
   skill-authoring tools for scaffolding, evaluation, and packaging.
-- When changing a specific `skills/<name>/`, first read that skill's
-  `SKILL.md`, then `skills/<name>/references/architecture.md` if it exists,
-  plus directly relevant skill-local references linked from the entrypoint or
-  owning artifact.
-- The root `.claude-plugin/plugin.json` defines the `showxu-skills` Claude
-  plugin and `.claude-plugin/marketplace.json` publishes it; `upstreams.yaml`
+- When changing a skill under `plugins/<group>/skills/<name>/`, first read its
+  `SKILL.md`, then its `references/architecture.md` if present, plus directly
+  relevant skill-local references linked from the entrypoint or owning artifact.
+- Each directory under `plugins/` owns its portable manifest and Claude
+  identity mirror. The root `.agents/plugins/marketplace.json` and
+  `.claude-plugin/marketplace.json` register the plugins. `upstreams.yaml`
   owns upstream source tracking.
 - Before finishing repository-level changes, run
   `python3 -B scripts/check_repository.py` and `git diff --check`.
@@ -29,9 +29,8 @@ Read root `README.md` first for repository purpose and entry points, then
 ## Repository Guardrails
 
 - Put skill-specific docs, examples, templates, assets, runtime helpers, and
-  workflow policy inside the owning `skills/<name>/` directory. Add local skills
-  directly under `skills/<name>/`, without child collections or grouping
-  folders.
+  workflow policy inside the owning `plugins/<group>/skills/<name>/` directory.
+  Keep skill names unique across plugins.
 - Use root `scripts/` only for repository infrastructure such as source
   manifest helpers. Do not add root wrappers for skill-local helpers.
 - For linked external skill families, use source manifests or the referenced

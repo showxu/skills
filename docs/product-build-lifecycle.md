@@ -63,7 +63,7 @@ they are not mandatory product prototype stages.
 
 ## Maintenance Domains
 
-All local skills in this lifecycle live under root `skills/*` and are
+Local skills in this lifecycle live under `plugins/<group>/skills/<name>/` and are
 distributed through the `showxu-skills` plugin. Each skill owns its workflow
 and resources.
 

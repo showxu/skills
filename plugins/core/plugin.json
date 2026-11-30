@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "core",
+  "version": "0.1.7",
+  "description": "CLI design, repository governance, and engineering workflows.",
+  "author": {
+    "name": "showxu"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Core",
+        "shortDescription": "CLI design, repository governance, and engineering workflows",
+        "developerName": "showxu",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

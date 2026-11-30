@@ -14,7 +14,7 @@ Its source receipt records the source-distillation route for upstream changes.
 Run these checks from the repository root:
 
 ```bash
-python3 -B scripts/validate_skill_package.py skills/webapp-builder
+python3 -B scripts/validate_skill_package.py plugins/engineering-specialists/skills/webapp-builder
 python3 -B scripts/check_repository.py
 ```
 
