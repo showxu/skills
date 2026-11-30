@@ -488,4 +488,4 @@ boundaries, discovery receipts, and closeout rules.
 
 Official ExecPlan reference: OpenAI Developers Cookbook, "Using PLANS.md for
 multi-hour problem solving", published 2025-10-07:
-`https://developers.openai.com/cookbook/articles/codex_exec_plans`.
+`https://github.com/openai/openai-cookbook/blob/main/articles/codex_exec_plans.md`.
