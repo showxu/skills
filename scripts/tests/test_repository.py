@@ -123,7 +123,7 @@ class CollectionTests(unittest.TestCase):
             for manifest in ("plugin.json", ".claude-plugin/plugin.json"):
                 relative = f"plugins/{plugin}/{manifest}"
                 self.write_json(relative, json.loads((ROOT / relative).read_text()))
-        self.write_skill("core", "example", "A" * (repository.MAX_SKILL_DESCRIPTION_CHARS + 1))
+        self.write_skill("core", "example", "A" * repository.MAX_SKILL_DESCRIPTION_CHARS)
         self.write_skill("codex-ops", "another")
 
     def write_json(self, relative, value):
@@ -142,10 +142,10 @@ class CollectionTests(unittest.TestCase):
         with redirect_stdout(self.output):
             return "\n".join(repository.collection_findings(self.root))
 
-    def test_multiple_plugins_and_report_only_budget(self):
+    def test_multiple_plugins_and_enforced_budget(self):
         self.assertEqual(self.check(), "")
         self.assertIn("Checked 2 skill packages in 2 plugins and both marketplaces", self.output.getvalue())
-        self.assertIn("1/1 over target", self.output.getvalue())
+        self.assertIn("0/1 over target", self.output.getvalue())
 
     def test_description_budget_counts_each_skill_and_plugin(self):
         self.assertEqual(
@@ -219,6 +219,17 @@ class CollectionTests(unittest.TestCase):
         self.assertIn(f"{self.codex_path}: core: marketplace category must match", findings)
         self.assertIn(f"{self.codex_path}: core: marketplace policy must be AVAILABLE and ON_USE", findings)
         self.assertIn(f"{self.claude_path}: Marketplace metadata.version must match VERSION", findings)
+
+    def test_skill_description_over_budget_is_rejected(self):
+        skill_md = self.root / "plugins/core/skills/example/SKILL.md"
+        long_desc = "A" * (repository.MAX_SKILL_DESCRIPTION_CHARS + 1)
+        skill_md.write_text(f"---\nname: example\ndescription: \"{long_desc}\"\n---\n\n# Example\n",
+                            encoding="utf-8")
+        self.assertIn(
+            f"plugins/core/skills/example: description length {len(long_desc)} exceeds "
+            f"{repository.MAX_SKILL_DESCRIPTION_CHARS} characters",
+            self.check(),
+        )
 
 
 if __name__ == "__main__":

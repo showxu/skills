@@ -1,6 +1,6 @@
 ---
 name: fork-dog
-description: Orchestrate HITL-governed fork/adoption and clean-room reimplementation work from upstream and donor sources into a local product or repository. Use for upstream intake, reference governance, donor classification, capability and semantic matrices, local architecture mapping, accept/reject/defer decisions, local truth promotion, implementation handoff, validation closeout, independent pre-publication overlap audits, and multi-skill coordination for fork/adoption projects. Do not use for shallow research, copy-only vendoring, one-off code review, generic implementation outside an adoption decision, generic docs normalization, or skill/package creation by itself.
+description: "Orchestrate HITL-governed fork/adoption and clean-room reimplementation from upstream donors: capability matrices, accept/reject/defer gates, local truth promotion and pre-publication overlap audits. Not for copy-only vendoring or ordinary refactoring."
 ---
 
 # Fork Dog

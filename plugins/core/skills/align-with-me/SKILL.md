@@ -1,6 +1,6 @@
 ---
 name: align-with-me
-description: Align context with the user before starting work or while correcting existing work. Use for workflow-independent HITL alignment on intent, evidence, scope, constraints, tradeoffs, decisions, assumptions, risks, open questions, "和我对齐", "对齐上下文", or context-heavy work that may need an optional .agent context packet. Do not use to write PLANs, PRDs, code, architecture truth, downstream artifacts, route to downstream owners, write stable docs without explicit promotion authorization, or ask questions answerable from available evidence.
+description: "Align intent, scope, constraints, tradeoffs, risks and open questions with the user before starting or when correcting complex work (e.g., “和我对齐”, “对齐上下文”), optionally writing an .agent context packet. Not for writing plans, PRDs, code or stable docs."
 ---
 
 # Align With Me

@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+## 0.1.8
+
+- Reorganized the collection into six multi-host plugins under `plugins/`
+  (`core`, `product-design`, `app-gtm`, `engineering-specialists`, `codex-ops`,
+  and `skill-maint`), removing the single repository-root `skills/` directory,
+  `plugin.json`, and `.claude-plugin/plugin.json`. To upgrade, remove the
+  previous single `showxu-skills` plugin, refresh the `showxu-skills`
+  marketplace, and install `core@showxu-skills` globally plus any domain
+  plugins needed per project (or update direct links to
+  `plugins/<plugin>/skills/<skill>/`).
+- Retired four skills covered by vendor-official suites (`skill-creator`,
+  `frontend-design`, `web-artifacts-builder`, and `webapp-testing`), moving the
+  shared package validator to `scripts/validate_skill_package.py`.
+- Upgraded `agent-evolver` for multi-host governance: co-loaded memory and
+  session-observed host context with secret-safe probing, surface self-check
+  procedures, output-shaping choreography and cross-source conflict reporting,
+  six evaluation dimensions including scope placement, vendor source map
+  (`references/vendor-sources.md`), and vendor-retirement caller-decoupling
+  gates.
+- Compressed all 51 retained skill descriptions to fit within a repository-enforced
+  280-character per-skill budget (`scripts/check_repository.py`) and removed
+  retired model slugs and host-specific phrasing from universal skills.
+
 ## 0.1.7
 
 - github-repo-steward governance shows how the owner can enable signing for

@@ -1,6 +1,6 @@
 ---
 name: design-md-template
-description: Select, apply, review, include, or refresh a project DESIGN.md from the local DESIGN.md template collection. Use when the user wants an agent-readable visual identity file, asks to make a project look like a known template, or needs a DESIGN.md handoff for implementation. Do not use for interaction-flow critique, SF Symbols asset export, frontend implementation, live design-tool edits, or untracked brand scraping.
+description: "Select, apply, review or refresh a project DESIGN.md visual identity file from the local DESIGN.md template collection for implementation handoff. Not for interaction critique, SF Symbols export, frontend coding or untracked brand scraping."
 ---
 
 # DESIGN.md Template

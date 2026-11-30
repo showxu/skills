@@ -1,20 +1,6 @@
 ---
 name: interaction-design
-description: >-
-  Draft, revise, or review interaction design for product workflows: canonical
-  interaction_model artifacts, platform expression, flows, screens, screen
-  anatomy, wireframe semantics, states, actions, transitions, validation,
-  feedback, recovery, permission and system-mediated handoffs, edge cases,
-  product prototype contract, prototype projection notes, UX interaction
-  quality for existing screenshots, prototypes, wireframes, or product
-  surfaces, and explicit local Flinto prototype-tool cache/state recovery. Use
-  for product behavior interaction design, product prototype definition,
-  interaction-quality review after discovery or requirements context exists,
-  and Flinto local-state cleanup only when explicitly requested. Do not use for
-  full PRDs, high-fidelity visual design, final platform-convention authority,
-  polished UX writing, rendered prototype generation, live design-tool edits,
-  code output, code/build planning, platform API mechanics, or general app
-  cleanup.
+description: "Draft, revise or review product interaction design: canonical interaction_model specs, flows, screens, states, transitions, validation/recovery, prototype contracts and UX interaction critiques (plus explicit Flinto cache cleanup). Not for PRDs, visual styling or code."
 ---
 
 # Interaction Design

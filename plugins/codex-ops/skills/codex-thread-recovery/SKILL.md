@@ -1,6 +1,6 @@
 ---
 name: codex-thread-recovery
-description: Diagnose and recover stuck local Codex Desktop or CLI threads after repeated images, oversized history, failed compaction, or reconnect loops. Use a thread ID or local JSONL rollout to produce structural diagnostics, a backed-up minimal repair candidate, and evidence of recovery. Owns scoped image-history repair and session reload guidance; does not own ChatGPT/API/cloud conversations, authentication repair, or database migration.
+description: "Diagnose and recover stuck local Codex Desktop or CLI threads (repeated images, oversized history, failed compaction, reconnect loops) from JSONL rollouts with backed-up minimal repair candidates. Not for ChatGPT cloud chats, auth repair or DB migration."
 ---
 
 # Codex Thread Recovery

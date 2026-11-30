@@ -1,6 +1,6 @@
 ---
 name: organic-search
-description: Audit or prepare organic search operations for websites and landing pages, including SEO readiness, indexing visibility, Search Console evidence, title links, meta descriptions, crawlability, sitemaps, robots directives, canonical signals, structured data, internal links, query/page performance, and SERP presentation. Use for organic search channel reviews and search visibility preflight. Do not use for paid search ads, App Store ASO, Google Play assets, broad content strategy, live CMS changes without confirmation, or guaranteed ranking claims.
+description: "Audit and prepare website/landing-page organic search (SEO) operations: crawlability, indexing, Search Console evidence, metadata, sitemaps, canonicals, structured data and SERP presentation. Not for paid ads, App Store ASO or unconfirmed CMS edits."
 ---
 
 # Organic Search

@@ -1,6 +1,6 @@
 ---
 name: product-requirements
-description: Draft, revise, or review integrated product requirements, PRDs, feature specs, and product specification source-of-truth documents. Use for scope, non-goals, functional requirements, user stories, acceptance criteria, feature-level success metrics, business rules, constraints, risks, open questions, and downstream traceability. Do not use for interaction behavior ownership, flows, screens, states, actions, transitions, renderer output, code/build plans, UX craft, QA automation, GTM execution, or project-management timelines and status mechanics.
+description: "Draft, revise or review formal PRDs, feature specs and product requirement documents: scope, non-goals, functional requirements, user stories, acceptance criteria, business rules, risks and traceability. Not for interaction flows, UX craft or build plans."
 ---
 
 # Product Requirements

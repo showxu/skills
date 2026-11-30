@@ -1,18 +1,6 @@
 ---
 name: ux-writing
-description: >-
-  Write, rewrite, or review product-facing UX writing in design artifacts: UI
-  copy, microcopy, button labels, headings, empty/loading/error/success states,
-  alerts, confirmations, onboarding, permission rationale, settings
-  descriptions, tooltips, inline help, notification text, and terminology in
-  flows, wireframes, screenshots, prototypes, or design handoff. Use for
-  design-stage wording, voice and tone, clarity, actionability, state-aware
-  copy, and implementation handoff notes when copy creates localization or
-  accessibility-label risks. Do not use as the sole skill for source-string
-  implementation, CLI output, String Catalogs, localization wiring,
-  accessibility behavior, marketing copy, App Store listings, legal policy
-  authoring, frontend implementation, or broad interaction design without a
-  writing task.
+description: "Write, rewrite or review product-facing UI copy and microcopy in design artifacts: buttons, headings, empty/error/loading states, alerts, onboarding, permissions, tooltips and handoff notes. Not for String Catalog code, marketing copy or App Store listings."
 ---
 
 # UX Writing

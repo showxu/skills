@@ -1,6 +1,6 @@
 ---
 name: skill-distiller
-description: Distill upstream or copied skill material into local capability maps, conservation audits, handover ledgers, and coverage-receipt audits. Use when integrating a skill, skill directory, prompt pack, agent workflow, or skill-source segment; extracting effective instructions, workflows, examples, scripts, validation checks, failure modes, guardrails, recipes, or structure; checking information conservation; mapping source behavior into local skills; auditing whether compression lost useful behavior; or auditing segment review coverage and claims that a distillation artifact can move upstream review or cursor fields. For MCP, CLI, app connector, official-doc, resource, or workflow-prompt material, record value only as handover rows with local owners. Do not use for registering, syncing, diffing, upstream freshness checks, review-state mutation, advancing upstream feed cursors, generic skill creation, production hardening, eval loops, packaging, or skill authoring anatomy.
+description: "Distill upstream skills, prompt packs or workflows into capability maps, information-conservation audits, handover ledgers and coverage-receipt checks. Not for upstream tracking/cursor updates, single-skill authoring, eval loops or packaging."
 ---
 
 # Skill Distiller

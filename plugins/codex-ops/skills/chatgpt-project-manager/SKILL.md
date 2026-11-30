@@ -1,6 +1,6 @@
 ---
 name: chatgpt-project-manager
-description: Manage and reorganize ChatGPT and Codex sidebar threads/chats, projects, and sections. Use for inventory, creation, deletion, renaming, attribute updates, project membership, section placement, ordering, pinning, archiving/restoring, bulk cleanup, or a complete sidebar reorganization from names, IDs, selections, or a desired layout. Also diagnose and repair Codex execution cwd/workspace bindings when execution location must change. Use native tools, a scoped Codex app-server adapter, and Computer Use for product UI operations. Does not own repository file moves, account administration, or conversation-content rewriting.
+description: "Organize ChatGPT and Codex sidebar chats, projects and sections (inventory, move, rename, pin, archive, bulk cleanup) and repair Codex workspace/cwd bindings via native tools and scoped adapters. Not for moving repo files or rewriting conversation content."
 ---
 
 # ChatGPT & Codex Project Manager

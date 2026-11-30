@@ -1,6 +1,6 @@
 ---
 name: google-play-store-assets
-description: Prepare, review, validate, localize, or generate Google Play store listing visual assets, including Android phone screenshots, tablet screenshots, Chromebook screenshots, feature graphics, app icons, preview videos, alt text, and upload-readiness reports. Use for Google Play screenshot sets, 7-inch and 10-inch tablet assets, feature graphic planning, Play Console preview asset QA, and Android store asset generator workflows. Do not use for Apple App Store screenshots, Android app implementation, Google Play release submission, paid acquisition, organic search, broad growth strategy, or live Play Console uploads without explicit confirmation.
+description: "Prepare, review, validate, localize or generate Google Play visual assets: phone/tablet/Chromebook screenshots, feature graphics, icons, preview videos, alt text and Play Console QA. Not for Apple App Store screenshots, Android code or unconfirmed live uploads."
 ---
 
 # Google Play Store Assets

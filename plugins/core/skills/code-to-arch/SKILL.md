@@ -1,6 +1,6 @@
 ---
 name: code-to-arch
-description: Orchestrate upstream code, donor repositories, official APIs, product references, mature implementations, tests, UX patterns, protocol behavior, or per-source findings into local architecture truth, local framework boundaries, documentation update plans, and follow-up Codex prompts. Use when donor or upstream evidence must be synthesized into a local semantic model, DSL, API, architecture, docs truth, implementation plan, or case capture. Do not use for shallow repo discovery, generic research, generic refactoring, README cleanup, pure API docs, bug fixing, implementation-only coding when local architecture truth is accepted and no new donor evidence needs orchestration, generic skill-source conservation, marketplace registration, runtime implementation, or product/design decisions that are not architecture reconstruction work.
+description: "Synthesize upstream code, donor repos, APIs, tests and UX/protocol behavior into local architecture truth, framework boundaries, docs update plans and implementation prompts. Not for generic refactoring, bug fixes or coding once local architecture truth is accepted."
 ---
 
 # Code-to-Arch

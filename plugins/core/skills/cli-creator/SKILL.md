@@ -1,6 +1,6 @@
 ---
 name: cli-creator
-description: Design, implement, or review production CLI products for AI agents and humans, including command surfaces, global installation, structured output, diagnostics, capability inventories, OpenAPI/runtime clients, browser extractors, probe evidence workflows, MCP adapters, and bundled companion skills when self-contained CLI guidance is not enough. Use when building a durable CLI from APIs, SDKs, web apps, scripts, platform clients, or existing tools. Do not use for one-off repo scripts, standalone MCP servers without a CLI product, generic service/runtime implementation, or skill-authoring-only work.
+description: "Design, implement or review durable production CLI products for AI agents and humans: command surfaces, global install, structured output, diagnostics, API/browser clients, MCP adapters and companion skills. Not for one-off repo scripts or standalone MCP servers."
 ---
 
 # CLI Creator

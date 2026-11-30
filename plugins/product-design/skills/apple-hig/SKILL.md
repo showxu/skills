@@ -1,6 +1,6 @@
 ---
 name: apple-hig
-description: Guide, review, audit, score, or compare Apple platform interface decisions and structured platform context against current Apple Human Interface Guidelines. Use for Apple HIG compliance, scored HIG audits, Apple-platform quality scorecards, prioritized interface fixes, SwiftUI visual-system guidance, native control or primitive selection, Apple Design Resources needs, platform metrics, iOS, iPadOS, macOS, watchOS, tvOS, or visionOS navigation, controls, sheets, alerts, layout, safe areas, accessibility, motion, input, and platform convention checks. Do not use for owning product behavior, mutating source artifacts, fetching or downloading Apple design resources, writing or debugging SwiftUI/UIKit/AppKit code, business task-flow design, App Store operations, visual brand templates, or non-Apple platform guidance.
+description: "Guide, audit and score Apple-platform interface decisions (iOS, iPadOS, macOS, watchOS, tvOS, visionOS) against Apple Human Interface Guidelines: navigation, native controls, layout, accessibility and motion. Not for writing UI code, owning PRDs or downloading assets."
 ---
 
 # Apple HIG

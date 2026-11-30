@@ -1,6 +1,6 @@
 ---
 name: app-store-metadata
-description: Review, prepare, validate, and localize Apple App Store metadata such as app name, subtitle, description, keywords, support URL, marketing URL, promotional text, privacy policy URL, and version-localization fields. Use for metadata files, App Store Connect field limits, localization readiness, and dry-run sync planning. Do not use for ASO strategy, screenshots, live App Store Connect edits, or app submission.
+description: "Prepare, review, validate and localize Apple App Store metadata files (name, subtitle, description, keywords, URLs, promotional text) against field limits for dry-run sync. Not for ASO strategy, screenshots, live App Store Connect edits or submission."
 ---
 
 # App Store Metadata

@@ -1,6 +1,6 @@
 ---
 name: apple-app-icon-design
-description: Design, generate, and review original app icons in the style of each Apple app icon generation - Liquid Glass through Icon Composer, iOS 7-18 flat, macOS 11-15 tiles, and iOS 1-6 gloss - for Apple apps, web apps, or any project that wants an Apple-style icon. Turns a product brief into icon concepts and layered vector artwork, records them in a DESIGN.md Iconography entry, and produces an editable Icon Composer .icon document, native iOS, macOS, and watchOS appearance exports, style renderings, favicons, an apple-touch-icon, PWA and maskable web icons, comparison sheets, lint findings, and drift reports. Use for creating or redesigning app icons, choosing an icon style or generation, tuning glass material groups, matching an existing icon's look by measurement, and checking generated icons against their design source. Do not use for framework-style repository logos, social card composition, SF Symbols export, photographic or raster illustration, or publishing app/store assets.
+description: "Design, generate and audit Apple-style app icons (Liquid Glass Icon Composer .icon, iOS/macOS flat tiles, gloss) with layered vector artwork, DESIGN.md Iconography entries, native/web exports and drift checks. Not for framework logos, SF Symbols export or raster art."
 ---
 
 # Apple App Icon Design

@@ -1,6 +1,6 @@
 ---
 name: market-performance
-description: Build, review, or interpret market performance evidence across store listings, organic search, paid acquisition, launch campaigns, rankings, impressions, clicks, conversions, experiment logs, and before/after reports. Use for metric definitions, baselines, channel performance summaries, ranking tracker output, A/B or PPO result review, and evidence-backed recommendations. Do not use for broad growth strategy, SEO implementation audits, paid campaign setup, live account changes, financial forecasting, or unsupported algorithm and conversion claims.
+description: "Build and interpret market performance evidence across store listings, organic search, paid ads and launch experiments: metric baselines, ranking outputs, A/B or PPO summaries and recommendations. Not for campaign setup, SEO audits or live account edits."
 ---
 
 # Market Performance

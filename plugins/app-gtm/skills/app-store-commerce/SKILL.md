@@ -1,6 +1,6 @@
 ---
 name: app-store-commerce
-description: Audit and plan Apple App Store commerce operations for pricing, availability, in-app purchases, auto-renewable subscriptions, subscription or IAP localizations, and RevenueCat catalog reconciliation. Use for read-only catalog drift reports, pricing schedule planning, territory availability checks, product ID mapping, entitlement/offering/package review, and confirmation-gated commerce operation plans. Do not use for StoreKit implementation, business pricing strategy, live price/catalog changes without explicit confirmation, ASO, metadata copywriting, release submission, signing, notarization, Google Play, or broad growth marketing.
+description: "Audit and plan Apple App Store pricing, territory availability, IAPs, auto-renewable subscriptions, commerce localizations and RevenueCat catalog drift with confirmation-gated plans. Not for StoreKit code, live mutations, ASO or release submission."
 ---
 
 # App Store Commerce

@@ -1,6 +1,6 @@
 ---
 name: web-api-reverse
-description: Discover, capture, sanitize, classify, verify, promote, publish, diff, validate, and code-generate reverse-engineered Web APIs with Playwright-backed evidence and Swift-owned contracts. Use when building or reviewing an Observed/Trusted/Published API pipeline, authenticated browser capture, reversible mutation evidence, provider middleware, or a generated Swift API client from undocumented or drift-prone Web behavior.
+description: "Discover, capture, sanitize, verify, diff and generate Swift clients for reverse-engineered Web APIs using Playwright-backed Observed/Trusted/Published contracts and reversible mutation evidence. Not for ordinary public API docs or general web scraping."
 compatibility: Requires macOS 14+, Swift 6, Node.js 22+, and Playwright for browser capture. Read-only contract operations do not require Node.js.
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: any-to-skill
-description: Route selected upstreams and input artifacts toward skill distillation or authoring by producing source digests, routing proposals, cursor comparisons, segment summaries, distiller handoff queues, receipt-bundle classifications, target-skill update packets, conservation-review gates, and tracking-state recommendations. Use for upstream skill-source, curated-index, signal-source, MCP/tool/resource, official-doc, workflow-prompt, code, design, documentation, package, or skill-source inputs before a skill update. Do not use for capability extraction, final single-skill edits, trigger hardening, evals, packaging, or repository architecture changes.
+description: "Triage and route upstream skill sources, repos, docs, tools or prompt packs into source digests, routing proposals, distiller handoff queues and target-skill update packets. Not for capability extraction, single-skill editing, evals or repo layout changes."
 ---
 
 # Any-to-Skill

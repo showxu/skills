@@ -1,6 +1,6 @@
 ---
 name: repository-docs
-description: Create, audit, and normalize repository documentation roles across apps, libraries, tools, plugins, skill collections, and workspaces. Use when writing or reviewing AGENTS.md, Code Review Rules for automatic pull request review, tool entry files such as CLAUDE.md, README files, documentation indexes, architecture placement, duplicated instructions, conflicting document authority, documentation templates, or community-health file text and templates. Produces evidence-backed audits, minimal relocation plans, and authorized documentation changes. Preserves public installation and usage guidance, concise agent edit guardrails, repository conventions, and existing Git state. Does not own product requirements, architecture redesign, runtime implementation, build or release automation, or general skill workflow redesign.
+description: "Create, audit and normalize repository documentation roles across apps, libraries, tools, plugins and workspaces: AGENTS.md, Code Review Rules, READMEs, doc indexes, authority placement and community-health text. Not for PRDs, code or release automation."
 ---
 
 # Repository Docs

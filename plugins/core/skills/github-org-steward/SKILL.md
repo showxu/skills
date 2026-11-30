@@ -1,6 +1,6 @@
 ---
 name: github-org-steward
-description: Set up, maintain, coordinate, and audit organization-wide GitHub standards and publication. Use an organization URL, repository inventory or cross-repository change to own the shared .github standard and github-workflows automation, repository placement, organization settings and scoped Apps, family DESIGN, job-grouped profile/catalog, pins, coordinated releases, acceptance scans and authorized handoffs. Applies each member's GitHub standard through github-repo-steward. Does not own an isolated personal or member repository's settings/presentation, package implementation, icon construction or ecosystem release mechanics.
+description: "Configure, coordinate and audit organization-wide GitHub standards: shared .github defaults, github-workflows automation, org settings, scoped Apps, catalog/profile policies and coordinated releases. Not for isolated personal repos or package implementation."
 ---
 
 # GitHub Org Steward

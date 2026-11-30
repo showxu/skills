@@ -1,6 +1,6 @@
 ---
 name: market-messaging
-description: Prepare, review, or adapt market-facing messaging for product positioning, value propositions, launch copy, store listing narrative, screenshot headlines, landing page sections, ad copy inputs, and channel-ready message consistency. Use when the task is about turning product facts, audience needs, proof points, or release changes into external messaging artifacts. Do not use for in-app interface microcopy, App Store field-limit validation, SEO technical audits, paid campaign setup, performance measurement, brand strategy decks, or legal/regulatory claim approval.
+description: "Prepare, review or adapt external product messaging: positioning, value propositions, launch copy, store narratives, screenshot headlines, landing page copy and ad copy inputs from verified product facts. Not for in-app UX microcopy, SEO audits or paid campaign setup."
 ---
 
 # Market Messaging

@@ -1,6 +1,6 @@
 ---
 name: app-store-whats-new
-description: Draft App Store What's New text from git tags, commits, pull requests, release notes, bullets, or free text. Use for user-visible version notes and changelog filtering. Do not use for ASO, screenshot marketing, live App Store Connect edits, market messaging, or broad product marketing.
+description: "Draft Apple App Store What's New release text from git tags, commits, pull requests, release notes or bullets for user-visible version summaries. Not for ASO, screenshot marketing, live App Store Connect edits or broad product marketing."
 ---
 
 # App Store What's New

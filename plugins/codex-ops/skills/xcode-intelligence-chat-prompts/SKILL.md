@@ -1,6 +1,6 @@
 ---
 name: xcode-intelligence-chat-prompts
-description: Extract, refresh, index, compare, or maintain local Xcode IDEIntelligenceChat prompt templates and companion bundle artifacts, including .idechatprompttemplate files, AdditionalDocumentation markdown, AgentVersions.plist, IDEIntelligenceChat.xcplugindata, vocab, and support files, as generated skill reference artifacts. Use when asked about Xcode intelligence chat prompts, Xcode system prompts, IDEIntelligenceChat.framework bundle contents, or maintaining those artifacts from a local Xcode.app. Do not use for absorbing Apple prompt text as local behavioral rules, implementing Swift code, Apple HIG review, DESIGN.md templates, or App Store work.
+description: "Extract, refresh, compare and maintain local Xcode IDEIntelligenceChat prompt templates (.idechatprompttemplate, AdditionalDocumentation, plist/vocab artifacts) from local Xcode.app as reference snapshots. Not for local behavioral rules or Swift coding."
 ---
 
 # Xcode Intelligence Chat Prompts

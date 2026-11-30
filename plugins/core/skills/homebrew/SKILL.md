@@ -1,6 +1,6 @@
 ---
 name: homebrew
-description: Work with Homebrew formulae, taps, casks, brew install/search/info/audit/test behavior, tap repository setup, formula naming conflicts, and release packaging through Homebrew. Use when the user asks about Homebrew, brew, taps, Formula/*.rb, casks, formula authoring, tap maintenance, Homebrew install commands, or Homebrew packaging for a CLI/tool. Do not use for live install/upgrade/tap commits, source release publishing, App Store distribution, notarization, or non-Homebrew package managers unless explicitly requested.
+description: "Author, audit and maintain Homebrew formulae, taps, casks and CLI release packaging (Formula/*.rb, brew audit/test, tap setup, naming conflicts). Not for live install/upgrade/tap pushes without approval, source releases or App Store distribution."
 ---
 
 # Homebrew

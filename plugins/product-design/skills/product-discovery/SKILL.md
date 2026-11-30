@@ -1,6 +1,6 @@
 ---
 name: product-discovery
-description: Run product direction discovery before requirements / PRD work. Use for problem framing, user and scenario framing, opportunity framing, solution brainstorming, lightweight strategy, tradeoff analysis, direction selection, risks, assumptions, evidence strength review, and PRD-ready decision inputs. Do not use for formal PRDs, product interaction design, rendered prototypes, user-story or acceptance-criteria source sections, visual design, technical design, GTM execution, or project-management status.
+description: "Run product direction discovery before PRDs: problem, user and opportunity framing, solution brainstorming, tradeoff analysis, assumptions, evidence review and PRD-ready decision inputs. Not for formal PRDs, interaction specs, visual design or technical design."
 ---
 
 # Product Discovery

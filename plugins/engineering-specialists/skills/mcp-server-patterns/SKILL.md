@@ -1,6 +1,6 @@
 ---
 name: mcp-server-patterns
-description: Design, implement, or review MCP servers and MCP-backed skill/tool backends for agents. Use when building an MCP server, wrapping an external API as MCP tools, choosing stdio versus streamable HTTP, designing tool schemas/descriptions/annotations, adding pagination and response formats, writing MCP server tests or evals, or reviewing whether an MCP server is useful to an agent. Do not use for merely calling an already-available MCP tool, installing a bare MCP server without a skill/workflow owner, or domain-specific product implementation.
+description: "Design, implement or review MCP servers and MCP tool backends: stdio vs streamable HTTP transport, tool schemas/annotations, pagination, response shaping and server tests/evals. Not for merely calling an existing MCP tool or domain product coding."
 ---
 
 # MCP Server Patterns

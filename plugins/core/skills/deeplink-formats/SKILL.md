@@ -1,6 +1,6 @@
 ---
 name: deeplink-formats
-description: Look up and verify deeplink, URL scheme, editor file route, settings route, and CLI fallback formats for local developer apps such as Codex, Cursor, VS Code, Xcode, Claude, local files, and folders. Use when a user asks what deeplink shape to use, whether a route is supported, how to format a Slack or Markdown app link, or what fallback open command to provide. Do not use for Swift/Xcode debugging, editing target files, or opening apps automatically without confirmation.
+description: "Look up and verify deeplink, URL scheme, editor file/settings route and CLI fallback formats for local developer apps (Codex, Cursor, VS Code, Xcode, Claude, local files). Not for editing files, Xcode debugging or launching apps without confirmation."
 ---
 
 # Deeplink Formats

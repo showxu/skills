@@ -1,6 +1,6 @@
 ---
 name: sketch-design
-description: Resolve Sketch Cloud shares, extract, review, export, summarize, or hand off Sketch design facts from .sketch files using sketchtool, Sketch document JSON, and optional Sketch MCP parity checks. Use for Sketch Cloud share downloads, Sketch design context, tokens, symbols, shared styles, swatches, visual references, exported assets, Apple design-resource Sketch files, DESIGN.md evidence, and downstream implementation handoff. Do not use for live Sketch selection-to-code implementation, direct SwiftUI/React/AppKit/UIKit coding, Apple HIG interpretation, or Figma file analysis.
+description: "Resolve Sketch Cloud shares and extract, review or export Sketch design facts (.sketch JSON, tokens, symbols, styles, swatches, assets, DESIGN.md evidence) via sketchtool and optional Sketch MCP. Not for live Sketch-to-code, HIG audits or Figma files."
 ---
 
 # Sketch Design

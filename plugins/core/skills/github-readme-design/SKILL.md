@@ -1,6 +1,6 @@
 ---
 name: github-readme-design
-description: Lay out and render GitHub repository READMEs and public or member-only organization profiles from a supplied information set and the applicable DESIGN. Use for README first screens and section layout for libraries, CLIs, MCP servers, plugins and apps, open or closed source; badge styling; Quick look form; app download blocks and screenshot plans; public and member-only organization profile layout; deterministic catalog-driven profiles and social previews; and locally rendered light/dark terminal demos with CI recording checks. Produces README layouts, image exports, terminal scripts and recordings, catalog-driven social/profile exports and review evidence. Does not decide what a README states or source its values, change repository settings, upload previews, assign documentation roles, design icons, or build personal profile READMEs.
+description: "Lay out and render GitHub repository READMEs and org profiles from a supplied info set and DESIGN: first-screen layout, badges, Quick Look, social previews and light/dark terminal demo recordings. Not for deciding README facts, repo settings or icon design."
 ---
 
 # GitHub README Design

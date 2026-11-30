@@ -1,6 +1,6 @@
 ---
 name: github-profile-readme
-description: Plan, build, refresh, and review a personal GitHub profile README, the README of the repository named after the account login that GitHub shows on the profile page. Covers positioning and copy, light and dark SVG banners, badge rows, featured projects, auto-updated release lists, Actions-generated stats, streak, and contribution cards, preview, publishing, and post-publish checks. Use when someone wants to create, beautify, redesign, audit, or maintain their GitHub profile page or profile README. Not for project, package, or documentation READMEs.
+description: "Plan, build, refresh and review a personal GitHub profile README (the account-named repo): positioning copy, light/dark SVG banners, featured projects, dynamic stats/release workflows and publish checks. Not for project, package or org READMEs."
 ---
 
 # GitHub Profile README

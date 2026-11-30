@@ -1,6 +1,6 @@
 ---
 name: app-store-aso
-description: Review and improve Apple App Store listing optimization strategy using keyword evidence, field utilization, localization coverage, creative conversion signals, Custom Product Pages, Product Page Optimization tests, in-app events, competitor data supplied by the user, and App Analytics evidence. Use for ASO audits, keyword hygiene, keyword gap review, listing conversion review, and advisory optimization plans. Do not use for broad growth marketing, paid acquisition, organic search, Google Play, Android stores, live App Store Connect mutations, pricing/catalog changes, release submission, screenshot asset production, metadata copywriting-only tasks, ordinary field validation, or unverified ranking algorithm claims.
+description: "Audit and plan Apple App Store Optimization (ASO): keyword hygiene, conversion signals, Custom Product Pages, PPO tests, in-app events and App Analytics review. Not for metadata field validation, screenshots, paid ads, Google Play or live App Store Connect edits."
 ---
 
 # App Store ASO

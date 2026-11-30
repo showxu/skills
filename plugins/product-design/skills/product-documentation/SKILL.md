@@ -1,6 +1,6 @@
 ---
 name: product-documentation
-description: Create, revise, or review Product Documentation package orchestration across the canonical Discovery, Requirements / PRD, and product-owned Interaction Design workflow. Use for product artifact routing, sequencing, package state, source references, package readiness, source-of-truth validation, thin prototype_artifact_brief packaging, downstream prototype artifact dispatch, prototype coverage/gap verification, and cross-artifact consistency verification. Do not use to own full stage artifact content, generic repository documentation normalization, SwiftPM documentation structure, code/build planning, technical design, roadmap prioritization, UX craft, visual design, renderer execution, QA automation, GTM execution, or non-canonical product workflow stages.
+description: "Orchestrate Product Documentation packages across Discovery, Requirements/PRD and Interaction Design: artifact routing, source-of-truth validation, prototype_artifact_brief handoff and coverage verification. Not for authoring full stage content or coding plans."
 ---
 
 # Product Documentation

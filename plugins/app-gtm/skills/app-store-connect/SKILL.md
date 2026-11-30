@@ -1,6 +1,6 @@
 ---
 name: app-store-connect
-description: Inspect, plan, and safely operate Apple App Store Connect state for apps, App Store versions, builds, TestFlight, review submissions, beta feedback, and optional CLI/API backends. Use for ID resolution, build processing state, TestFlight groups/testers, review-submission status, App Store Connect command planning, and read-only account diagnostics. Do not use for metadata copywriting, screenshot design, ASO strategy, pricing changes, live submission, binary upload/build/export, signing, notarization, or destructive account changes without explicit confirmation.
+description: "Inspect, diagnose and plan Apple App Store Connect operations for apps, versions, builds, TestFlight groups/testers, review submissions and beta feedback via CLI/API. Not for metadata copywriting, screenshots, ASO, signing, binary builds or live mutations without approval."
 ---
 
 # App Store Connect

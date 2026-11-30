@@ -253,7 +253,12 @@ def collection_findings(root):
             if result["errors"]:
                 continue
             frontmatter, _, _ = validator.parse_frontmatter(path / "SKILL.md")
-            descriptions[name][path.name] = frontmatter["description"].strip()
+            description = frontmatter["description"].strip()
+            descriptions[name][path.name] = description
+            if len(description) > MAX_SKILL_DESCRIPTION_CHARS:
+                findings.append(
+                    f"{relative}: description length {len(description)} exceeds "
+                    f"{MAX_SKILL_DESCRIPTION_CHARS} characters")
     if not plugins:
         findings.append("plugins/: repository must contain at least one plugin")
 

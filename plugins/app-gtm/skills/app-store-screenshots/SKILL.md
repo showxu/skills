@@ -1,6 +1,6 @@
 ---
 name: app-store-screenshots
-description: Prepare, review, validate, localize, or generate Apple App Store screenshot assets from device captures, app icons, copy briefs, official Product Bezels, or generator workflows. Use for App Store screenshot sets, export sizes, upload readiness, Media Manager localization, storyboard/copy QA, screenshot asset validation, and screenshot generators that frame captures in Apple device bezels. Do not use for Google Play, Android screenshots, ASO ranking claims, Swift UI implementation, Simulator automation, live App Store Connect uploads, generic product marketing, or standalone Apple Design Resources cataloging.
+description: "Prepare, review, validate, localize or generate Apple App Store screenshot sets, export sizes, Media Manager assets and Apple Product Bezel framing from captures and copy briefs. Not for Google Play, Simulator automation, SwiftUI code or live uploads."
 ---
 
 # App Store Screenshots

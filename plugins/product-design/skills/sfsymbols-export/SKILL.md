@@ -1,6 +1,6 @@
 ---
 name: sfsymbols-export
-description: Export SF Symbols glyphs from the local SF Symbols app into checked-in square SVG and PNG icon assets for agent skill metadata, UI chips, prototypes, or design-system handoff. Use when asked to create, regenerate, normalize, or troubleshoot SF Symbols-derived icon files such as icon-small.svg, icon-large.svg, and icon-large.png. Do not use for interaction design critique, generic visual design, app icon branding, raster image generation, official SF Symbols app download lookup, or frontend implementation.
+description: "Export SF Symbols glyphs from the macOS SF Symbols app into checked-in square SVG and PNG icon assets (icon-small.svg, icon-large.svg, icon-large.png) for agent skill metadata, UI chips or design handoff. Not for app icon branding or HIG critique."
 ---
 
 # SF Symbols Export

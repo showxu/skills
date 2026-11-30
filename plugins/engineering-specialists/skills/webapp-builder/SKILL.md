@@ -1,6 +1,6 @@
 ---
 name: webapp-builder
-description: Build or extend real Web applications in a repository. Use for project-level frontend implementation involving app structure, routes, state, data flow, API integration, component architecture, shadcn project workflows, React/Next performance hygiene, build/test wiring, or promotion from prototype/artifact to app. Do not use for visual concept ownership, single-file HTML artifacts, browser QA ownership, product behavior invention, Figma operations, or backend/service ownership beyond the Web app integration surface.
+description: "Build or extend production Web apps in a repository: project structure, routing, state/data flow, API integration, shadcn/React/Next component architecture, performance hygiene and build/test wiring. Not for single-file HTML artifacts, visual brand design or browser QA."
 ---
 
 # Webapp Builder

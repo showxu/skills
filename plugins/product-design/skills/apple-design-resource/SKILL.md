@@ -1,6 +1,6 @@
 ---
 name: apple-design-resource
-description: Fetch, index, probe, summarize, or optionally download and archive official Apple Design Resources, including earlier-release files Apple still serves and, on request, discontinued files recovered from digest-verified Web Archive captures, for other skills. Use when Codex needs Apple UI kits, design templates, app icon templates, product bezels, fonts, SF Symbols, Icon Composer, badges, logos, technology templates, or direct Apple design-resource asset links from developer.apple.com/design/resources. Do not use for HIG rule interpretation, SwiftUI/UIKit/AppKit implementation, SF Symbols glyph export, App Store screenshot production, DESIGN.md template selection, or unofficial brand scraping.
+description: "Fetch, index, probe and archive official Apple Design Resources (UI kits, product bezels, fonts, Icon Composer, badges, templates) from developer.apple.com/design/resources. Not for HIG audits, UI code, SF Symbols glyph export or screenshot production."
 ---
 
 # Apple Design Resource

@@ -1,6 +1,6 @@
 ---
 name: github-repo-steward
-description: Set up, maintain, present, and audit one GitHub repository, whether personally owned or an organization member. Use a repository URL or checkout to resolve the applicable standard, configure settings and community health, establish CI and release hygiene, decide what a library, CLI, MCP server, plugin or app README states and where each value comes from, upload accepted previews, or report evidence-backed drift. An organization's .github standards are authoritative; otherwise use documented overridable defaults. Does not own organization-wide decisions, README layout or image rendering, package implementation, documentation architecture, icon design, or ecosystem release mechanics.
+description: "Configure, maintain and audit one GitHub repository: settings, community health, CI/release hygiene, README content sourcing and preview uploads under org .github or personal defaults. Not for org-wide policy, README visual layout or package implementation."
 ---
 
 # GitHub Repo Steward

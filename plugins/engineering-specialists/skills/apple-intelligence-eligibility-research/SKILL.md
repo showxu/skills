@@ -1,6 +1,6 @@
 ---
 name: apple-intelligence-eligibility-research
-description: Use this skill for read-only technical research and risk assessment of macOS Apple Intelligence eligibility bypass repositories, especially China SKU or region-gated Mac scenarios, eligibilityd behavior, Darwin Eligibility override patterns, SIP/AMFI/boot-arg requirements, LaunchDaemon persistence, Xcode predictive code completion eligibility, and rollback risk. Do not use for installing bypasses, producing step-by-step bypass instructions, modifying the host Mac, general Apple Foundation Models app implementation, or Xcode IDEIntelligenceChat prompt extraction.
+description: "Run read-only technical research and risk assessment on macOS Apple Intelligence region-gating, eligibilityd, Darwin Eligibility overrides, SIP/AMFI/LaunchDaemon and Xcode completion rollback risk. Not for installing bypasses, modifying macOS or Foundation Models coding."
 ---
 
 # Apple Intelligence Eligibility Research

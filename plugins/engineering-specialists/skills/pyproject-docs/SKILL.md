@@ -1,6 +1,6 @@
 ---
 name: pyproject-docs
-description: Scaffold, audit, normalize, and export Python project documentation structure from pyproject.toml-backed repositories. Use for Python documentation baselines, documentation drift audits, AGENTS/README route separation, AGENTS.md Code Review Rules, docs/architecture current truth, docs/proposals design-in-progress, docs/decisions history, docs/migrations transition records, docs/archive history, docs/reference placement, generated documentation boundaries, GitHub/community-health documentation, profile-based template output, and .agent/PLANS.md execution-state aids for large documentation migrations. Do not use for Python implementation, feature specs, product roadmaps, packaging/release automation, CI design, runtime architecture changes, or generic task orchestration.
+description: "Scaffold, audit, normalize and export Python documentation layouts from pyproject.toml repos: AGENTS/README route separation, Code Review Rules, docs/architecture/proposals/decisions/reference roles and templates. Not for Python code, PRDs or CI/release automation."
 ---
 
 # Pyproject Documentation

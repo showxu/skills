@@ -1,6 +1,6 @@
 ---
 name: paid-acquisition
-description: Plan, audit, or preflight paid acquisition operations across Apple Ads, Google Ads, Meta ads, and similar paid channels, including campaign readiness, budget safety, targeting assumptions, keyword or audience structure, creative and landing-page consistency, conversion tracking, UTM conventions, policy risk, and launch/change confirmation. Use for paid channel execution reviews, not growth strategy. Do not use for organic SEO, App Store ASO, market messaging only, performance reporting only, live budget or campaign changes without explicit confirmation, or regulated advertising approval.
+description: "Plan, audit and preflight paid ad operations (Apple Ads, Google Ads, Meta): campaign structure, budget safety, targeting assumptions, landing-page alignment, conversion/UTM tracking and policy risk. Not for SEO, ASO or unconfirmed live budget/campaign changes."
 ---
 
 # Paid Acquisition

@@ -1,6 +1,6 @@
 ---
 name: apple-framework-icon-design
-description: Design, generate, and review original icons in the style of Apple developer framework icons, from the Iconography section of a DESIGN.md, in three styles - isometric slabs of stacked colored bands with a raised glyph or standing objects, volumetric front-facing tiles with an extruded glyph and glass panels, or flat gradient tiles - all with Apple's continuous corner. Use when creating a repository, package, or product icon or logo in this style, assigning hues, glyphs, and styles across an icon family, regenerating icons after a DESIGN.md change, checking checked-in logos for drift, or checking the generator's fidelity against reference icons. Produces DESIGN.md Iconography entries, SVG and PNG icons, contact sheets, drift reports, and fidelity reports. Do not use for README layout, social preview or banner composition, SF Symbols export, raster illustration, or Apple-style app icons and their renditions.
+description: "Design, generate and audit Apple developer framework-style icons (isometric slabs, volumetric tiles, flat gradient tiles) from DESIGN.md Iconography entries into SVG/PNG sets with drift and fidelity checks. Not for app icons, README layout or SF Symbols export."
 ---
 
 # Apple Framework Icon Design

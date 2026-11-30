@@ -1,6 +1,6 @@
 ---
 name: app-store-release-dryrun
-description: Dry-run the Apple App Store release or submission path before live action, auditing App Review readiness and grouping blockers across build state, metadata, screenshots, localizations, App Privacy, content rights, export compliance, review details, availability, digital goods, Game Center, and App Store Connect submission state. Use for pre-submit checks, review blocker triage, first-time release readiness, and dry-run submission reports. Do not use for live submission, App Store Connect state mutation, ASO, screenshot design, metadata copywriting, pricing/catalog operations, binary build/upload/export, signing, notarization, or source-level debugging.
+description: "Dry-run Apple App Store release and App Review readiness, grouping blockers across builds, metadata, screenshots, App Privacy, export compliance, availability and submission state. Not for live submission, mutations, binary builds, signing or ASO."
 ---
 
 # App Store Release Dry Run
