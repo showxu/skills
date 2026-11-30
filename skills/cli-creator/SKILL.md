@@ -1,14 +1,14 @@
 ---
 name: cli-creator
-description: Design, implement, or review production CLI products for Codex and humans, including command surfaces, global installation, structured output, diagnostics, capability inventories, OpenAPI/runtime clients, browser extractors, probe evidence workflows, MCP adapters, and bundled companion skills when self-contained CLI guidance is not enough. Use when building a durable CLI from APIs, SDKs, web apps, scripts, platform clients, or existing tools. Do not use for one-off repo scripts, standalone MCP servers without a CLI product, generic service/runtime implementation, or skill-authoring-only work.
+description: Design, implement, or review production CLI products for AI agents and humans, including command surfaces, global installation, structured output, diagnostics, capability inventories, OpenAPI/runtime clients, browser extractors, probe evidence workflows, MCP adapters, and bundled companion skills when self-contained CLI guidance is not enough. Use when building a durable CLI from APIs, SDKs, web apps, scripts, platform clients, or existing tools. Do not use for one-off repo scripts, standalone MCP servers without a CLI product, generic service/runtime implementation, or skill-authoring-only work.
 ---
 
 # CLI Creator
 
 ## Purpose
 
-Use this skill to create or harden a durable CLI product that future Codex
-threads and humans can run by command name from any working directory.
+Use this skill to create or harden a durable CLI product that future agent
+sessions and humans can run by command name from any working directory.
 
 This skill owns the CLI product system:
 

@@ -297,7 +297,7 @@ active-plan decision. 1-4 sentences.>
 |---|------|----------------------|---------|
 | 1 | search | "query string" | <what signal this yields> |
 | 2 | fetch | https://... | <what to extract> |
-| 3 | experiment | `python benchmark.py --model gpt4o` | <what it measures and how to judge output> |
+| 3 | experiment | `python benchmark.py --model <model>` | <what it measures and how to judge output> |
 
 ## Verification
 

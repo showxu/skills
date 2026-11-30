@@ -146,9 +146,10 @@ clear. Subagents collect evidence, extraction, and risk; the main agent performs
 synthesis, local reconstruction, and final architecture truth updates. Do not
 let subagents directly edit `Docs/Architecture`.
 
-For subagent mode, prefer `gpt-5.3-codex` with `xhigh` reasoning effort when
-the host supports explicit model and effort selection. If that runtime is not
-available, continue with the host default and preserve the same role boundaries.
+For subagent mode, select the model and reasoning effort from the active
+model-routing policy when the host supports explicit selection. If that control
+is not available, continue with the host default and preserve the same role
+boundaries.
 When multiple donor/source questions are independent, dispatch the focused
 subagent briefs in parallel. Keep main-agent synthesis, HITL decisions, docs
 destination choices, and architecture truth updates serial in the main context.
