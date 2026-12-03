@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   source-policy:
-    uses: swift-library/github-workflows/.github/workflows/policy.yml@5dd95c4ee515c667abaea2dc5426e8ef93e88784
+    uses: swift-library/github-workflows/.github/workflows/policy.yml@9295c85464431165234e1e0d25e0b1d710d8e4e2
     with:
       allow-terms: |
         ChatGPT
