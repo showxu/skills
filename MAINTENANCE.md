@@ -44,7 +44,7 @@ enabled. Required policy and validation checks still gate every merge.
 See [VERSIONING.md](VERSIONING.md) for versions and tags. Each host publishes
 the `showxu-skills` marketplace containing seven plugins under `plugins/<group>/`
 (`core`, `product-design`, `app-gtm`, `engineering-specialists`, `codex-ops`,
-and `skill-maint`). Both `.claude-plugin/marketplace.json` and
+`agy-ops`, and `skill-maint`). Both `.claude-plugin/marketplace.json` and
 `.agents/plugins/marketplace.json` register the same plugins with relative
 `./plugins/<group>` sources.
 
