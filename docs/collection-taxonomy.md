@@ -12,6 +12,7 @@ local skill to the `skills/` directory of its owning plugin.
 | `plugins/app-gtm` | App store operations and assets, messaging, market analysis, organic search, and paid acquisition. | |
 | `plugins/engineering-specialists` | Web applications, API and MCP work, Python project documentation, Apple Intelligence eligibility research, and personal GitHub profiles. | |
 | `plugins/codex-ops` | Codex thread recovery, ChatGPT project management, and Xcode Intelligence prompt maintenance. | |
+| `plugins/agy-ops` | Antigravity App conversation import and CLI resumption. | |
 | `plugins/skill-maint` | Upstream source intake, routing, and skill distillation. | |
 | External Swift checkout | Swift, SwiftUI, UIKit/AppKit, Xcode, Simulator, Instruments, Apple frameworks, and SwiftPM skills. | Managed in its source checkout. |
 | Official vendor skills and host tools | Single-skill authoring, frontend design, single-file HTML bundling, and browser QA. | Use the host or vendor capability for the task. See [Skill Authoring](skill-authoring.md) and [Generic Web Skills](generic-web-skills.md). |

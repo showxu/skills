@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills for engineering, product design, app go-to-market, Codex operations, and skill maintenance.",
-    "version": "0.1.8"
+    "version": "0.1.9"
   },
   "plugins": [
     {
@@ -32,6 +32,11 @@
       "name": "codex-ops",
       "source": "./plugins/codex-ops",
       "description": "Codex thread recovery, project organization, and Xcode chat prompts."
+    },
+    {
+      "name": "agy-ops",
+      "source": "./plugins/agy-ops",
+      "description": "Antigravity App conversation import and CLI resumption."
     },
     {
       "name": "skill-maint",

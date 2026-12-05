@@ -65,6 +65,18 @@
       "category": "Developer Tools"
     },
     {
+      "name": "agy-ops",
+      "source": {
+        "source": "local",
+        "path": "./plugins/agy-ops"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "skill-maint",
       "source": {
         "source": "local",

@@ -5,7 +5,7 @@ Web development, go-to-market work, software engineering, and skill authoring.
 Each skill lives in `plugins/<group>/skills/<name>/`. Its `SKILL.md` describes its task,
 requirements, workflow, and supporting resources.
 
-The `showxu-skills` marketplace offers six plugins for Codex and Claude Code.
+The `showxu-skills` marketplace offers seven plugins for Codex and Claude Code.
 Choose a plugin by capability in the [routing taxonomy](docs/collection-taxonomy.md).
 The commands below use `core` as an example.
 
