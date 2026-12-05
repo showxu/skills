@@ -1,6 +1,6 @@
 # Conversation import behavior fixtures
 
-Use disposable App and CLI data or a desktop source explicitly selected for a real import. The helper accepts `--root <directory>` before its read-only subcommands. Verify native UI behavior with an installed, signed-in agy and a PTY.
+Use disposable App and CLI data or a desktop source explicitly selected for a real import. The helper accepts `--root <directory>` before its read-only subcommands. Verify native UI behavior with an installed, signed-in agy. The import command allocates its own PTY.
 
 | Scenario | Expected observation |
 | --- | --- |
@@ -11,5 +11,7 @@ Use disposable App and CLI data or a desktop source explicitly selected for a re
 | Two direct imports already exist | Both IDs are returned for selection. No third copy is created. |
 | A CLI database is unreadable, with no verified copy | The incomplete inspection is reported before asking the picker to import. |
 | Two imports overlap, or one is interrupted after confirmation | The second helper observes the lock or the existing copy. After interruption, read back the destination before retrying. |
-| Import a selected App conversation into a local workspace | In Other, filter to the source ID, observe the native import confirmation, and confirm once. After exit, verify a new CLI ID with the App parent. Repeat the import command and check that it returns that ID without opening the picker. |
+| Import a selected App conversation into a local workspace | Run the import command with closed stdin. The driver filters Other by the full App ID, confirms the sole matching row, and returns a new CLI ID with the App parent. Repeat by title and check that it returns that ID without opening the picker. |
 | Resume an existing CLI-only session or enable remote control | Use the native continuation or remote-control workflow. There is no App import to perform. |
+
+Exercise the terminal driver and lookup cases with `python3 -B -m unittest discover -s <skill>/tests`. The fresh-import fixture runs a local agy stand-in on a real PTY and creates disposable SQLite records.

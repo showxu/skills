@@ -66,7 +66,7 @@ class ConversationTests(unittest.TestCase):
         two = self.record(self.cli, [app])
         self.record(self.cli, [app, one])
         self.record(self.cli, [(self.source, str(uuid4()))])
-        with patch("subprocess.run", side_effect=AssertionError("unexpected picker")):
+        with patch("picker.drive", side_effect=AssertionError("unexpected picker")):
             result = conversations.import_conversation(self.source)
         self.assertCountEqual(result["cli_ids"], [one[0], two[0]])
 
@@ -84,22 +84,21 @@ class ConversationTests(unittest.TestCase):
 
     def test_unreadable_directory_does_not_open_picker(self):
         with patch.object(Path, "iterdir", side_effect=PermissionError("directory unreadable")):
-            with patch("subprocess.run", side_effect=AssertionError("unexpected picker")):
+            with patch("picker.drive", side_effect=AssertionError("unexpected picker")):
                 with self.assertRaises(PermissionError):
                     conversations.import_conversation(self.source)
 
     def test_readback_after_interrupted_picker(self):
-        def interrupted_picker(*args, **kwargs):
-            from subprocess import CompletedProcess
+        def interrupted_picker(*args):
             self.record(self.cli, [(self.source, self.trajectory)])
-            return CompletedProcess(args[0], 130)
+            raise ValueError("agy closed after confirmation")
 
-        with patch("sys.stdin.isatty", return_value=True), patch("sys.stdout.isatty", return_value=True):
-            with patch("subprocess.run", side_effect=interrupted_picker) as picker:
-                first = conversations.import_conversation(self.source)
-                self.assertEqual(len(first["cli_ids"]), 1)
-                self.assertEqual(conversations.import_conversation(self.source), first)
-                self.assertEqual(picker.call_count, 1)
+        with patch("picker.drive", side_effect=interrupted_picker) as picker:
+            first = conversations.import_conversation(self.source, "test title")
+            self.assertEqual(len(first["cli_ids"]), 1)
+            self.assertEqual(conversations.import_conversation(self.source), first)
+            self.assertEqual(picker.call_count, 1)
+
 
 
 if __name__ == "__main__":

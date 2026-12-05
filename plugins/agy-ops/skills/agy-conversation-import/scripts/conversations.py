@@ -7,7 +7,6 @@ import os
 import re
 from pathlib import Path
 import sqlite3
-import subprocess
 import sys
 from uuid import UUID
 
@@ -118,9 +117,10 @@ def copies(root, source_id):
     return {"source_id": source_id, "cli_ids": matches, "unverified_cli_ids": unverified}
 
 
-def import_conversation(source_id):
-    """Hold the import lock while the caller drives agy's native terminal UI."""
+def import_conversation(source_id, title=None):
+    """Serialize native imports and keep the verified CLI identity on a retry."""
     import fcntl
+    from picker import drive
 
     root = Path.home() / ".gemini"
     source_id = str(UUID(source_id))
@@ -137,13 +137,22 @@ def import_conversation(source_id):
             return before
         if before["unverified_cli_ids"]:
             raise ValueError("Could not verify existing CLI records. Inspect the copies result before importing.")
-        if not (sys.stdin.isatty() and sys.stdout.isatty()):
-            raise ValueError("A terminal or PTY is required to drive the agy conversation picker.")
-        print(f"Select the App conversation with ID {source_id} in /resume > Other.", flush=True)
-        status = subprocess.run(["agy"], check=False).returncode
+        if title is None:
+            sources = find(root, source_id)
+            if not sources:
+                raise ValueError("No matching App conversation in the local index.")
+            title = sources[0]["title"]
+        try:
+            drive(source_id, title, lambda: copies(root, source_id))
+        except (OSError, ValueError):
+            # Confirmation can succeed just before the terminal closes.
+            after = copies(root, source_id)
+            if after["cli_ids"]:
+                return after
+            raise
         after = copies(root, source_id)
         if not after["cli_ids"]:
-            raise ValueError(f"No direct CLI copy verified (agy exit {status}). Inspect copies before retrying.")
+            raise ValueError("No direct CLI copy verified. Inspect copies before retrying.")
         return after
     finally:
         os.close(directory)
@@ -156,7 +165,7 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("find", help="Find local App sources by ID, title or text").add_argument("term")
     actions.add_parser("copies", help="Read direct CLI import provenance").add_argument("source_id")
-    actions.add_parser("import", help="Reuse a copy or open agy in this terminal").add_argument("source_id")
+    actions.add_parser("import", help="Import or reuse a conversation by ID, title or text").add_argument("term")
     args = parser.parse_args()
     if args.action == "find":
         if not args.term.strip():
@@ -167,7 +176,19 @@ def main():
     else:
         if args.root != Path.home() / ".gemini":
             parser.error("--root is available for read-only inspection only.")
-        result = import_conversation(args.source_id)
+        term = args.term.strip()
+        if not term:
+            parser.error("Provide a nonempty ID, title or search term.")
+        candidates = find(args.root, term)
+        exact = [r for r in candidates if r["title"].casefold() == term.casefold() and r["matched"] == "title"]
+        choices = exact or candidates
+        if len(choices) != 1:
+            print(json.dumps({"status": "ambiguous" if choices else "not_found",
+                              "candidates": choices}, ensure_ascii=False, indent=2))
+            sys.exit(1)
+        result = import_conversation(choices[0]["id"], choices[0]["title"])
+        if len(result["cli_ids"]) == 1:
+            result["resume_command"] = "agy --conversation " + result["cli_ids"][0]
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
