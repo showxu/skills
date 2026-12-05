@@ -52,15 +52,23 @@ def find(root, term):
         local_ids = {p.stem for p in (app / "conversations").iterdir() if p.suffix in (".db", ".pb")}
         local = [r for r in records if r[0] in local_ids]
         match_in = {}
-        if re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f-]{0,27})?", term, re.IGNORECASE):
+        try:
+            identifier = str(UUID(term))
+        except ValueError:
+            identifier = None
+        if identifier is not None:
+            match_in = {r[0]: "id" for r in local if r[0] == identifier}
+        elif re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f-]{0,27})?", term, re.IGNORECASE):
             match_in = {r[0]: "id" for r in local if r[0].startswith(term.lower())}
         else:
             needle = term.casefold()
+            words = needle.split()
             for row in local:
-                for column in ("title", "preview"):
-                    if needle in row[column].casefold():
-                        match_in[row[0]] = column
-                        break
+                title = row["title"].casefold()
+                if all(word in title for word in words):
+                    match_in[row[0]] = "title"
+                elif needle in row["preview"].casefold():
+                    match_in[row[0]] = "preview"
             for row in db.execute(
                 "SELECT DISTINCT conversation_id FROM conversations_fts "
                 "WHERE instr(lower(user_body), lower(?)) > 0 "

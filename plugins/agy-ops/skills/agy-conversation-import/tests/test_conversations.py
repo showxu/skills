@@ -2,6 +2,8 @@
 
 from contextlib import closing
 import fcntl
+import io
+import json
 import os
 from pathlib import Path
 import sqlite3
@@ -57,8 +59,25 @@ class ConversationTests(unittest.TestCase):
         self.assertEqual(conversations.find(self.root, missing_id[:8]), [])
         self.assertCountEqual([row["id"] for row in conversations.find(self.root, "shared")],
                               [self.source, second])
+        self.assertCountEqual([row["id"] for row in conversations.find(self.root, "title SHARED")],
+                              [self.source, second])
         self.assertEqual(conversations.find(self.root, "续聊")[0]["id"], second)
         self.assertEqual(conversations.find(self.root, self.source[:8])[0]["id"], self.source)
+
+    def test_compact_uuid_uses_identity_even_when_quoted_by_another_source(self):
+        other, _ = self.record(self.app)
+        compact = self.source.replace("-", "")
+        with closing(sqlite3.connect(self.app / "conversation_summaries.db")) as db, db:
+            db.execute("CREATE TABLE conversation_summaries "
+                       "(conversation_id, title, preview, workspace_uris, last_modified_time)")
+            db.executemany("INSERT INTO conversation_summaries VALUES (?, ?, '', '[]', 1)",
+                           [(self.source, "Original"), (other, compact)])
+            db.execute("CREATE TABLE conversations_fts (conversation_id, user_body, agent_body)")
+            db.execute("INSERT INTO conversations_fts VALUES (?, ?, '')", (other, compact))
+        target, _ = self.record(self.cli, [(self.source, self.trajectory)])
+        with patch.object(sys, "argv", ["conversations.py", "import", compact]), patch("sys.stdout", new_callable=io.StringIO) as out:
+            conversations.main()
+        self.assertEqual(json.loads(out.getvalue())["cli_ids"], [target])
 
     def test_reuse_multiple_direct_copies_excludes_descendants(self):
         app = (self.source, self.trajectory)

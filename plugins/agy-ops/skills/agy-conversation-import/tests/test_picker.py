@@ -45,16 +45,24 @@ show(tabs, "  Conversations", "Keyboard: f2 Rename  tab Switch Tab")
 expect(b"\t")
 show(tabs, "  Conversations", "  Type to search conversations...", keys)
 expect(state["source"].encode())
-if state["ambiguous"]:
-    show(tabs, "  Conversations", "  Search: " + state["source"],
-         "> Release notes   project  4 steps", "  Release notes in another project  5 steps", keys)
+header = "  Search: " + state["source"]
+
+def assert_no_key():
     import select
     if select.select([0], [], [], 0.4)[0]:
         (root / "unexpected-key").touch()
     sys.exit(0)
-show(tabs, "  Conversations", "  Search: " + state["source"], "> Release notes   project  4 steps", "", keys)
+
+rows = ["> " + state["row"] + "   project  4 steps"]
+if state["ambiguous"]:
+    rows.append("  Release notes in another project  5 steps")
+show(tabs, "  Conversations", header, *rows, "", keys)
+if state["ambiguous"] or state["reject"] == "select":
+    assert_no_key()
 expect(b"\r")
-show(tabs, "  Conversations", "> Release notes [Import this conversation? (y/n)]", keys)
+show(tabs, "  Conversations", header, "> " + state["confirm_row"] + " [Import this conversation? (y/n)]   project  4 steps", keys)
+if state["reject"] == "confirm":
+    assert_no_key()
 expect(b"y")
 with sqlite3.connect(root / ".gemini" / "antigravity-cli" / "conversations" / (state["target"] + ".db")) as db:
     db.execute("CREATE TABLE trajectory_meta (cascade_id, trajectory_id)")
@@ -91,9 +99,10 @@ class PickerTests(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
 
-    def fixture(self, *, trust=False, ambiguous=False):
+    def fixture(self, *, trust=False, ambiguous=False, row="Release notes", confirm_row=None, reject=None):
         fields = {"source": self.source, "trajectory": self.trajectory, "target": self.target,
-                  "trust": trust, "ambiguous": ambiguous}
+                  "trust": trust, "ambiguous": ambiguous, "row": row, "confirm_row": confirm_row or row,
+                  "reject": reject}
         (self.root / "fixture.json").write_text(json.dumps(fields))
 
     def test_import_and_reuse_without_interactive_stdin(self):
@@ -108,6 +117,23 @@ class PickerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one matching App conversation"):
             conversations.import_conversation(self.source, "Release notes")
         self.assertFalse((self.root / "unexpected-key").exists())
+
+    def test_shared_title_prefix_never_selects_a_different_row(self):
+        self.fixture(row="Release notes archive", reject="select")
+        with self.assertRaisesRegex(ValueError, "one matching App conversation"):
+            conversations.import_conversation(self.source, "Release notes")
+        self.assertFalse((self.root / "unexpected-key").exists())
+
+    def test_changed_confirmation_row_never_receives_yes(self):
+        self.fixture(confirm_row="Release notes archive", reject="confirm")
+        with self.assertRaisesRegex(ValueError, "import confirmation"):
+            conversations.import_conversation(self.source, "Release notes")
+        self.assertFalse((self.root / "unexpected-key").exists())
+
+    def test_keyboard_in_title_can_be_imported(self):
+        self.fixture(row="Keyboard: shortcuts")
+        result = conversations.import_conversation(self.source, "Keyboard: shortcuts")
+        self.assertEqual(result["cli_ids"], [self.target])
 
     def test_workspace_trust_needs_a_person(self):
         self.fixture(trust=True)

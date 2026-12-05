@@ -158,28 +158,38 @@ def drive(source_id, title, readback, *, confirm=True):
                 return
         raise ValueError(f"Timed out waiting for {stage}. Check agy sign-in and the native /resume picker.")
 
-    def other(view):
-        return "tab to cycle" in view and re.search(
-            r"^Keyboard: [^\n]*Navigate +enter Select +tab Switch Tab", view, re.M
-        )
+    footer = re.compile(r"^Keyboard: [^\n]*Navigate +enter Select +tab Switch Tab", re.M)
+    header = re.compile(r"^ *Search: *" + re.escape(source_id) + r" *$", re.M)
+    marker = " [Import this conversation? (y/n)]"
 
-    def source_selected(view):
+    def other(view):
+        return "tab to cycle" in view and footer.search(view)
+
+    def source_selected(view, confirming=False):
         if not other(view):
             return False
-        header = re.search(r"^ *Search: *" + re.escape(source_id) + r" *$", view, re.M)
-        if not header:
+        search = header.search(view)
+        end = footer.search(view, search.end()) if search else None
+        if not end:
             return False
-        results, footer, _ = view[header.end():].partition("Keyboard:")
-        rows = [s for s in results.splitlines() if s.strip()]
-        if not footer or len(rows) != 1 or not rows[0].startswith("> "):
+        rows = [s for s in view[search.end():end.start()].splitlines() if s.strip()]
+        if len(rows) != 1 or not rows[0].startswith("> "):
             return False
-        # The picker shortens wide titles or pads the title column. Only the
-        # sole row under the exact UUID filter may reach the import prompt.
         cell = rows[0][2:]
-        full_title = bool(title) and cell.startswith(title) and cell[len(title):len(title) + 1] in ("", " ")
-        prefix, ellipsis, _ = cell.partition("…")
-        truncated_title = bool(ellipsis and prefix and title.startswith(prefix))
-        return (full_title or truncated_title) and "[Import this conversation?" not in cell
+        if confirming:
+            visible, separator, metadata = cell.rpartition(marker)
+            if not separator or (metadata and not metadata.startswith("  ")):
+                return False
+            return visible == title or (visible.endswith("…") and len(visible) > 1
+                                        and title.startswith(visible[:-1]))
+        if marker in cell or not title:
+            return False
+        # The title and workspace columns are separated by padding. On the
+        # confirmation screen the native prompt immediately follows the title.
+        if cell == title or cell.startswith(title + "  "):
+            return True
+        truncated = re.match(r"(.+?)…(?:  |$)", cell)
+        return bool(truncated and title.startswith(truncated[1]))
 
     try:
         wait_for(lambda v: "? for shortcuts" in v and "tab to cycle" not in v, "the CLI prompt", 45)
@@ -191,8 +201,7 @@ def drive(source_id, title, readback, *, confirm=True):
         os.write(fd, source_id.encode("ascii"))
         wait_for(source_selected, "one matching App conversation")
         os.write(fd, b"\r")
-        wait_for(lambda v: other(v) and bool(re.search(r"^> .*\[Import this conversation\? \(y/n\)\]", v, re.M)),
-                 "the selected row's import confirmation")
+        wait_for(lambda v: source_selected(v, confirming=True), "the selected row's import confirmation")
         if not confirm:
             os.write(fd, b"n")
             return

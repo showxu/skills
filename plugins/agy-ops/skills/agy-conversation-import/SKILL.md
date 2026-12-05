@@ -9,7 +9,7 @@ Run the bundled [Python script](scripts/conversations.py) from the intended CLI 
 
 ## Import or resume
 
-Pass the App title, ID or a distinctive phrase. In these examples, replace `<script>` with the path to the bundled Python script.
+Pass the App ID, words from its title in any order, or a distinctive phrase from its messages. In these examples, replace `<script>` with the path to the bundled Python script.
 
 ```sh
 python3 <script> import 'Release planning'
