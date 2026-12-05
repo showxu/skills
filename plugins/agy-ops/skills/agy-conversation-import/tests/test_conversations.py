@@ -45,13 +45,16 @@ class ConversationTests(unittest.TestCase):
     def test_title_body_and_mirrored_summaries(self):
         second, _ = self.record(self.app)
         mirror, _ = self.record(self.cli)
+        missing_id = str(uuid4())
         with closing(sqlite3.connect(self.app / "conversation_summaries.db")) as db, db:
             db.execute("CREATE TABLE conversation_summaries "
                        "(conversation_id, title, preview, workspace_uris, last_modified_time)")
             db.executemany("INSERT INTO conversation_summaries VALUES (?, 'Shared title', '', '[]', 1)",
                            [(self.source,), (second,), (mirror,)])
             db.execute("CREATE TABLE conversations_fts (conversation_id, user_body, agent_body)")
-            db.execute("INSERT INTO conversations_fts VALUES (?, '桌面续聊', '')", (second,))
+            db.execute("INSERT INTO conversations_fts VALUES (?, '桌面续聊', ?)", (second, missing_id))
+        self.assertEqual(conversations.find(self.root, missing_id), [])
+        self.assertEqual(conversations.find(self.root, missing_id[:8]), [])
         self.assertCountEqual([row["id"] for row in conversations.find(self.root, "shared")],
                               [self.source, second])
         self.assertEqual(conversations.find(self.root, "续聊")[0]["id"], second)
@@ -78,6 +81,12 @@ class ConversationTests(unittest.TestCase):
                 conversations.import_conversation(self.source)
         finally:
             os.close(fd)
+
+    def test_unreadable_directory_does_not_open_picker(self):
+        with patch.object(Path, "iterdir", side_effect=PermissionError("directory unreadable")):
+            with patch("subprocess.run", side_effect=AssertionError("unexpected picker")):
+                with self.assertRaises(PermissionError):
+                    conversations.import_conversation(self.source)
 
     def test_readback_after_interrupted_picker(self):
         def interrupted_picker(*args, **kwargs):

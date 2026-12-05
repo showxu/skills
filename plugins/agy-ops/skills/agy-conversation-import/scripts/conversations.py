@@ -4,6 +4,7 @@ import argparse
 from contextlib import closing, contextmanager
 import json
 import os
+import re
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -51,10 +52,9 @@ def find(root, term):
         # The App summary index can contain entries owned by other hosts.
         local_ids = {p.stem for p in (app / "conversations").iterdir() if p.suffix in (".db", ".pb")}
         local = [r for r in records if r[0] in local_ids]
-        ids = {r[0] for r in local if len(term) >= 8 and r[0].startswith(term.lower())}
         match_in = {}
-        if ids:
-            match_in.update(dict.fromkeys(ids, "id"))
+        if re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f-]{0,27})?", term, re.IGNORECASE):
+            match_in = {r[0]: "id" for r in local if r[0].startswith(term.lower())}
         else:
             needle = term.casefold()
             for row in local:
@@ -92,12 +92,13 @@ def copies(root, source_id):
     trajectory_field = b"\x0a\x24" + str(UUID(source[0])).encode("ascii")
     conversation_field = b"\x32\x24" + source_id.encode("ascii")
     matches = []
-    if not cli.is_dir():
-        if cli.exists():
-            raise ValueError(f"Expected a CLI conversation directory: {cli}")
+    try:
+        entries = list(cli.iterdir())
+    except FileNotFoundError:
         return {"source_id": source_id, "cli_ids": [], "unverified_cli_ids": []}
-    unverified = [p.stem for p in cli.glob("*.pb") if not p.with_suffix(".db").exists()]
-    for path in sorted(cli.glob("*.db")):
+    native = {p.stem: p for p in entries if p.suffix == ".db"}
+    unverified = sorted(p.stem for p in entries if p.suffix == ".pb" and p.stem not in native)
+    for path in sorted(native.values()):
         try:
             with database(path) as db:
                 parent = db.execute(
