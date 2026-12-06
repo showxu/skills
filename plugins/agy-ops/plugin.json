@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agy-ops",
+  "version": "0.1.9",
+  "description": "Antigravity App conversation import and CLI resumption.",
+  "author": {
+    "name": "showxu"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Antigravity Operations",
+        "shortDescription": "Import Antigravity App conversations into the CLI",
+        "developerName": "showxu",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

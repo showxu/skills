@@ -11,7 +11,7 @@ restate those rules.
 
 ## Components and Version Sources
 
-The repository ships six plugins through the `showxu-skills` marketplace for
+The repository ships seven plugins through the `showxu-skills` marketplace for
 Claude Code and Codex.
 
 | Shipped component | Version meaning | Version source | Mirrors and derived fields | Update and read-only check |

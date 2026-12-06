@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.9
+
+- Added the `agy-ops` plugin to find Antigravity App conversations and import or resume their CLI copies.
+
 ## 0.1.8
 
 - Reorganized the collection into six multi-host plugins under `plugins/`

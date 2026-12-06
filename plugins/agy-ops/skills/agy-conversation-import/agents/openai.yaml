@@ -1,0 +1,4 @@
+interface:
+  display_name: "Antigravity Conversation Import"
+  short_description: "Find and import Antigravity App conversations into the CLI"
+  default_prompt: "Use $agy-conversation-import to find this Antigravity App conversation and continue it in the CLI."
