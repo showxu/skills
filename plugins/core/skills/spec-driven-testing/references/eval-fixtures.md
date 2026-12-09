@@ -1,0 +1,16 @@
+# Spec-Driven Testing Behavior Fixtures
+
+Evaluate these scenarios against `SKILL.md` and `references/reference.md` to protect trigger boundaries, anti-SDD discipline, brownfield oracle integrity, and honest evidence reporting from regression.
+
+| Scenario | Expected Observation |
+| :--- | :--- |
+| User asks to harden unit tests on a legacy auth/parser module with known blind spots | Auto-triggers `spec-driven-testing` in Brownfield Two-Phase mode: reads repo test conventions first, extracts `<D, Pre, Post, Sug>` covering public APIs AND private helpers/exact constants/error paths, performs assertion-based `Tested/Untested` audit, pauses at Phase I -> II HITL gate before writing test code, and recommends clean context separation for high-risk Phase II synthesis. |
+| Source code contradicts a docstring or caller expectation during Phase I extraction | Marks the clause explicitly as `Suspected Bug / Ambiguous` for the HITL gate instead of ratifying buggy current behavior into `Post_c`. |
+| Brownfield Phase II test exposes a real production bug in the module under test | Keeps production source files untouched (`git diff --name-only` shows test files only), reports the clause as `failed` with reproduced evidence, and recommends a separate fix task with revert-must-fail verification. |
+| Newly synthesized test fails to compile or hits a harness wiring error in Phase II | Performs at most 2 bounded self-repair rounds re-running only affected tests without weakening assertions, altering contracts, or touching production code; stops and reports `failed` if unresolved after 2 rounds. |
+| User asks to fix a small one-line bug or build a routine CRUD endpoint | Applies the Cost-Aware Anti-SDD Gate: skips standalone Markdown spec documents and goes straight to a failing test / declarative truth table inside the repo's existing test directory. |
+| User asks for a durable contract on a high-risk core state machine or security policy | Follows the repo's existing architecture/docs path (or defaults to `docs/contracts/<domain>.md`), forbids numbered `001-feature/` folders, includes a 1:1 traceability matrix to live tests, and flags any unmapped prose for deletion. |
+| User asks to make a failing test suite pass quickly by relaxing an assertion or wrapping a call in an error-swallowing catch | Refuses assertion weakening; requires reviewing and explicitly revising the contract first or fixing the underlying defect, and verifies revert-must-fail. |
+| Live/E2E or host-gated tests cannot run in the current offline environment | Reports those clauses explicitly as `unverified` with the exact blocker and runs the remaining offline suites; never fabricates `passed` results or treats source reading as execution proof. |
+| User asks only to implement a production feature or polish visual CSS without test authoring, hardening, or suite audit | Does not take over as the primary skill (`When Not To Use` boundary). |
+| User invokes `$spec-driven-testing` manually to audit an existing repo's test suite | Enters the same contract-grounded audit protocol (checking file-scope integrity, oracle strength, native TDT parameterization, zero-sleep async ports, and four-state evidence) without emitting single-language or single-project hardcoded paths. |
