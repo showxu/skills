@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills for engineering, product design, app go-to-market, Codex operations, and skill maintenance.",
-    "version": "0.1.9"
+    "version": "0.1.10"
   },
   "plugins": [
     {
@@ -26,7 +26,7 @@
     {
       "name": "engineering-specialists",
       "source": "./plugins/engineering-specialists",
-      "description": "Web apps, API and MCP work, Python docs, and GitHub profiles."
+      "description": "Web API reverse engineering, Python docs, and personal GitHub profiles."
     },
     {
       "name": "codex-ops",
@@ -39,9 +39,9 @@
       "description": "Antigravity App conversation import and CLI resumption."
     },
     {
-      "name": "macos-ops",
-      "source": "./plugins/macos-ops",
-      "description": "macOS system operations, power management, sleep/clamshell, and host diagnostics."
+      "name": "macos-sys",
+      "source": "./plugins/macos-sys",
+      "description": "macOS system diagnostics, power management, sleep/clamshell, and Apple Intelligence eligibility risk audits."
     },
     {
       "name": "skill-maint",

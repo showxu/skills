@@ -28,7 +28,7 @@
 | Complete product prototype package, source readiness review, downstream artifact dispatch, or prototype coverage verification | Stay in `product-documentation`; package `prototype_artifact_brief` only as a source-reference manifest and coverage index |
 | Product direction, positioning, value proposition, or current target boundary | Route full direction content to `product-discovery`; keep only package links and status here |
 | Feature-level success metrics | Route to `product-requirements`; keep only package links and status here |
-| Technical design, real Web app implementation, architecture, code/build tasks, test code, or concrete renderer execution | Route to software-engineering owners such as `webapp-builder` by scope |
+| Technical design, real Web app implementation, architecture, code/build tasks, test code, or concrete renderer execution | Route to software-engineering owners or official vendor Web app skills by scope |
 | UX interaction review, HIG interpretation, visual design systems, or UX writing | Route to `interaction-design`, platform guidance, design-system, or `ux-writing` owners by scope |
 | Market launch copy, ASO, paid acquisition, store execution, or GTM performance | Route to product-experience store, launch, and growth owners |
 

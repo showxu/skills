@@ -110,7 +110,7 @@ Route non-feature-package work outside this stage flow:
   `prototype_artifact_brief` and its referenced source artifacts.
 - Technical design, real Web app implementation, code/build tasks, QA
   automation, test code, CI, and app architecture -> software-engineering
-  owners such as `webapp-builder` by scope.
+  owners or official vendor Web app skills by scope.
 - Market launch, ASO, SEO, paid acquisition, and channel performance ->
   product-experience store, launch, and growth owners.
 

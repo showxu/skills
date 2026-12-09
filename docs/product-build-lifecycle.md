@@ -56,7 +56,7 @@ they are not mandatory product prototype stages.
 | Need | Owner | Notes |
 | --- | --- | --- |
 | Browser verification, screenshots, coverage, console evidence | Anthropic's official `webapp-testing`, host Browser, or Playwright | Optional verification when the prototype needs rendered evidence. |
-| Real Web app implementation | `webapp-builder` | Separate downstream implementation workflow, not part of the product prototype endpoint. |
+| Real Web app implementation | Official vendor Web app skills or host engineering tools | Separate downstream implementation workflow, not part of the product prototype endpoint. |
 | Figma prototype or design artifact | Figma plugin skills / future design owner | Figma output is a projection, not product truth. |
 | Native app implementation | Swift/iOS/macOS engineering skills | Source-level implementation and platform API work remain engineering-owned. |
 | Store launch and growth | Go-to-market skills | Separate market lifecycle, not part of the product prototype chain. |
@@ -77,7 +77,7 @@ Closed or mostly closed:
 
 - Product source artifacts: discovery, requirements, interaction model.
 - Web UI and HTML artifact projection: official vendor skills or host tooling.
-- Real Web app implementation: `webapp-builder`.
+- Real Web app implementation: official vendor Web app skills or host engineering tools.
 - Web/browser verification: official vendor skills or host browser tools.
 
 Open or intentionally delegated:

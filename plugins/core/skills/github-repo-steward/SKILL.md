@@ -131,7 +131,7 @@ upload evidence. It does not own the following artifacts or decisions:
 | Package facts: badge values, dependency and build-from-source snippets, verified Quick look code, package section content and ecosystem topics | The ecosystem's README skill (for SwiftPM, `swiftpm-readme` when installed) |
 | Homebrew formulae and casks, and the install commands a README shows | `homebrew` |
 | CLI commands, options and output a README shows | `cli-creator` |
-| MCP server commands, client configuration and tool lists a README shows | `mcp-server-patterns` |
+| MCP server commands, client configuration and tool lists a README shows | The MCP server's source, tool schema, or official vendor MCP skill |
 | macOS privacy permissions a README states | `macos-tcc-permissions-patterns` when installed |
 | App store listings: app IDs, store links and beta availability | `app-store-connect` |
 | Store metadata: subtitle, promotional text, support and privacy policy URLs | `app-store-metadata` |

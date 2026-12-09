@@ -29,7 +29,7 @@ information once.
 | --- | --- | --- |
 | Library or package | Dependency line, the products a target uses, a working example of the core result, supported language and platform versions, license | The ecosystem's README skill |
 | CLI | Install channels that exist, core commands with real output, requirements | `homebrew`, the release skill, `cli-creator`; the ecosystem's README skill for building from source |
-| MCP server | The CLI information that applies, plus the server command and arguments, client configuration and the tools it exposes | `mcp-server-patterns` |
+| MCP server | The CLI information that applies, plus the server command and arguments, client configuration and the tools it exposes | The MCP server's source, tool schema, or official vendor MCP skill |
 | Plugin for a host | The host it extends, how the host installs it, the capabilities it adds and its external dependencies | The host's plugin contract and the plugin's source |
 | App | Download channels that exist, requirements of the released build, what the visitor can do, first-run steps to a first success, permissions and why, data handling, support and feedback channels, release notes | The release or app packaging skill, `homebrew`, the `app-store-*` skills, `macos-tcc-permissions-patterns` |
 
