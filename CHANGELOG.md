@@ -2,8 +2,11 @@
 
 ## Unreleased
 
+## 0.1.10
+
 - Added `spec-driven-testing` under `core` for contract-grounded test design, two-phase brownfield test hardening, anti-weakening guards, deterministic async discipline, and four-state verification evidence.
-- Added the `macos-ops` plugin with `macos-power-management` for read-only macOS sleep, Clamshell Sleep, DarkWake, Screen Sharing, and MDM screen-lock diagnostics plus host-app IOKit prevent-sleep design rules.
+- Added the `macos-sys` plugin with `macos-power-management` (read-only macOS sleep, Clamshell Sleep, DarkWake, Screen Sharing, and MDM screen-lock diagnostics plus host-app IOKit prevent-sleep design rules) and moved `apple-intelligence-eligibility-research` from `engineering-specialists` into `macos-sys`.
+- Retired `webapp-builder`, `mcp-server-patterns`, and `deeplink-formats` in favor of official vendor suites (`build-web-apps`, `frontend-design`, `webapp-testing`, `mcp-builder`) and native model capabilities. To upgrade, install `macos-sys@showxu-skills` if you use macOS system diagnostics or eligibility research, refresh `core@showxu-skills` and `engineering-specialists@showxu-skills`, and use vendor official plugins for Web app implementation or MCP server authoring.
 
 ## 0.1.9
 

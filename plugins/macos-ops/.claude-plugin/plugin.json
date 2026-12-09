@@ -1,8 +1,0 @@
-{
-  "name": "macos-ops",
-  "version": "0.1.9",
-  "description": "macOS system operations, power management, sleep/clamshell, and host diagnostics.",
-  "author": {
-    "name": "showxu"
-  }
-}

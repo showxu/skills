@@ -2,21 +2,10 @@
 
 | Work | Owner |
 | --- | --- |
-| Web interface design, visual system extraction, and UI polish | Anthropic's official `frontend-design` or an equivalent host capability |
+| Web interface design, visual system extraction, and UI polish | Anthropic's official `frontend-design`, Gemini `gemini-frontend-design`, or an equivalent host capability |
 | Shareable single-file HTML artifacts | Anthropic's official `web-artifacts-builder` or equivalent host tooling |
-| Real Web app implementation in a repository, including routes, state, data flow, API integration, and component architecture | Local `webapp-builder` |
+| Real Web app implementation in a repository, including routes, state, data flow, API integration, and component architecture | Official vendor Web app skills (such as OpenAI's `build-web-apps`) or host engineering tooling |
 | Rendered browser QA, screenshots, console evidence, and functional verification | Anthropic's official `webapp-testing`, host Browser, or Playwright |
-
-## Maintenance
-
-Follow [Skill Authoring](skill-authoring.md) when updating `webapp-builder`.
-Its source receipt records the source-distillation route for upstream changes.
-Run these checks from the repository root:
-
-```bash
-python3 -B scripts/validate_skill_package.py plugins/engineering-specialists/skills/webapp-builder
-python3 -B scripts/check_repository.py
-```
 
 ## Handoff Boundaries
 

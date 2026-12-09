@@ -77,10 +77,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "macos-ops",
+      "name": "macos-sys",
       "source": {
         "source": "local",
-        "path": "./plugins/macos-ops"
+        "path": "./plugins/macos-sys"
       },
       "policy": {
         "installation": "AVAILABLE",

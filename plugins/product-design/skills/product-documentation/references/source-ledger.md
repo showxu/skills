@@ -29,9 +29,8 @@
 - Product interaction design is the behavior and interaction source stage.
 - Rendered artifacts are downstream projections, not product sources of truth.
 - Available vendor skills and host tools handle downstream visual UI projection,
-  shareable HTML generation, Figma prototypes, and rendered verification. See
-  `decision-routing.md` for those handoffs. `webapp-builder` handles real Web
-  app implementation.
+  shareable HTML generation, real Web app implementation, Figma prototypes, and
+  rendered verification. See `decision-routing.md` for those handoffs.
 - Code/build planning, technical design, UX craft, visual design, QA
   automation, concrete renderer execution, and GTM execution remain outside
   this skill.

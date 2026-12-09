@@ -742,9 +742,9 @@ Expected output:
 
 - Take the Homebrew line from homebrew, release download and checksum steps
   from the release skill, the commands shown from cli-creator checked against
-  the released --help, MCP client configuration from mcp-server-patterns, and
-  build-from-source and Swift badge values from swiftpm-readme; hand
-  the information set and DESIGN to github-readme-design for layout and the
+  the released --help, MCP client configuration from the MCP server's source
+  or official vendor MCP skill, and build-from-source and Swift badge values
+  from swiftpm-readme; hand the information set and DESIGN to github-readme-design for layout and the
   light/dark terminal demo; show only channels that exist.
 
 Forbidden behavior:
