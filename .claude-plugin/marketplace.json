@@ -39,6 +39,11 @@
       "description": "Antigravity App conversation import and CLI resumption."
     },
     {
+      "name": "macos-ops",
+      "source": "./plugins/macos-ops",
+      "description": "macOS system operations, power management, sleep/clamshell, and host diagnostics."
+    },
+    {
       "name": "skill-maint",
       "source": "./plugins/skill-maint",
       "description": "Upstream source intake and skill distillation."

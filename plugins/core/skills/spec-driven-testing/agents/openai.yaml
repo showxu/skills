@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec-Driven Testing"
+  short_description: "Contract-grounded SDT and TDD engineering workflow"
+  default_prompt: "Use $spec-driven-testing to extract behavioral contracts, synthesize oracle-driven tests, and audit test suites against anti-weakening and flakiness rules."

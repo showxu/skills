@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "macos-ops",
+  "version": "0.1.9",
+  "description": "macOS system operations, power management, sleep/clamshell, and host diagnostics.",
+  "author": {
+    "name": "showxu"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "macOS Operations",
+        "shortDescription": "Diagnose macOS power management, sleep, clamshell, and host lock behavior",
+        "developerName": "showxu",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

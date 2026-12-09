@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added `spec-driven-testing` under `core` for contract-grounded test design, two-phase brownfield test hardening, anti-weakening guards, deterministic async discipline, and four-state verification evidence.
+- Added the `macos-ops` plugin with `macos-power-management` for read-only macOS sleep, Clamshell Sleep, DarkWake, Screen Sharing, and MDM screen-lock diagnostics plus host-app IOKit prevent-sleep design rules.
+
 ## 0.1.9
 
 - Added the `agy-ops` plugin to find Antigravity App conversations and import or resume their CLI copies.

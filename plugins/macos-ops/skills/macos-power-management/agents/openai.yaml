@@ -1,0 +1,4 @@
+interface:
+  display_name: "macOS Power Management"
+  short_description: "Diagnose macOS sleep, clamshell, DarkWake and MDM lock issues"
+  default_prompt: "Use $macos-power-management to run read-only macOS power, clamshell, display, and MDM screen-lock diagnostics or review host-app IOKit prevent-sleep design."
