@@ -239,13 +239,15 @@ Use these questions when reviewing a skill:
 ## Plugin Distribution
 
 Each plugin under `plugins/<group>/` has a portable Agent Plugins 1.0.0
-`plugin.json` with the Codex interface under `extensions.com.openai`. Its
-`.claude-plugin/plugin.json` mirrors the portable name, version, description,
-and author. Both hosts discover skill packages from the plugin's `skills/`
-directory.
+`plugin.json` with the Codex interface under `extensions.com.openai`. The
+`.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` manifests mirror
+the portable name, version, description, and author. The Cursor manifest also
+has a top-level `displayName` and mirrors the portable license when present.
+All three hosts discover skill packages from the plugin's `skills/` directory.
 
-The root `.agents/plugins/marketplace.json` (Codex) and
-`.claude-plugin/marketplace.json` (Claude Code) register the same plugins
+The root `.agents/plugins/marketplace.json` (Codex),
+`.claude-plugin/marketplace.json` (Claude Code), and
+`.cursor-plugin/marketplace.json` (Cursor) register the same plugins
 with sources relative to the repository root. See
 [Versioning](../VERSIONING.md#version-source) for the source and mirrors.
 
@@ -261,7 +263,7 @@ Claude marketplace and `claude plugin validate plugins/<group>` for an
 individual plugin.
 
 For an isolated install check, follow the host commands in the [root
-README](../README.md) with an export of the candidate that contains both
+README](../README.md) with an export of the candidate that contains the
 catalogs and the published plugin files. Use temporary `CLAUDE_CONFIG_DIR`
 and `CODEX_HOME` directories under `.build/` and compare the real host
 configuration before and after. Verify the installed version and skill

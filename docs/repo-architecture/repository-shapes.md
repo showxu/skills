@@ -49,19 +49,21 @@ infrastructure.
 ├── README.md
 ├── .agents/plugins/marketplace.json
 ├── .claude-plugin/marketplace.json
+├── .cursor-plugin/marketplace.json
 ├── docs/
 ├── scripts/
 └── plugins/
     └── <group>/
         ├── plugin.json
         ├── .claude-plugin/plugin.json
+        ├── .cursor-plugin/plugin.json
         └── skills/
             └── <skill-name>/
                 └── SKILL.md
 ```
 
 The root owns the marketplace catalogs, upstream source manifests, and
-shared checks. Each plugin owns its two manifests and bundled skills.
+shared checks. Each plugin owns its manifests and bundled skills.
 
 ## Linked Checkout
 

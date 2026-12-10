@@ -1,11 +1,12 @@
 # Skills
 
-Reusable skills for Codex and Claude Code, covering product planning, design,
-Web development, go-to-market work, software engineering, and skill authoring.
+Reusable skills for Codex, Claude Code, and Cursor, covering product planning,
+design, Web development, go-to-market work, software engineering, and skill authoring.
 Each skill lives in `plugins/<group>/skills/<name>/`. Its `SKILL.md` describes its task,
 requirements, workflow, and supporting resources.
 
-The `showxu-skills` marketplace offers eight plugins for Codex and Claude Code.
+The `showxu-skills` marketplace catalogs register the same eight plugins for
+all three hosts.
 Choose a plugin by capability in the [routing taxonomy](docs/collection-taxonomy.md).
 The commands below use `core` as an example.
 

@@ -8,7 +8,7 @@ validation outputs are excluded from the published tree.
 ## Validation
 
 Run `python3 -B scripts/check_repository.py` from the clean candidate checkout.
-It checks publication content, both marketplace formats, shared versions, and
+It checks publication content, all three marketplaces, shared versions, and
 skill package structure. It does not establish behavioral readiness: use each
 changed skill's fixtures and declared validation route.
 
@@ -44,9 +44,8 @@ enabled. Required policy and validation checks still gate every merge.
 See [VERSIONING.md](VERSIONING.md) for versions and tags. Each host publishes
 the `showxu-skills` marketplace containing eight plugins under `plugins/<group>/`
 (`core`, `product-design`, `app-gtm`, `engineering-specialists`, `codex-util`,
-`agy-util`, `macos-sys`, and `skill-maint`). Both `.claude-plugin/marketplace.json` and
-`.agents/plugins/marketplace.json` register the same plugins with relative
-`./plugins/<group>` sources.
+`agy-util`, `macos-sys`, and `skill-maint`). The Codex, Claude Code, and Cursor
+catalogs register the same plugins with relative `./plugins/<group>` sources.
 
 After publication, verify the README's marketplace and plugin installation
 commands against the public revision in isolated host configuration directories.

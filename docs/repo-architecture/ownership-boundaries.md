@@ -2,7 +2,7 @@
 
 ## Root Owns
 
-- Both marketplace catalogs and the upstream source manifest.
+- The marketplace catalogs and the upstream source manifest.
 - The shared release version in `VERSION`.
 - Root documentation that explains the monorepo model.
 - Repository-level operations docs and shared manifest helpers.
@@ -10,8 +10,8 @@
 
 ## Plugin Owns
 
-- Portable `plugin.json` and the Claude identity mirror at
-  `.claude-plugin/plugin.json`.
+- Portable `plugin.json` and the Claude Code and Cursor manifests at
+  `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`.
 - The direct `skills/` directory for its capability group.
 
 A separately owned collection has its own documentation, discovery metadata,

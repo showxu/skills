@@ -20,9 +20,9 @@ local skill to the `skills/` directory of its owning plugin.
 
 ## Plugin Distribution
 
-The `showxu-skills` catalogs for Codex and Claude Code register the same local
-plugins. Their manifests define installable plugin identities. Each skill owns
-its workflow and resources.
+The `showxu-skills` catalogs for Codex, Claude Code, and Cursor register the
+same local plugins. Their manifests define installable plugin identities.
+Each skill owns its workflow and resources.
 
 ## Routing Rules
 
@@ -47,7 +47,7 @@ When adding or absorbing a local skill:
    validate, debug, operate, audit, or evolve.
 3. Add the skill directly under `plugins/<group>/skills/<skill-name>/`. Use a
    name unique across all local plugins.
-4. Include `SKILL.md` so both hosts can discover the skill.
+4. Include `SKILL.md` so the hosts can discover the skill.
 5. Update root docs only when the lifecycle or capability map changes.
 6. Follow [Skill Authoring](skill-authoring.md) for package validation and
    behavioral evaluation, then run `git diff --check`.

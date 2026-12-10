@@ -58,8 +58,9 @@ The version source is the [`VERSION`](VERSION) file.
 Files that mirror it:
 
 - `plugins/*/plugin.json` uses `version`.
-- `plugins/*/.claude-plugin/plugin.json` uses `version`.
-- [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json): `metadata.version`
+- `plugins/*/.claude-plugin/plugin.json` and `plugins/*/.cursor-plugin/plugin.json` use `version`.
+- The [Claude Code](.claude-plugin/marketplace.json) and
+  [Cursor](.cursor-plugin/marketplace.json) marketplaces use `metadata.version`.
 
 Update the source and its mirrors together in the release change.
 

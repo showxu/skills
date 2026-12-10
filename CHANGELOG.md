@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added native Cursor marketplace and plugin manifests for all eight plugins, using their existing skill directories.
+
 ## 0.1.11
 
 - Renamed the `codex-ops` and `agy-ops` plugins to `codex-util` and `agy-util` to reflect local client utility scope alongside `macos-sys`. To upgrade, refresh the `showxu-skills` marketplace, uninstall `codex-ops@showxu-skills` and `agy-ops@showxu-skills` if installed, install `codex-util@showxu-skills` and `agy-util@showxu-skills` as needed, and update direct paths from `plugins/codex-ops/` and `plugins/agy-ops/` to `plugins/codex-util/` and `plugins/agy-util/`.

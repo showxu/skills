@@ -1,0 +1,9 @@
+{
+  "name": "codex-util",
+  "displayName": "Codex Utilities",
+  "version": "0.1.11",
+  "description": "Codex thread recovery, project organization, and Xcode chat prompts.",
+  "author": {
+    "name": "showxu"
+  }
+}
