@@ -9,8 +9,9 @@ the host's official authoring tools.
 - each skill directory has `SKILL.md`
 - `SKILL.md` frontmatter has `name` and `description`
 - frontmatter `name` matches directory name
-- both marketplaces resolve to the exact plugin directory set
-- each plugin's Claude manifest mirrors the portable plugin identity
+- all marketplaces resolve to the exact plugin directory set
+- each plugin's Claude Code and Cursor manifests mirror the portable plugin identity
+- each Cursor plugin manifest has a nonempty top-level `displayName`
 - skill names are unique across plugins
 - the version source and its mirrors agree, as
   [VERSIONING](../../VERSIONING.md#version-source) lists them
@@ -26,7 +27,7 @@ git diff --check
 ```
 
 The repository check validates the committed publication surface and checks
-skill packages, plugin manifests, both catalogs, and shared versions in the
+skill packages, plugin manifests, all catalogs, and shared versions in the
 working tree. It also reports skill description lengths by plugin. Run it
 from a clean candidate checkout. `--commit <revision>` checks only the
 publication surface of a specific commit, including files that Git would

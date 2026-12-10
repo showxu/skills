@@ -1,0 +1,9 @@
+{
+  "name": "core",
+  "displayName": "Core",
+  "version": "0.1.11",
+  "description": "CLI design, repository governance, and engineering workflows.",
+  "author": {
+    "name": "showxu"
+  }
+}

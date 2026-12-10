@@ -7,7 +7,7 @@ former active collection-architecture skill with a docs surface.
 
 - Local plugins live under `plugins/<group>/`, with skills directly under
   each plugin's `skills/` directory.
-- The root Codex and Claude Code marketplace catalogs publish the plugins.
+- The root Codex, Claude Code, and Cursor marketplace catalogs register the plugins.
 - The Swift skill family is maintained in an external linked source checkout.
 
 Use the [routing taxonomy](../collection-taxonomy.md) to place a new skill.

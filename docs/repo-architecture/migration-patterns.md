@@ -17,7 +17,7 @@
    maintainer guidance.
 2. Confirm the target plugin owns the output.
 3. Move the whole skill directory under the target plugin's `skills/`.
-4. Update both marketplace catalogs if the set of plugin directories changes.
+4. Update the marketplace catalogs if the set of plugin directories changes.
 5. Update README capability matrices and install examples.
 6. Update manual entry metadata if display or prompts mention the old owner.
 7. Search for stale paths and old plugin names.

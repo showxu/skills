@@ -5,13 +5,15 @@ them. Local skills ship under `plugins/<group>/skills/<name>/`.
 
 ## Ownership Layers
 
-- The monorepo root owns shared infrastructure, both marketplace catalogs,
-  upstream manifests, and repository-wide documentation.
+- The monorepo root owns shared infrastructure, upstream manifests,
+  repository-wide documentation, and the marketplace catalogs:
+  `.agents/plugins/marketplace.json` (Codex), `.claude-plugin/marketplace.json`
+  (Claude Code), and `.cursor-plugin/marketplace.json` (Cursor).
 - Repository-local Codex configuration in `.codex/config.toml` is ignored
   machine state for automations or commands launched from this repository.
-- Each plugin owns its portable `plugin.json`, the Claude identity mirror
-  under `.claude-plugin/`, and its bundled `skills/`. The root marketplace
-  catalogs register the same plugin directories for both hosts.
+- Each plugin owns its portable `plugin.json`, the host manifests at
+  `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`, and its bundled
+  `skills/`. All three catalogs register the same plugin directories.
 - For separately owned linked checkouts, source manifests should point at the
   real checkout root. Do not create wrapper marketplace metadata in this
   monorepo for an external repository that already owns its own metadata.

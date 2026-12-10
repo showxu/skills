@@ -3,8 +3,8 @@
 Root scripts provide shared repository checks and helpers. See
 [Skill Authoring](../docs/skill-authoring.md) for authoring and evaluation.
 
-- `check_repository.py` checks the published tree, both manifests per plugin,
-  shared versions, both marketplaces, and unique skill names. It validates
+- `check_repository.py` checks the published tree, plugin manifests,
+  shared versions, all three marketplaces, and unique skill names. It validates
   every skill package and reports description lengths per plugin.
 - `validate_skill_package.py` checks one skill package. Run
   `python3 -B scripts/validate_skill_package.py plugins/<group>/skills/<name>` from the root.

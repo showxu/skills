@@ -113,14 +113,16 @@ class CollectionTests(unittest.TestCase):
         (self.root / "VERSION").write_text((ROOT / "VERSION").read_text())
         self.codex_path = ".agents/plugins/marketplace.json"
         self.claude_path = ".claude-plugin/marketplace.json"
-        for relative in (self.codex_path, self.claude_path):
+        self.cursor_path = ".cursor-plugin/marketplace.json"
+        self.marketplace_paths = (self.codex_path, self.claude_path, self.cursor_path)
+        for relative in self.marketplace_paths:
             marketplace = json.loads((ROOT / relative).read_text())
             marketplace["plugins"] = [
                 entry for entry in marketplace["plugins"] if entry["name"] in {"core", "codex-util"}
             ]
             self.write_json(relative, marketplace)
         for plugin in ("core", "codex-util"):
-            for manifest in ("plugin.json", ".claude-plugin/plugin.json"):
+            for manifest in ("plugin.json", ".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"):
                 relative = f"plugins/{plugin}/{manifest}"
                 self.write_json(relative, json.loads((ROOT / relative).read_text()))
         self.write_skill("core", "example", "A" * repository.MAX_SKILL_DESCRIPTION_CHARS)
@@ -144,7 +146,7 @@ class CollectionTests(unittest.TestCase):
 
     def test_multiple_plugins_and_enforced_budget(self):
         self.assertEqual(self.check(), "")
-        self.assertIn("Checked 2 skill packages in 2 plugins and both marketplaces", self.output.getvalue())
+        self.assertIn("Checked 2 skill packages in 2 plugins and 3 marketplaces", self.output.getvalue())
         self.assertIn("0/1 over target", self.output.getvalue())
 
     def test_description_budget_counts_each_skill_and_plugin(self):
@@ -190,8 +192,38 @@ class CollectionTests(unittest.TestCase):
         self.write_json(relative, dict(manifest, skills="./skills/"))
         self.assertIn(f"{relative}: Claude plugin must mirror", self.check())
 
-    def test_both_marketplaces_require_the_exact_plugin_set(self):
-        for relative in (self.codex_path, self.claude_path):
+    def test_cursor_display_name_must_be_nonempty_and_at_the_top_level(self):
+        relative = "plugins/core/.cursor-plugin/plugin.json"
+        manifest = json.loads((self.root / relative).read_text())
+        display_name = manifest.pop("displayName")
+        for field in ({"interface": {"displayName": display_name}}, {"displayName": "  "}):
+            with self.subTest(field=field):
+                self.write_json(relative, {**manifest, **field})
+                self.assertIn(f"{relative}: Cursor plugin displayName must be a nonempty string", self.check())
+
+    def test_cursor_manifest_version_must_match(self):
+        relative = "plugins/core/.cursor-plugin/plugin.json"
+        manifest = json.loads((self.root / relative).read_text())
+        self.write_json(relative, dict(manifest, version="0.0.0"))
+        self.assertIn(f"{relative}: Cursor plugin version must match VERSION and plugin.json", self.check())
+
+    def test_cursor_manifest_mirrors_portable_license_when_present(self):
+        portable_path = "plugins/core/plugin.json"
+        portable = json.loads((self.root / portable_path).read_text())
+        self.write_json(portable_path, dict(portable, license="MIT"))
+        relative = "plugins/core/.cursor-plugin/plugin.json"
+        self.assertIn(f"{relative}: Cursor plugin license must match plugin.json", self.check())
+        cursor = json.loads((self.root / relative).read_text())
+        self.write_json(relative, dict(cursor, license="MIT"))
+        self.assertEqual(self.check(), "")
+
+    def test_cursor_manifest_must_exist_at_marketplace_source(self):
+        relative = "plugins/core/.cursor-plugin/plugin.json"
+        (self.root / relative).unlink()
+        self.assertIn(f"{relative}: cannot read manifest", self.check())
+
+    def test_marketplaces_require_the_exact_plugin_set(self):
+        for relative in self.marketplace_paths:
             with self.subTest(marketplace=relative):
                 marketplace = json.loads((self.root / relative).read_text())
                 core = next(entry for entry in marketplace["plugins"] if entry["name"] == "core")
@@ -203,22 +235,34 @@ class CollectionTests(unittest.TestCase):
                     self.assertIn(f"{relative}: {message}", findings)
 
     def test_marketplaces_match_source_and_host_metadata(self):
-        for relative in (self.codex_path, self.claude_path):
+        for relative in self.marketplace_paths:
             marketplace = json.loads((self.root / relative).read_text())
             core = next(entry for entry in marketplace["plugins"] if entry["name"] == "core")
-            core.update(source="./", description="Different")
+            core.update(source="./plugins/codex-util", description="Different")
             if relative == self.codex_path:
                 core.update(category="Different", policy={})
             else:
                 marketplace["metadata"]["version"] = "0.0.0"
             self.write_json(relative, marketplace)
         findings = self.check()
-        for relative in (self.codex_path, self.claude_path):
+        for relative in self.marketplace_paths:
             self.assertIn(f"{relative}: core: marketplace source must point to ./plugins/core", findings)
             self.assertIn(f"{relative}: core: marketplace description must match plugin.json", findings)
         self.assertIn(f"{self.codex_path}: core: marketplace category must match", findings)
         self.assertIn(f"{self.codex_path}: core: marketplace policy must be AVAILABLE and ON_USE", findings)
-        self.assertIn(f"{self.claude_path}: Marketplace metadata.version must match VERSION", findings)
+        for relative in (self.claude_path, self.cursor_path):
+            self.assertIn(f"{relative}: Marketplace metadata.version must match VERSION", findings)
+
+    def test_cursor_marketplace_requires_owner_and_description_without_source_prefix(self):
+        marketplace = json.loads((self.root / self.cursor_path).read_text())
+        marketplace.pop("owner")
+        marketplace["metadata"].pop("description")
+        marketplace["metadata"]["pluginRoot"] = "plugins"
+        self.write_json(self.cursor_path, marketplace)
+        findings = self.check()
+        for message in ("owner.name must be showxu", "metadata.description must be a nonempty string",
+                        "metadata.pluginRoot must be omitted"):
+            self.assertIn(f"{self.cursor_path}: Marketplace {message}", findings)
 
     def test_skill_description_over_budget_is_rejected(self):
         skill_md = self.root / "plugins/core/skills/example/SKILL.md"

@@ -147,14 +147,40 @@ def read_manifest(path, root, findings):
     return manifest
 
 
-def marketplace_findings(marketplace, plugins, version, *, codex):
+def cursor_plugin_findings(cursor, plugin, version):
     findings = []
+    display_name = cursor.get("displayName")
+    if not isinstance(display_name, str) or not display_name.strip():
+        findings.append("Cursor plugin displayName must be a nonempty string")
+    if cursor.get("version") != version or cursor.get("version") != plugin.get("version"):
+        findings.append("Cursor plugin version must match VERSION and plugin.json")
+    if any(field not in cursor or cursor[field] != plugin.get(field)
+           for field in ("name", "description", "author")):
+        findings.append("Cursor plugin must mirror name, description and author from plugin.json")
+    if ("license" in cursor) != ("license" in plugin) or cursor.get("license") != plugin.get("license"):
+        findings.append("Cursor plugin license must match plugin.json")
+    return findings
+
+
+def marketplace_findings(marketplace, plugins, version, *, host):
+    findings = []
+    codex = host == "codex"
     if marketplace.get("name") != "showxu-skills":
         findings.append("Marketplace name must be showxu-skills")
     if not codex:
         metadata = marketplace.get("metadata")
         if not isinstance(metadata, dict) or metadata.get("version") != version:
             findings.append("Marketplace metadata.version must match VERSION")
+    if host == "cursor":
+        owner = marketplace.get("owner")
+        if not isinstance(owner, dict) or owner.get("name") != "showxu":
+            findings.append("Marketplace owner.name must be showxu")
+        if isinstance(metadata, dict):
+            description = metadata.get("description")
+            if not isinstance(description, str) or not description.strip():
+                findings.append("Marketplace metadata.description must be a nonempty string")
+            if "pluginRoot" in metadata:
+                findings.append("Marketplace metadata.pluginRoot must be omitted for repository-relative sources")
 
     entries = marketplace.get("plugins")
     if not isinstance(entries, list):
@@ -230,6 +256,11 @@ def collection_findings(root):
             findings.append(f"{claude_path.relative_to(root)}: Claude plugin must mirror name, "
                             "version, description and author from plugin.json")
 
+        cursor_path = directory / ".cursor-plugin/plugin.json"
+        cursor = read_manifest(cursor_path, root, findings)
+        findings.extend(f"{cursor_path.relative_to(root)}: {error}" for error in
+                        cursor_plugin_findings(cursor, plugin, version))
+
         plugins[name] = {
             "description": plugin.get("description"),
             "category": (None if manifest_errors else
@@ -262,13 +293,17 @@ def collection_findings(root):
     if not plugins:
         findings.append("plugins/: repository must contain at least one plugin")
 
-    for relative, codex in ((".agents/plugins/marketplace.json", True),
-                            (".claude-plugin/marketplace.json", False)):
+    catalogs = {
+        "codex": ".agents/plugins/marketplace.json",
+        "claude": ".claude-plugin/marketplace.json",
+        "cursor": ".cursor-plugin/marketplace.json",
+    }
+    for host, relative in catalogs.items():
         marketplace = read_manifest(root / relative, root, findings)
         findings.extend(f"{relative}: {error}" for error in
-                        marketplace_findings(marketplace, plugins, version, codex=codex))
+                        marketplace_findings(marketplace, plugins, version, host=host))
 
-    print(f"Checked {skill_count} skill packages in {len(plugins)} plugins and both marketplaces")
+    print(f"Checked {skill_count} skill packages in {len(plugins)} plugins and {len(catalogs)} marketplaces")
     print(f"Skill description budget (characters, target {MAX_SKILL_DESCRIPTION_CHARS} per skill)")
     for name, budget in description_budget_report(descriptions).items():
         counts = budget["skills"].values()

@@ -1,0 +1,9 @@
+{
+  "name": "app-gtm",
+  "displayName": "App Go-to-Market",
+  "version": "0.1.11",
+  "description": "App store releases, listings, and market growth.",
+  "author": {
+    "name": "showxu"
+  }
+}
