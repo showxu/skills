@@ -4,8 +4,8 @@
     "name": "showxu"
   },
   "metadata": {
-    "description": "Skills for engineering, product design, app go-to-market, Codex operations, and skill maintenance.",
-    "version": "0.1.10"
+    "description": "Skills for engineering, product design, app go-to-market, Codex and Antigravity utilities, macOS system diagnostics, and skill maintenance.",
+    "version": "0.1.11"
   },
   "plugins": [
     {
@@ -29,13 +29,13 @@
       "description": "Web API reverse engineering, Python docs, and personal GitHub profiles."
     },
     {
-      "name": "codex-ops",
-      "source": "./plugins/codex-ops",
+      "name": "codex-util",
+      "source": "./plugins/codex-util",
       "description": "Codex thread recovery, project organization, and Xcode chat prompts."
     },
     {
-      "name": "agy-ops",
-      "source": "./plugins/agy-ops",
+      "name": "agy-util",
+      "source": "./plugins/agy-util",
       "description": "Antigravity App conversation import and CLI resumption."
     },
     {

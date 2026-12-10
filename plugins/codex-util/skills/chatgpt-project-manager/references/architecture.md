@@ -41,8 +41,8 @@ engine, cross-device lock, or cloud rollback mechanism.
 From the repository root:
 
 ```bash
-python3 -B -m unittest discover -s plugins/codex-ops/skills/chatgpt-project-manager/scripts/tests -v
-python3 -B scripts/validate_skill_package.py plugins/codex-ops/skills/chatgpt-project-manager
+python3 -B -m unittest discover -s plugins/codex-util/skills/chatgpt-project-manager/scripts/tests -v
+python3 -B scripts/validate_skill_package.py plugins/codex-util/skills/chatgpt-project-manager
 git diff --check
 ```
 

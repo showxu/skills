@@ -53,10 +53,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "codex-ops",
+      "name": "codex-util",
       "source": {
         "source": "local",
-        "path": "./plugins/codex-ops"
+        "path": "./plugins/codex-util"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -65,10 +65,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "agy-ops",
+      "name": "agy-util",
       "source": {
         "source": "local",
-        "path": "./plugins/agy-ops"
+        "path": "./plugins/agy-util"
       },
       "policy": {
         "installation": "AVAILABLE",

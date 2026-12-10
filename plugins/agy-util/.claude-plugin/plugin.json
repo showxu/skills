@@ -1,6 +1,6 @@
 {
-  "name": "agy-ops",
-  "version": "0.1.10",
+  "name": "agy-util",
+  "version": "0.1.11",
   "description": "Antigravity App conversation import and CLI resumption.",
   "author": {
     "name": "showxu"
