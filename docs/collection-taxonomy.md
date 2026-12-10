@@ -11,8 +11,8 @@ local skill to the `skills/` directory of its owning plugin.
 | `plugins/product-design` | Product discovery, requirements, product documentation, interaction design, interface copy, design systems, and Apple design resources. | |
 | `plugins/app-gtm` | App store operations and assets, messaging, market analysis, organic search, and paid acquisition. | |
 | `plugins/engineering-specialists` | Web API reverse engineering, Python project documentation, and personal GitHub profiles. | |
-| `plugins/codex-ops` | Codex thread recovery, ChatGPT project management, and Xcode Intelligence prompt maintenance. | |
-| `plugins/agy-ops` | Antigravity App conversation import and CLI resumption. | |
+| `plugins/codex-util` | Codex thread recovery, ChatGPT project management, and Xcode Intelligence prompt maintenance. | |
+| `plugins/agy-util` | Antigravity App conversation import and CLI resumption. | |
 | `plugins/macos-sys` | macOS system diagnostics, power management, sleep/clamshell, and Apple Intelligence eligibility risk audits. | |
 | `plugins/skill-maint` | Upstream source intake, routing, and skill distillation. | |
 | External Swift checkout | Swift, SwiftUI, UIKit/AppKit, Xcode, Simulator, Instruments, Apple frameworks, and SwiftPM skills. | Managed in its source checkout. |

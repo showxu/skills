@@ -27,7 +27,7 @@ release drift, not authority over the local Xcode installation.
 - Compare which prompt, documentation, or support files changed between Xcode
   snapshots.
 - Maintain generated artifacts under
-  `plugins/codex-ops/skills/xcode-intelligence-chat-prompts/references/generated/`.
+  `plugins/codex-util/skills/xcode-intelligence-chat-prompts/references/generated/`.
 
 ## When Not To Use
 
@@ -71,13 +71,13 @@ release drift, not authority over the local Xcode installation.
 Extract the currently selected Xcode into this skill's generated references:
 
 ```bash
-python3 plugins/codex-ops/skills/xcode-intelligence-chat-prompts/scripts/extract_xcode_intelligence_chat_prompts.py --clean
+python3 plugins/codex-util/skills/xcode-intelligence-chat-prompts/scripts/extract_xcode_intelligence_chat_prompts.py --clean
 ```
 
 Extract from a specific Xcode app:
 
 ```bash
-python3 plugins/codex-ops/skills/xcode-intelligence-chat-prompts/scripts/extract_xcode_intelligence_chat_prompts.py \
+python3 plugins/codex-util/skills/xcode-intelligence-chat-prompts/scripts/extract_xcode_intelligence_chat_prompts.py \
   --xcode-app /Applications/Xcode.app \
   --clean
 ```
@@ -85,7 +85,7 @@ python3 plugins/codex-ops/skills/xcode-intelligence-chat-prompts/scripts/extract
 Dry-run source discovery and counts without writing files:
 
 ```bash
-python3 plugins/codex-ops/skills/xcode-intelligence-chat-prompts/scripts/extract_xcode_intelligence_chat_prompts.py --dry-run
+python3 plugins/codex-util/skills/xcode-intelligence-chat-prompts/scripts/extract_xcode_intelligence_chat_prompts.py --dry-run
 ```
 
 ## Generated Reference Layout

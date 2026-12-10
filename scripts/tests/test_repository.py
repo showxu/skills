@@ -116,15 +116,15 @@ class CollectionTests(unittest.TestCase):
         for relative in (self.codex_path, self.claude_path):
             marketplace = json.loads((ROOT / relative).read_text())
             marketplace["plugins"] = [
-                entry for entry in marketplace["plugins"] if entry["name"] in {"core", "codex-ops"}
+                entry for entry in marketplace["plugins"] if entry["name"] in {"core", "codex-util"}
             ]
             self.write_json(relative, marketplace)
-        for plugin in ("core", "codex-ops"):
+        for plugin in ("core", "codex-util"):
             for manifest in ("plugin.json", ".claude-plugin/plugin.json"):
                 relative = f"plugins/{plugin}/{manifest}"
                 self.write_json(relative, json.loads((ROOT / relative).read_text()))
         self.write_skill("core", "example", "A" * repository.MAX_SKILL_DESCRIPTION_CHARS)
-        self.write_skill("codex-ops", "another")
+        self.write_skill("codex-util", "another")
 
     def write_json(self, relative, value):
         path = self.root / relative
@@ -149,23 +149,23 @@ class CollectionTests(unittest.TestCase):
 
     def test_description_budget_counts_each_skill_and_plugin(self):
         self.assertEqual(
-            repository.description_budget_report({"core": {"one": "字", "two": "abc"}, "codex-ops": {}}),
+            repository.description_budget_report({"core": {"one": "字", "two": "abc"}, "codex-util": {}}),
             {
                 "core": {"skills": {"one": 1, "two": 3}, "total_chars": 4},
-                "codex-ops": {"skills": {}, "total_chars": 0},
+                "codex-util": {"skills": {}, "total_chars": 0},
             },
         )
 
     def test_duplicate_skill_name_reports_both_locations(self):
-        self.write_skill("codex-ops", "example")
+        self.write_skill("codex-util", "example")
         findings = self.check()
         self.assertIn("plugins/core/skills/example: duplicate skill name example", findings)
-        self.assertIn("plugins/codex-ops/skills/example", findings)
+        self.assertIn("plugins/codex-util/skills/example", findings)
 
     def test_each_plugin_skill_is_validated(self):
-        path = self.write_skill("codex-ops", "invalid")
+        path = self.write_skill("codex-util", "invalid")
         path.write_text("---\nname: different\n---\n")
-        self.assertIn("plugins/codex-ops/skills/invalid: frontmatter missing description", self.check())
+        self.assertIn("plugins/codex-util/skills/invalid: frontmatter missing description", self.check())
 
     def test_obsolete_root_paths_are_rejected(self):
         (self.root / "skills").mkdir()
@@ -198,7 +198,7 @@ class CollectionTests(unittest.TestCase):
                 marketplace["plugins"] = [core, core, dict(core, name="extra")]
                 self.write_json(relative, marketplace)
                 findings = self.check()
-                for message in ("Duplicate marketplace plugin core", "Missing marketplace plugin codex-ops",
+                for message in ("Duplicate marketplace plugin core", "Missing marketplace plugin codex-util",
                                 "Unexpected marketplace plugin extra"):
                     self.assertIn(f"{relative}: {message}", findings)
 

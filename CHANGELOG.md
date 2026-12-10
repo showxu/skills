@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.11
+
+- Renamed the `codex-ops` and `agy-ops` plugins to `codex-util` and `agy-util` to reflect local client utility scope alongside `macos-sys`. To upgrade, refresh the `showxu-skills` marketplace, uninstall `codex-ops@showxu-skills` and `agy-ops@showxu-skills` if installed, install `codex-util@showxu-skills` and `agy-util@showxu-skills` as needed, and update direct paths from `plugins/codex-ops/` and `plugins/agy-ops/` to `plugins/codex-util/` and `plugins/agy-util/`.
+
 ## 0.1.10
 
 - Added `spec-driven-testing` under `core` for contract-grounded test design, two-phase brownfield test hardening, anti-weakening guards, deterministic async discipline, and four-state verification evidence.

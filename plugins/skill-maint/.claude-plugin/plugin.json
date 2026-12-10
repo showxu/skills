@@ -1,6 +1,6 @@
 {
   "name": "skill-maint",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Upstream source intake and skill distillation.",
   "author": {
     "name": "showxu"
