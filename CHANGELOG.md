@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.0
+
+- Removed `context-handoff` from `core`. Replace named skill calls with a
+  direct request to summarize the current goal, decisions, evidence and next
+  steps for the next session. Specify a file path if you need a saved copy.
+  Refresh the plugin and remove any direct links to the retired skill.
 - Added native Cursor marketplace and plugin manifests for all eight plugins, using their existing skill directories.
 
 ## 0.1.11

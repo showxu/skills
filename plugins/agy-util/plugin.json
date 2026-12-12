@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agy-util",
-  "version": "0.1.11",
+  "version": "0.2.0",
   "description": "Antigravity App conversation import and CLI resumption.",
   "author": {
     "name": "showxu"
