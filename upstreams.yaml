@@ -1240,57 +1240,6 @@ sources:
         plan_required: false
         ledger_strategy: source-comparison-plus-authoring-review
 
-  - id: mattpocock-skills-context-handoff
-    repo: mattpocock/skills
-    feed: https://github.com/mattpocock/skills/commits/main.atom
-    branch: main
-    last_seen: 694fa30311e02c2639942308513555e61ee84a6f
-    tracking:
-      last_checked_commit: 694fa30311e02c2639942308513555e61ee84a6f
-      last_checked_at: 2026-06-18
-    review_coverage:
-      status: integrated
-      reviewed_commit: 694fa30311e02c2639942308513555e61ee84a6f
-      reviewed_at: 2026-06-18
-      granularity: source
-      outcome: integrated_handoff_into_context_handoff_preserving_temp_handoff_suggested_entry_points_artifact_references_redaction_and_focus_tailoring_with_guarded_project_user_session_scope_optional_packet_fields_resume_prompt_fixtures_and_full_surpass_review
-      open_items: 0
-    type: skill-source
-    policy: compare-scoped-context-handoff-boundary
-    classification:
-      provenance: third-party
-      focus: focused-domain
-      domains:
-        - context-handoff
-        - session-continuity
-        - agent-state
-        - scope-boundary
-        - root
-      absorption_priority: high
-    targets:
-      - root
-    watch_paths:
-      - skills/productivity/handoff/SKILL.md
-    review_segments:
-      - id: session-context-handoff
-        label: Session context handoff
-        source_type: skill-source
-        policy: compare-scoped-context-handoff-boundary
-        paths:
-          - skills/productivity/handoff/SKILL.md
-        targets:
-          - root
-        review_coverage:
-          status: integrated
-          reviewed_commit: 694fa30311e02c2639942308513555e61ee84a6f
-          reviewed_at: 2026-06-18
-          granularity: segment
-          outcome: compressed_into_context_handoff_preserving_conversation_compaction_for_future_agent_temp_output_suggested_entry_points_artifact_reference_secret_redaction_and_next_session_focus_while_adding_guarded_project_user_session_scope_optional_packet_fields_resume_prompt_and_validation_fixtures
-          open_items: 0
-        size_hint: small
-        plan_required: false
-        ledger_strategy: source-comparison-plus-authoring-review
-
   - id: figma-mcp-server-guide
     repo: figma/mcp-server-guide
     feed: https://github.com/figma/mcp-server-guide/commits/main.atom

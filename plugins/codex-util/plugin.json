@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-util",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Codex thread recovery, project organization, and Xcode chat prompts.",
   "author": {
     "name": "showxu"
