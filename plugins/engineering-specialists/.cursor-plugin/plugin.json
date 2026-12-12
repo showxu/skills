@@ -1,7 +1,7 @@
 {
   "name": "engineering-specialists",
   "displayName": "Engineering Specialists",
-  "version": "0.2.0",
+  "version": "0.1.12",
   "description": "Web API reverse engineering, Python docs, and personal GitHub profiles.",
   "author": {
     "name": "showxu"

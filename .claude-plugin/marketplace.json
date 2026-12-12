@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Skills for engineering, product design, app go-to-market, Codex and Antigravity utilities, macOS system diagnostics, and skill maintenance.",
-    "version": "0.2.0"
+    "version": "0.1.12"
   },
   "plugins": [
     {

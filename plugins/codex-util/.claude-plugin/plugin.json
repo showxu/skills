@@ -1,6 +1,6 @@
 {
   "name": "codex-util",
-  "version": "0.2.0",
+  "version": "0.1.12",
   "description": "Codex thread recovery, project organization, and Xcode chat prompts.",
   "author": {
     "name": "showxu"

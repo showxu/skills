@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 0.2.0
+## 0.1.12
 
 - Removed `context-handoff` from `core`. Replace named skill calls with a
   direct request to summarize the current goal, decisions, evidence and next
